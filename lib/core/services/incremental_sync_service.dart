@@ -208,14 +208,19 @@ class IncrementalSyncService {
   static final IncrementalSyncService _instance =
       IncrementalSyncService._internal();
   factory IncrementalSyncService() => _instance;
-  IncrementalSyncService._internal();
+  IncrementalSyncService._internal() : _syncOverride = null;
+
+  @visibleForTesting
+  IncrementalSyncService.forTesting({required CloudSyncService sync})
+    : _syncOverride = sync;
 
   final _db = DatabaseService();
   final _configService = CloudSyncConfigService();
   final _stateStore = SyncStateStore();
+  final CloudSyncService? _syncOverride;
 
   /// 动态获取同步服务：SSH/REST 模式切换后自动适配
-  CloudSyncService get _sync => getCloudSyncService();
+  CloudSyncService get _sync => _syncOverride ?? getCloudSyncService();
 
   StreamSubscription<DataChangeEvent>? _sub;
   bool _isFlushing = false;
@@ -235,6 +240,9 @@ class IncrementalSyncService {
   bool get isRunning => _sub != null;
   bool get isFlushing => _isFlushing;
   int get pendingCount => _queue.pendingCount;
+
+  @visibleForTesting
+  void enqueueForTesting(DataChangeEvent event) => _queue.enqueue(event);
 
   void _toast(bool success, String message) {
     if (!_toastController.isClosed) {

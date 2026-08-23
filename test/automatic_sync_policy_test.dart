@@ -1,12 +1,36 @@
 import 'dart:async';
+import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jerry_suite/core/models/models.dart';
+import 'package:jerry_suite/core/services/cloud_sync_config_service.dart';
 import 'package:jerry_suite/core/services/cloud_sync_service.dart';
 import 'package:jerry_suite/core/services/database_service.dart';
 import 'package:jerry_suite/core/services/incremental_sync_service.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  const pathProviderChannel = MethodChannel('plugins.flutter.io/path_provider');
+  late Directory support;
+
+  setUpAll(() async {
+    support = await Directory.systemTemp.createTemp('incremental-toast-skip-');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          pathProviderChannel,
+          (call) async => support.path,
+        );
+    await DatabaseService().initialize();
+  });
+
+  tearDownAll(() async {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(pathProviderChannel, null);
+    await DatabaseService().close();
+    if (await support.exists()) await support.delete(recursive: true);
+  });
+
   test('disabled image sync rejects clipboard image events', () {
     final image = ClipboardItem.withData(
       type: ClipboardItemType.image,
@@ -125,6 +149,44 @@ void main() {
       );
       await Future<void>.delayed(Duration.zero);
 
+      expect(sync.pushSingleCalls, 0);
+      expect(sync.commitCalls, 0);
+      expect(toasts, isEmpty);
+    },
+  );
+
+  test(
+    'production incremental flush emits no toast for a disabled image',
+    () async {
+      await CloudSyncConfigService().save(
+        CloudSyncConfig(
+          repoUrl: 'https://example.test/owner/repo.git',
+          token: 'test-token',
+          aesKeyPath: '${support.path}${Platform.pathSeparator}unused.key',
+          syncClipboardImages: false,
+        ),
+      );
+      final image = ClipboardItem.withData(
+        type: ClipboardItemType.image,
+        imageData: [1],
+      );
+      await DatabaseService().addItem(image);
+      final sync = _RecordingSyncService();
+      final service = IncrementalSyncService.forTesting(sync: sync);
+      final toasts = <SyncToastEvent>[];
+      final subscription = service.toastStream.listen(toasts.add);
+      addTearDown(subscription.cancel);
+
+      service.enqueueForTesting(
+        DataChangeEvent(
+          dataType: 'clipboard',
+          op: DataOp.create,
+          localId: image.id,
+        ),
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+
+      expect(sync.ensureRepositoryCalls, 1);
       expect(sync.pushSingleCalls, 0);
       expect(sync.commitCalls, 0);
       expect(toasts, isEmpty);
@@ -252,6 +314,7 @@ void main() {
 class _RecordingSyncService extends CloudSyncService {
   var pushSingleCalls = 0;
   var commitCalls = 0;
+  var ensureRepositoryCalls = 0;
 
   @override
   bool get isSyncing => false;
@@ -266,8 +329,10 @@ class _RecordingSyncService extends CloudSyncService {
   Future<bool> deleteSingle(String dataType, String? syncId) async => true;
 
   @override
-  Future<bool> ensureRepository({SyncProgressCallback? onProgress}) async =>
-      true;
+  Future<bool> ensureRepository({SyncProgressCallback? onProgress}) async {
+    ensureRepositoryCalls++;
+    return true;
+  }
 
   @override
   Future<bool> isBackendAvailable() async => true;
