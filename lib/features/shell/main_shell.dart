@@ -941,9 +941,7 @@ class _DataManagementPanelState extends State<_DataManagementPanel> {
       await action();
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('操作失败：$e')));
+        publishAppFeedback(success: false, message: '操作失败：$e');
       }
     } finally {
       if (mounted) setState(() => _processing = false);
@@ -959,21 +957,16 @@ class _DataManagementPanelState extends State<_DataManagementPanel> {
         final config = CloudSyncConfigService();
         if (!config.config.isConfigured) {
           if (mounted) {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(const SnackBar(content: Text('未配置云同步，无法清理')));
+            publishAppFeedback(success: false, message: '未配置云同步，无法清理');
           }
           return;
         }
         final result = await CloudSyncCoordinator().run(sync.clearCloudData);
         if (result.success) await CloudSyncScheduler().stop();
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                result.success ? result.message : '清理失败：${result.message}',
-              ),
-            ),
+          publishAppFeedback(
+            success: result.success,
+            message: result.success ? result.message : '清理失败：${result.message}',
           );
         }
       },
@@ -991,9 +984,7 @@ class _DataManagementPanelState extends State<_DataManagementPanel> {
         final config = CloudSyncConfigService();
         if (!config.config.isConfigured) {
           if (mounted) {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(const SnackBar(content: Text('未配置云同步，无法清理')));
+            publishAppFeedback(success: false, message: '未配置云同步，无法清理');
           }
           return;
         }
@@ -1002,12 +993,11 @@ class _DataManagementPanelState extends State<_DataManagementPanel> {
         );
         if (result.success) await CloudSyncScheduler().stop();
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                result.success ? result.message : '彻底清理失败：${result.message}',
-              ),
-            ),
+          publishAppFeedback(
+            success: result.success,
+            message: result.success
+                ? result.message
+                : '彻底清理失败：${result.message}',
           );
         }
       },
@@ -1023,9 +1013,7 @@ class _DataManagementPanelState extends State<_DataManagementPanel> {
         final config = CloudSyncConfigService();
         if (!config.config.isConfigured) {
           if (mounted) {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(const SnackBar(content: Text('未配置云同步，无法清理')));
+            publishAppFeedback(success: false, message: '未配置云同步，无法清理');
           }
           return;
         }
@@ -1034,12 +1022,9 @@ class _DataManagementPanelState extends State<_DataManagementPanel> {
         );
         if (result.success) await CloudSyncScheduler().stop();
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                result.success ? result.message : '清理失败：${result.message}',
-              ),
-            ),
+          publishAppFeedback(
+            success: result.success,
+            message: result.success ? result.message : '清理失败：${result.message}',
           );
         }
       },
@@ -1053,8 +1038,9 @@ class _DataManagementPanelState extends State<_DataManagementPanel> {
       action: () async {
         final deleted = await _localCleanup.clearDataType(dataType);
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('已清除本地$label $deleted 条；自动同步已暂停')),
+          publishAppFeedback(
+            success: true,
+            message: '已清除本地$label $deleted 条；自动同步已暂停',
           );
         }
       },
@@ -1069,9 +1055,10 @@ class _DataManagementPanelState extends State<_DataManagementPanel> {
       action: () async {
         final deleted = await _localCleanup.clearAllData();
         if (mounted) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text('已清除本地数据 $deleted 条；自动同步已暂停')));
+          publishAppFeedback(
+            success: true,
+            message: '已清除本地数据 $deleted 条；自动同步已暂停',
+          );
         }
       },
     );
@@ -1086,12 +1073,9 @@ class _DataManagementPanelState extends State<_DataManagementPanel> {
       action: () async {
         final deleted = await _localCleanup.clearLocalSyncRepository();
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                deleted ? '本地同步仓库已清除；自动同步已暂停' : '本地同步仓库不存在；自动同步已暂停',
-              ),
-            ),
+          publishAppFeedback(
+            success: true,
+            message: deleted ? '本地同步仓库已清除；自动同步已暂停' : '本地同步仓库不存在；自动同步已暂停',
           );
         }
       },

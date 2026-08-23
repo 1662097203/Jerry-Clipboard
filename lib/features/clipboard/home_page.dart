@@ -338,16 +338,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                   .read(clipboardNotifierProvider.notifier)
                   .deleteAllUnpinned();
               if (context.mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text('已删除 $count 条记录'),
-                    duration: const Duration(seconds: 2),
-                    behavior: SnackBarBehavior.floating,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                  ),
-                );
+                publishAppFeedback(success: true, message: '已删除 $count 条记录');
               }
             },
             child: Text('删除', style: TextStyle(color: Colors.red[400])),
@@ -487,14 +478,7 @@ class _HomePageState extends ConsumerState<HomePage> {
   Future<void> _copyItem(ClipboardItem item) async {
     await ref.read(clipboardNotifierProvider.notifier).copyItem(item);
     if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: const Text('已复制到剪切板'),
-          duration: const Duration(seconds: 1),
-          behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        ),
-      );
+      publishAppFeedback(success: true, message: '已复制到剪切板');
     }
   }
 

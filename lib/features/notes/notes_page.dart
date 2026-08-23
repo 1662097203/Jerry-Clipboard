@@ -11,6 +11,7 @@ import 'package:pasteboard/pasteboard.dart';
 
 import '../../core/models/models.dart';
 import '../../core/providers/providers.dart';
+import '../../core/services/services.dart';
 import '../../shared/utils/new_item_shortcut_controller.dart';
 import '../../shared/widgets/markdown_document_viewer.dart';
 import '../../shared/widgets/markdown_format_toolbar.dart';
@@ -924,9 +925,7 @@ class _NoteEditorState extends State<_NoteEditor> {
     final bytes = await file.readAsBytes();
     if (bytes.length > 8 * 1024 * 1024) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('图片不能超过 8 MB')));
+        publishAppFeedback(success: false, message: '图片不能超过 8 MB');
       }
       return;
     }
@@ -940,9 +939,7 @@ class _NoteEditorState extends State<_NoteEditor> {
       if (bytes != null) {
         if (bytes.length > 8 * 1024 * 1024) {
           if (mounted) {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(const SnackBar(content: Text('剪贴板图片不能超过 8 MB')));
+            publishAppFeedback(success: false, message: '剪贴板图片不能超过 8 MB');
           }
           return;
         }

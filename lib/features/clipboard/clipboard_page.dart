@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/models/models.dart';
 import '../../core/providers/providers.dart';
+import '../../core/services/services.dart';
 import '../../shared/widgets/clipboard_item_card.dart';
 
 class ClipboardPage extends ConsumerStatefulWidget {
@@ -303,14 +304,10 @@ class _ClipboardPageState extends ConsumerState<ClipboardPage> {
           .deleteAllUnpinned(type: _type);
       if (!context.mounted) return;
       final message = count > 0 ? '已清空 $count 条$target' : '没有可清空的$target';
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(message)));
+      publishAppFeedback(success: true, message: message);
     } catch (error) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text('清空失败：$error')));
+      publishAppFeedback(success: false, message: '清空失败：$error');
     } finally {
       if (mounted) setState(() => _isClearing = false);
     }

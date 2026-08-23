@@ -113,14 +113,13 @@ class CloudSyncSettingsPanelState extends State<CloudSyncSettingsPanel> {
         mimeType: 'application/json',
       ).saveTo(path);
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('云同步配置已导出：${p.basename(path)}')));
+      publishAppFeedback(
+        success: true,
+        message: '云同步配置已导出：${p.basename(path)}',
+      );
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('导出云同步配置失败：$error')));
+      publishAppFeedback(success: false, message: '导出云同步配置失败：$error');
     }
   }
 
@@ -151,14 +150,10 @@ class CloudSyncSettingsPanelState extends State<CloudSyncSettingsPanel> {
       CloudSyncServiceFactory.reset();
       await _scheduler.restart();
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('云同步配置已导入并保存')));
+      publishAppFeedback(success: true, message: '云同步配置已导入并保存');
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('导入云同步配置失败：$error')));
+      publishAppFeedback(success: false, message: '导入云同步配置失败：$error');
     }
   }
 
@@ -169,18 +164,14 @@ class CloudSyncSettingsPanelState extends State<CloudSyncSettingsPanel> {
   Future<void> _savePastedPrivateKey() async {
     final pem = _pemInputController.text.trim();
     if (pem.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('请粘贴私钥内容')));
+      publishAppFeedback(success: false, message: '请粘贴私钥内容');
       return;
     }
     if (!pem.contains('BEGIN OPENSSH PRIVATE KEY') &&
         !pem.contains('BEGIN RSA PRIVATE KEY') &&
         !pem.contains('BEGIN EC PRIVATE KEY') &&
         !pem.contains('BEGIN PRIVATE KEY')) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('密钥内容无效（缺少 PEM 头标记）')));
+      publishAppFeedback(success: false, message: '密钥内容无效（缺少 PEM 头标记）');
       return;
     }
 
@@ -211,20 +202,15 @@ class CloudSyncSettingsPanelState extends State<CloudSyncSettingsPanel> {
       CloudSyncServiceFactory.reset();
       await save();
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            pub == null
-                ? '私钥已保存：${_basename(importedPath)}（无公钥，请手动添加公钥到 Gitee）'
-                : '私钥已保存：${_basename(importedPath)}',
-          ),
-        ),
+      publishAppFeedback(
+        success: true,
+        message: pub == null
+            ? '私钥已保存：${_basename(importedPath)}（无公钥，请手动添加公钥到 Gitee）'
+            : '私钥已保存：${_basename(importedPath)}',
       );
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('保存私钥失败：$e')));
+      publishAppFeedback(success: false, message: '保存私钥失败：$e');
     }
   }
 
@@ -236,14 +222,10 @@ class CloudSyncSettingsPanelState extends State<CloudSyncSettingsPanel> {
       });
       await save();
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('AES 密钥已生成：$path')));
+      publishAppFeedback(success: true, message: 'AES 密钥已生成：$path');
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('生成 AES 密钥失败：$e')));
+      publishAppFeedback(success: false, message: '生成 AES 密钥失败：$e');
     }
   }
 
@@ -268,17 +250,13 @@ class CloudSyncSettingsPanelState extends State<CloudSyncSettingsPanel> {
         final bytes = await file.readAsBytes();
         if (bytes.isEmpty) {
           if (!mounted) return;
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(const SnackBar(content: Text('所选密钥文件为空')));
+          publishAppFeedback(success: false, message: '所选密钥文件为空');
           return;
         }
         path = await _crypto.importKeyBytes(bytes, fileName: file.name);
       } catch (e) {
         if (!mounted) return;
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('导入 AES 密钥失败：$e')));
+        publishAppFeedback(success: false, message: '导入 AES 密钥失败：$e');
         return;
       }
     } else {
@@ -290,23 +268,20 @@ class CloudSyncSettingsPanelState extends State<CloudSyncSettingsPanel> {
     });
     await save();
     if (!mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text('已选择 AES 密钥：${_basename(path)}')));
+    publishAppFeedback(success: true, message: '已选择 AES 密钥：${_basename(path)}');
   }
 
   Future<void> _generateSshKey() async {
     if (!_sshKeygenAvailable) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('未检测到 ssh-keygen，请先安装 OpenSSH')),
+      publishAppFeedback(
+        success: false,
+        message: '未检测到 ssh-keygen，请先安装 OpenSSH',
       );
       return;
     }
     // 移动端仅支持 Ed25519
     if (_isMobile && !_sshKeyType.supportedOnMobile) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('移动端仅支持 Ed25519 密钥类型，已自动切换')),
-      );
+      publishAppFeedback(success: false, message: '移动端仅支持 Ed25519 密钥类型，已自动切换');
       setState(() => _sshKeyType = SshKeyType.ed25519);
     }
     try {
@@ -324,20 +299,15 @@ class CloudSyncSettingsPanelState extends State<CloudSyncSettingsPanel> {
       CloudSyncServiceFactory.reset();
       await save();
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            _isMobile
-                ? 'SSH 密钥已生成，已切换至 SSH 直连模式。请将公钥添加到 Gitee/GitHub'
-                : 'SSH 密钥已生成：${result.privateKeyPath}',
-          ),
-        ),
+      publishAppFeedback(
+        success: true,
+        message: _isMobile
+            ? 'SSH 密钥已生成，已切换至 SSH 直连模式。请将公钥添加到 Gitee/GitHub'
+            : 'SSH 密钥已生成：${result.privateKeyPath}',
       );
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('生成 SSH 密钥失败：$e')));
+      publishAppFeedback(success: false, message: '生成 SSH 密钥失败：$e');
     }
   }
 
@@ -351,9 +321,7 @@ class CloudSyncSettingsPanelState extends State<CloudSyncSettingsPanel> {
   /// Android 平台不支持，直接返回。
   Future<void> _openInExplorer(String dirPath, {String? selectFile}) async {
     if (!Platform.isWindows) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('当前平台不支持打开文件夹')));
+      publishAppFeedback(success: false, message: '当前平台不支持打开文件夹');
       return;
     }
     try {
@@ -370,18 +338,14 @@ class CloudSyncSettingsPanelState extends State<CloudSyncSettingsPanel> {
       }
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('打开文件夹失败：$e')));
+      publishAppFeedback(success: false, message: '打开文件夹失败：$e');
     }
   }
 
   /// 打开 AES 密钥所在目录
   Future<void> _openAesKeyFolder() async {
     if (_config.aesKeyPath == null) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('请先生成 AES 密钥')));
+      publishAppFeedback(success: false, message: '请先生成 AES 密钥');
       return;
     }
     final dir = p.dirname(_config.aesKeyPath!);
@@ -397,9 +361,7 @@ class CloudSyncSettingsPanelState extends State<CloudSyncSettingsPanel> {
       return;
     }
     if (_config.sshKeyFileName.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('请先生成 SSH 密钥')));
+      publishAppFeedback(success: false, message: '请先生成 SSH 密钥');
       return;
     }
     await _openInExplorer(
@@ -432,8 +394,9 @@ class CloudSyncSettingsPanelState extends State<CloudSyncSettingsPanel> {
                 !pemContent.contains('BEGIN EC PRIVATE KEY') &&
                 !pemContent.contains('BEGIN PRIVATE KEY'))) {
           if (!mounted) return;
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('所选文件不是有效的 SSH 私钥（PEM 格式）')),
+          publishAppFeedback(
+            success: false,
+            message: '所选文件不是有效的 SSH 私钥（PEM 格式）',
           );
           return;
         }
@@ -468,20 +431,15 @@ class CloudSyncSettingsPanelState extends State<CloudSyncSettingsPanel> {
         CloudSyncServiceFactory.reset();
         await save();
         if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              pub == null
-                  ? '私钥已导入：${_basename(importedPath)}（无公钥文件，请手动添加公钥到 Gitee）'
-                  : '私钥已导入：${_basename(importedPath)}',
-            ),
-          ),
+        publishAppFeedback(
+          success: true,
+          message: pub == null
+              ? '私钥已导入：${_basename(importedPath)}（无公钥文件，请手动添加公钥到 Gitee）'
+              : '私钥已导入：${_basename(importedPath)}',
         );
       } catch (e) {
         if (!mounted) return;
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('导入私钥失败：$e')));
+        publishAppFeedback(success: false, message: '导入私钥失败：$e');
       }
       return;
     }
@@ -503,18 +461,14 @@ class CloudSyncSettingsPanelState extends State<CloudSyncSettingsPanel> {
     setState(() => _publicKeyContent = pub ?? '');
     await save();
     if (!mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text('已选择私钥：${_basename(path)}')));
+    publishAppFeedback(success: true, message: '已选择私钥：${_basename(path)}');
   }
 
   Future<void> _copyPublicKey() async {
     if (_publicKeyContent.isEmpty) return;
     await Clipboard.setData(ClipboardData(text: _publicKeyContent));
     if (!mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(const SnackBar(content: Text('公钥已复制到剪贴板')));
+    publishAppFeedback(success: true, message: '公钥已复制到剪贴板');
   }
 
   /// 通用同步执行方法

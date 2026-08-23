@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 
 import '../../core/models/models.dart';
 import '../../core/providers/providers.dart';
+import '../../core/services/services.dart';
 import '../../shared/utils/new_item_shortcut_controller.dart';
 import 'widgets/priority_field.dart';
 
@@ -303,14 +304,10 @@ class _TodoPageState extends ConsumerState<TodoPage> {
           .read(todoNotifierProvider.notifier)
           .carryToNextDay(item);
       if (!mounted || !moved) return;
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(const SnackBar(content: Text('已顺延到明天')));
+      publishAppFeedback(success: true, message: '已顺延到明天');
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text('顺延失败：$error')));
+      publishAppFeedback(success: false, message: '顺延失败：$error');
     }
   }
 
