@@ -4,8 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jerry_suite/core/models/models.dart';
+import 'package:jerry_suite/core/services/cloud_sync_factory.dart';
 import 'package:jerry_suite/core/services/cloud_sync_service.dart';
 import 'package:jerry_suite/core/services/database_service.dart';
+import 'package:jerry_suite/core/services/incremental_sync_service.dart';
 import 'package:jerry_suite/core/services/manual_pull_action.dart';
 import 'package:jerry_suite/features/shell/main_shell.dart';
 
@@ -16,6 +18,8 @@ void main() {
       final releaseCoordinator = Completer<void>();
       final coordinatorStarted = Completer<void>();
       final fakeSync = _PullRecordingSyncService();
+      final productionSync = getCloudSyncService();
+      CloudSyncService? suppliedSync;
       final blockingOperation = CloudSyncCoordinator.shared.run(() async {
         coordinatorStarted.complete();
         await releaseCoordinator.future;
@@ -26,21 +30,26 @@ void main() {
         _shell(
           isWindows: true,
           actionFactory:
-              ({required sync, required runSerialized, required feedback}) =>
-                  ManualPullAction(
-                    sync: fakeSync,
-                    runSerialized: runSerialized,
-                    feedback: feedback,
-                  ),
+              ({required sync, required runSerialized, required feedback}) {
+                suppliedSync = sync;
+                return ManualPullAction(
+                  sync: fakeSync,
+                  runSerialized: runSerialized,
+                  feedback: feedback,
+                );
+              },
         ),
       );
       await tester.pump();
+
+      expect(suppliedSync, same(productionSync));
 
       final button = find.widgetWithText(FilledButton, '同步');
       expect(button, findsOneWidget);
       expect(find.byIcon(Icons.cloud_download_rounded), findsOneWidget);
       expect(tester.widget<FilledButton>(button).onPressed, isNotNull);
 
+      final feedbackEvent = IncrementalSyncService().toastStream.first;
       await tester.tap(button);
       await tester.pump();
 
@@ -53,6 +62,9 @@ void main() {
 
       expect(fakeSync.pullCalls, 1);
       expect(tester.widget<FilledButton>(button).onPressed, isNotNull);
+      final event = await feedbackEvent;
+      expect(event.success, isTrue);
+      expect(event.message, '同步至本地成功：拉取完成');
     },
   );
 
