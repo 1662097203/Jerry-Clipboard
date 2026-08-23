@@ -10,7 +10,7 @@
 - REST 后端使用 `RestCloudSyncService`（Contents API + Token）。每条 PUT/删除已经是远端提交，`commitAndPush` 明确是 no-op true（[`lib/core/services/rest_cloud_sync_service.dart:1034-1044`](../lib/core/services/rest_cloud_sync_service.dart)、`:1231-1237`）。
 - SSH 后端使用 `SshGitSyncService`，通过 Dart SSH 直接调用 `git-upload-pack`/`git-receive-pack`，不依赖系统 Git CLI（[`lib/core/services/ssh_git_sync_service.dart:1-5`](../lib/core/services/ssh_git_sync_service.dart)、`:260-375`）。其增量事件先在内存中置 `_hasPendingPush`，由一次 `commitAndPush` 重建并推送整棵同步树（`:819-874`）。
 
-所有入口最终应经 `CloudSyncCoordinator` 排队；协调器以 future tail 保证同一 isolate 内严格串行，避免 Git 锁、索引和状态文件互相覆盖（[`lib/core/services/cloud_sync_coordinator.dart:3-38`](../lib/core/services/cloud_sync_coordinator.dart)）。各后端的公共同步操作也通过 `DatabaseService.runCloudSyncBatch` 包住远端写入。
+生产调用方应将同步入口经 `CloudSyncCoordinator` 排队；协调器以 future tail 保证同一 isolate 内严格串行，避免 Git 锁、索引和状态文件互相覆盖（[`lib/core/services/cloud_sync_coordinator.dart:3-38`](../lib/core/services/cloud_sync_coordinator.dart)）。这是调用方约束而非传输层内部锁，各后端的公共同步操作还会通过 `DatabaseService.runCloudSyncBatch` 包住远端写入。
 
 ## 本地变更路径
 
