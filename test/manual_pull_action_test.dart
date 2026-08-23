@@ -6,13 +6,35 @@ import 'package:jerry_suite/core/services/database_service.dart';
 import 'package:jerry_suite/core/services/manual_pull_action.dart';
 
 void main() {
+  test('resolves the current service when a pull starts', () async {
+    final staleSync = _PullRecordingSyncService(
+      result: SyncResult.ok(message: '旧后端'),
+    );
+    final currentSync = _PullRecordingSyncService(
+      result: SyncResult.ok(message: '新后端'),
+    );
+    var selectedSync = staleSync;
+    final action = ManualPullAction(
+      getCurrentSync: () => selectedSync,
+      runSerialized: <T>(operation) => operation(),
+      feedback: ({required success, required message}) {},
+    );
+
+    selectedSync = currentSync;
+    final result = await action.run();
+
+    expect(result?.message, '新后端');
+    expect(staleSync.pullCalls, 0);
+    expect(currentSync.pullCalls, 1);
+  });
+
   test('pulls once, returns the remote count, and reports success', () async {
     final sync = _PullRecordingSyncService(
       result: SyncResult.ok(message: '拉取完成', pulled: 3),
     );
     final feedback = <({bool success, String message})>[];
     final action = ManualPullAction(
-      sync: sync,
+      getCurrentSync: () => sync,
       runSerialized: <T>(operation) => operation(),
       feedback: ({required success, required message}) {
         feedback.add((success: success, message: message));
@@ -34,7 +56,7 @@ void main() {
       beforeResult: () => releasePull.future,
     );
     final action = ManualPullAction(
-      sync: sync,
+      getCurrentSync: () => sync,
       runSerialized: <T>(operation) => operation(),
       feedback: ({required success, required message}) {},
     );
@@ -53,7 +75,8 @@ void main() {
 
   test('reports a failed pull', () async {
     final action = ManualPullAction(
-      sync: _PullRecordingSyncService(result: SyncResult.failure('连接被拒绝')),
+      getCurrentSync: () =>
+          _PullRecordingSyncService(result: SyncResult.failure('连接被拒绝')),
       runSerialized: <T>(operation) => operation(),
       feedback: ({required success, required message}) {
         expect(success, isFalse);
@@ -71,7 +94,7 @@ void main() {
     () async {
       var feedbackMessage = '';
       final action = ManualPullAction(
-        sync: _PullRecordingSyncService(
+        getCurrentSync: () => _PullRecordingSyncService(
           result: SyncResult.ok(message: 'unused'),
           beforeResult: () => Future<void>.error(StateError('连接错误')),
         ),

@@ -24,7 +24,7 @@ import 'local_data_management.dart';
 
 typedef ManualPullActionFactory =
     ManualPullAction Function({
-      required CloudSyncService sync,
+      required CloudSyncService Function() getCurrentSync,
       required Future<T> Function<T>(Future<T> Function()) runSerialized,
       required void Function({required bool success, required String message})
       feedback,
@@ -107,7 +107,7 @@ class _MainShellState extends ConsumerState<MainShell>
     if (_isWindows) {
       _manualPullAction =
           (widget.manualPullActionFactory ?? ManualPullAction.new)(
-            sync: getCloudSyncService(),
+            getCurrentSync: getCloudSyncService,
             runSerialized: CloudSyncCoordinator.shared.run,
             feedback: publishAppFeedback,
           );

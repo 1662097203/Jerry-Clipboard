@@ -12,6 +12,8 @@
 
 生产调用方应将同步入口经 `CloudSyncCoordinator` 排队；协调器以 future tail 保证同一 isolate 内严格串行，避免 Git 锁、索引和状态文件互相覆盖（[`lib/core/services/cloud_sync_coordinator.dart:3-38`](../lib/core/services/cloud_sync_coordinator.dart)）。这是调用方约束而非传输层内部锁，各后端的公共同步操作还会通过 `DatabaseService.runCloudSyncBatch` 包住远端写入。
 
+Windows 顶部手动拉取持有的是 `getCloudSyncService` 解析器，而不是初始化时的后端实例；`ManualPullAction` 在 coordinator 实际开始该操作时解析服务后再调用 `pullToLocal`（[`lib/features/shell/main_shell.dart:24-113`](../lib/features/shell/main_shell.dart)、[`lib/core/services/manual_pull_action.dart:5-32`](../lib/core/services/manual_pull_action.dart)）。因此设置页切换或重置后端而 shell 仍存活时，下一次手动拉取会使用当前服务，同时仍保持队列串行化。
+
 ## 本地变更路径
 
 业务写入由 `DatabaseService` 发出 `changes` 流中的 `DataChangeEvent`（类型、create/update/delete、可选 `syncId` 和本地 Isar id；[`lib/core/services/database_service.dart:24-55`](../lib/core/services/database_service.dart)）。云端回写期间 `_isSyncingFromCloud` 会抑制再次发出增量事件（`:325-385`），因此不会形成 pull→push 循环。

@@ -30,10 +30,14 @@ void main() {
         _shell(
           isWindows: true,
           actionFactory:
-              ({required sync, required runSerialized, required feedback}) {
-                suppliedSync = sync;
+              ({
+                required getCurrentSync,
+                required runSerialized,
+                required feedback,
+              }) {
+                suppliedSync = getCurrentSync();
                 return ManualPullAction(
-                  sync: fakeSync,
+                  getCurrentSync: () => fakeSync,
                   runSerialized: runSerialized,
                   feedback: feedback,
                 );

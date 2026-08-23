@@ -3,15 +3,15 @@ import 'cloud_sync_service.dart';
 /// Runs a user-triggered pull without competing with other sync operations.
 class ManualPullAction {
   ManualPullAction({
-    required CloudSyncService sync,
+    required CloudSyncService Function() getCurrentSync,
     required Future<T> Function<T>(Future<T> Function()) runSerialized,
     required void Function({required bool success, required String message})
     feedback,
-  }) : _sync = sync,
+  }) : _getCurrentSync = getCurrentSync,
        _runSerialized = runSerialized,
        _feedback = feedback;
 
-  final CloudSyncService _sync;
+  final CloudSyncService Function() _getCurrentSync;
   final Future<T> Function<T>(Future<T> Function()) _runSerialized;
   final void Function({required bool success, required String message})
   _feedback;
@@ -26,7 +26,9 @@ class ManualPullAction {
 
     _isRunning = true;
     try {
-      final result = await _runSerialized(_sync.pullToLocal);
+      final result = await _runSerialized(
+        () => _getCurrentSync().pullToLocal(),
+      );
       _feedback(
         success: result.success,
         message: '同步至本地${result.success ? '成功' : '失败'}：${result.message}',
