@@ -1039,6 +1039,14 @@ class RestCloudSyncService extends CloudSyncService {
     final config = _configService.config;
     if (!config.isConfigured || config.aesKeyPath == null) return null;
 
+    if (event.dataType == 'clipboard' &&
+        event.op != DataOp.delete &&
+        !config.syncClipboardImages &&
+        event.localId != null) {
+      final item = await _db.getClipboardItemById(event.localId!);
+      if (item?.isImage == true) return null;
+    }
+
     final info = _parseRepoInfo(config.repoUrl);
     if (info == null) return null;
     final platform = _detectPlatform(config.repoUrl);

@@ -822,6 +822,7 @@ class SshGitSyncService extends CloudSyncService {
   @override
   Future<String?> pushSingle(DataChangeEvent event) async {
     if (event.dataType == 'clipboard' &&
+        event.op != DataOp.delete &&
         !_configService.config.syncClipboardImages &&
         event.localId != null) {
       final item = await _db.getClipboardItemById(event.localId!);

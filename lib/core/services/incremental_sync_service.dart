@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
 
+import '../models/clipboard_item.dart';
 import 'cloud_sync_config_service.dart';
 import 'cloud_sync_factory.dart';
 import 'cloud_sync_service.dart';
@@ -8,6 +9,22 @@ import 'database_service.dart';
 import 'sync_serializer.dart';
 import 'sync_digest_service.dart';
 import 'sync_state_store.dart';
+
+/// Determines whether a local change should enter incremental cloud sync.
+///
+/// Clipboard deletes are intentionally never filtered: their tombstones must
+/// reach every device even if the deleted item was an image. A missing local
+/// row also remains eligible so the existing retry/error handling can decide
+/// how to recover it.
+bool shouldQueueIncrementalEvent(
+  DataChangeEvent event, {
+  required bool syncClipboardImages,
+  ClipboardItem? clipboardItem,
+}) {
+  if (event.dataType != 'clipboard' || event.op == DataOp.delete) return true;
+  if (clipboardItem?.isImage != true) return true;
+  return syncClipboardImages;
+}
 
 /// Completes the durable state transition after a tombstone and its remote
 /// index have both been committed. A failed commit or any earlier item error
@@ -233,10 +250,36 @@ class IncrementalSyncService {
     final config = _configService.config;
     if (!config.isConfigured || config.aesKeyPath == null) return;
 
-    // 防抖：合并队列中同一对象的事件
+    if (event.dataType == 'clipboard' && event.op != DataOp.delete) {
+      unawaited(
+        _enqueueClipboardEventIfEligible(
+          event,
+          syncClipboardImages: config.syncClipboardImages,
+        ),
+      );
+      return;
+    }
+
     _queue.enqueue(event);
 
     // 重置防抖定时器
+  }
+
+  Future<void> _enqueueClipboardEventIfEligible(
+    DataChangeEvent event, {
+    required bool syncClipboardImages,
+  }) async {
+    final localId = event.localId;
+    final item = localId == null
+        ? null
+        : await _db.getClipboardItemById(localId);
+    if (shouldQueueIncrementalEvent(
+      event,
+      syncClipboardImages: syncClipboardImages,
+      clipboardItem: item,
+    )) {
+      _queue.enqueue(event);
+    }
   }
 
   Future<void> _recordLocalDeletion(DataChangeEvent event) async {

@@ -246,6 +246,14 @@ class GitSyncService extends CloudSyncService {
     final config = _configService.config;
     if (!config.isConfigured || config.aesKeyPath == null) return null;
 
+    if (event.dataType == 'clipboard' &&
+        event.op != DataOp.delete &&
+        !config.syncClipboardImages &&
+        event.localId != null) {
+      final item = await _db.getClipboardItemById(event.localId!);
+      if (item?.isImage == true) return null;
+    }
+
     final repoDir = await _repoDir();
     final typeDir = Directory(
       p.join(repoDir.path, _dataTypeDirs[event.dataType]!),

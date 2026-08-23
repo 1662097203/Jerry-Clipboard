@@ -1,11 +1,94 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:jerry_suite/core/models/models.dart';
 import 'package:jerry_suite/core/services/cloud_sync_service.dart';
 import 'package:jerry_suite/core/services/database_service.dart';
 import 'package:jerry_suite/core/services/incremental_sync_service.dart';
 
 void main() {
+  test('disabled image sync rejects clipboard image events', () {
+    final image = ClipboardItem.withData(
+      type: ClipboardItemType.image,
+      imageData: [1],
+    );
+
+    expect(
+      shouldQueueIncrementalEvent(
+        const DataChangeEvent(
+          dataType: 'clipboard',
+          op: DataOp.create,
+          localId: 1,
+        ),
+        syncClipboardImages: false,
+        clipboardItem: image,
+      ),
+      isFalse,
+    );
+  });
+
+  test('enabled image sync accepts clipboard image events', () {
+    final image = ClipboardItem.withData(
+      type: ClipboardItemType.image,
+      imageData: [1],
+    );
+
+    expect(
+      shouldQueueIncrementalEvent(
+        const DataChangeEvent(
+          dataType: 'clipboard',
+          op: DataOp.update,
+          localId: 1,
+        ),
+        syncClipboardImages: true,
+        clipboardItem: image,
+      ),
+      isTrue,
+    );
+  });
+
+  test('text events remain eligible when image sync is disabled', () {
+    expect(
+      shouldQueueIncrementalEvent(
+        const DataChangeEvent(
+          dataType: 'clipboard',
+          op: DataOp.create,
+          localId: 1,
+        ),
+        syncClipboardImages: false,
+        clipboardItem: ClipboardItem.withData(
+          type: ClipboardItemType.text,
+          textContent: 'x',
+        ),
+      ),
+      isTrue,
+    );
+  });
+
+  test('clipboard deletes remain eligible when image sync is disabled', () {
+    expect(
+      shouldQueueIncrementalEvent(
+        const DataChangeEvent(
+          dataType: 'clipboard',
+          op: DataOp.delete,
+          syncId: 'deleted-image',
+        ),
+        syncClipboardImages: false,
+      ),
+      isTrue,
+    );
+  });
+
+  test('non-clipboard events remain eligible when image sync is disabled', () {
+    expect(
+      shouldQueueIncrementalEvent(
+        const DataChangeEvent(dataType: 'todo', op: DataOp.create, localId: 1),
+        syncClipboardImages: false,
+      ),
+      isTrue,
+    );
+  });
+
   test(
     'event-loop queue coalesces an update into the immediate push batch',
     () async {
