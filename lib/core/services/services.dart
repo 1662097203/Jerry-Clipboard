@@ -15,6 +15,7 @@ export 'cloud_sync_scheduler.dart';
 export 'cloud_sync_coordinator.dart';
 export 'incremental_sync_service.dart';
 export 'app_feedback.dart';
+export 'manual_pull_action.dart';
 export 'local_data_cleanup_service.dart';
 export 'windows_backdrop_policy.dart';
 export 'sync_state_store.dart';

@@ -36,6 +36,7 @@ class _MainShellState extends ConsumerState<MainShell>
   final _todoCreateShortcut = NewItemShortcutController();
   final _noteCreateShortcut = NewItemShortcutController();
   late final NewItemShortcutDispatcher _createShortcutDispatcher;
+  late final ManualPullAction _manualPullAction;
   String? _lastVisualKey;
 
   static const _standardTimeTab = (Icons.schedule_rounded, '标准时间');
@@ -62,6 +63,11 @@ class _MainShellState extends ConsumerState<MainShell>
     );
     // 仅 Windows 平台注册全局 Enter 快捷键（Android 无桌面快捷键场景）
     if (Platform.isWindows) {
+      _manualPullAction = ManualPullAction(
+        sync: getCloudSyncService(),
+        runSerialized: CloudSyncCoordinator.shared.run,
+        feedback: publishAppFeedback,
+      );
       HardwareKeyboard.instance.addHandler(_handleGlobalEnter);
     }
   }
@@ -216,14 +222,35 @@ class _MainShellState extends ConsumerState<MainShell>
                   bottom: BorderSide(color: Theme.of(context).dividerColor),
                 ),
               ),
-              child: TabBar(
-                controller: _controller,
-                isScrollable: true,
-                tabAlignment: TabAlignment.start,
-                dividerColor: Colors.transparent,
-                tabs: [
-                  for (final tab in _allTabs)
-                    Tab(icon: Icon(tab.$1, size: 18), text: tab.$2),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: TabBar(
+                      controller: _controller,
+                      isScrollable: true,
+                      tabAlignment: TabAlignment.start,
+                      dividerColor: Colors.transparent,
+                      tabs: [
+                        for (final tab in _allTabs)
+                          Tab(icon: Icon(tab.$1, size: 18), text: tab.$2),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  FilledButton.tonalIcon(
+                    style: FilledButton.styleFrom(
+                      visualDensity: VisualDensity.compact,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 8,
+                      ),
+                    ),
+                    onPressed: _manualPullAction.isRunning
+                        ? null
+                        : _runManualPull,
+                    icon: const Icon(Icons.cloud_download_rounded, size: 18),
+                    label: const Text('同步'),
+                  ),
                 ],
               ),
             ),
@@ -310,6 +337,18 @@ class _MainShellState extends ConsumerState<MainShell>
   void _startTodoFocus(TodoItem todo) {
     ref.read(pomodoroNotifierProvider.notifier).startForTodo(todo);
     _controller.animateTo(4);
+  }
+
+  Future<void> _runManualPull() async {
+    if (_manualPullAction.isRunning) return;
+    setState(() {});
+    try {
+      await _manualPullAction.run();
+    } catch (_) {
+      // The action already routes unexpected errors to the shared feedback.
+    } finally {
+      if (mounted) setState(() {});
+    }
   }
 
   Future<void> _showAppearanceSettings(AppSettings settings) async {
