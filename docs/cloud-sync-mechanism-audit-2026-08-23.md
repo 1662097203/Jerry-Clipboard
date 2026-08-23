@@ -4,7 +4,7 @@
 
 ## 入口与后端
 
-`CloudSyncService` 是三种传输的共同契约：仓库初始化、完整双向同步、全量推送、全量拉取、仅拉取、单条推送、墓碑推送以及 `commitAndPush` 均在 [`lib/core/services/cloud_sync_service.dart:48-107`](../lib/core/services/cloud_sync_service.dart) 声明。清空能力是独立的可选操作：默认实现返回“不支持”；接口还区分清空数据、清空数据并重写历史、按类型清空（同文件 `:115-136`）。
+`CloudSyncService` 是三种传输的共同契约：仓库初始化、完整双向同步、全量推送、全量拉取、仅拉取、单条推送、墓碑推送以及 `commitAndPush` 均在 [`lib/core/services/cloud_sync_service.dart:75-128`](../lib/core/services/cloud_sync_service.dart) 声明。清空能力是独立的可选操作：默认实现返回“不支持”；接口还区分清空数据、清空数据并重写历史、按类型清空（同文件 `:136-157`）。
 
 - Windows/桌面非 SSH 使用 `GitSyncService`（Git CLI）；它在本地工作树写文件，随后 fetch、处理远端领先关系并 commit/push（[`lib/core/services/git_sync_service.dart:2255-2310`](../lib/core/services/git_sync_service.dart)）。
 - REST 后端使用 `RestCloudSyncService`（Contents API + Token）。每条 PUT/删除已经是远端提交，`commitAndPush` 明确是 no-op true（[`lib/core/services/rest_cloud_sync_service.dart:1034-1044`](../lib/core/services/rest_cloud_sync_service.dart)、`:1231-1237`）。
@@ -20,7 +20,7 @@ Windows 顶部手动拉取持有的是 `getCloudSyncService` 解析器，而不�
 
 实际即时路径是：
 
-`DatabaseService.changes` → `IncrementalSyncService._onEvent` → `ImmediateSyncEventQueue` → `_flushUnlocked` → create/update 调 `pushSingle`，delete 调 `pushTombstone` → 有成功项时调 `commitAndPush`（[`lib/core/services/incremental_sync_service.dart:224-240`](../lib/core/services/incremental_sync_service.dart)、`:289-410`）。
+`DatabaseService.changes` → `IncrementalSyncService._onEvent` → `IncrementalEventIngress` → `ImmediateSyncEventQueue` → `_flushQueuedEvents` → create/update 调 `pushSingle`，delete 调 `pushTombstone` → 有成功项时调 `commitAndPush`（[`lib/core/services/incremental_sync_service.dart:272-355`](../lib/core/services/incremental_sync_service.dart)、`:410-505`）。
 
 队列以微任务合并同一对象的连续事件；delete 优先于后续同对象写入。批次开始前先等待删除状态持久化，随后经 coordinator 执行。失败批次按指数退避重试，初始 250ms、最大 30s；异常时原始事件重新入队（同文件 `:56-141`、`:292-309`）。成功提交后才更新同步时间、完成墓碑状态并发出成功提示；部分失败或无成功项会发失败提示。
 
@@ -41,7 +41,7 @@ Windows 顶部手动拉取持有的是 `getCloudSyncService` 解析器，而不�
 ## 完整同步、仅拉取与索引轮询
 
 - `syncOnce` 是完整双向操作：先确保仓库并拉取远端增量，再推送本地数据。REST 明确按“拉取→推送”执行（[`lib/core/services/rest_cloud_sync_service.dart:503-553`](../lib/core/services/rest_cloud_sync_service.dart)）；SSH 复用一次 fetch 的对象集完成拉取和推送（[`lib/core/services/ssh_git_sync_service.dart:632-697`](../lib/core/services/ssh_git_sync_service.dart)）。
-- `pullOnly` 只把远端数据应用到本地，不上传本地变更；Windows 顶部“同步”按钮调用 `pullToLocal`，同样不执行本地上传（契约声明见 [`lib/core/services/cloud_sync_service.dart:66-74`](../lib/core/services/cloud_sync_service.dart)，按钮控制器见 [`lib/core/services/manual_pull_action.dart:17-40`](../lib/core/services/manual_pull_action.dart)）。各后端入口仍使用 cloud-sync batch（REST [`lib/core/services/rest_cloud_sync_service.dart:634-660`](../lib/core/services/rest_cloud_sync_service.dart)；Git/SSH 分别在各自 `pullOnly` 实现）。
+- `pullOnly` 只把远端数据应用到本地，不上传本地变更；Windows 顶部“同步”按钮调用 `pullToLocal`，同样不执行本地上传（契约声明见 [`lib/core/services/cloud_sync_service.dart:87-108`](../lib/core/services/cloud_sync_service.dart)，按钮控制器见 [`lib/core/services/manual_pull_action.dart:5-32`](../lib/core/services/manual_pull_action.dart)）。各后端入口仍使用 cloud-sync batch（REST [`lib/core/services/rest_cloud_sync_service.dart:634-660`](../lib/core/services/rest_cloud_sync_service.dart)；Git/SSH 分别在各自 `pullOnly` 实现）。
 - 自动调度使用 `RemoteIndexPollingPolicy`：先做墓碑维护，再调用 `syncRemoteIndex`，不会升级为完整同步；默认配置间隔为 30 分钟。Android WorkManager 受平台最小 15 分钟周期及联网约束影响（[`lib/core/services/cloud_sync_scheduler.dart:68-95`](../lib/core/services/cloud_sync_scheduler.dart)、`:121-158`）。
 - REST 索引轮询读取加密 `meta/sync_index.json`，只拉取 digest 不同的路径并在完成后清理过期墓碑（[`lib/core/services/rest_cloud_sync_service.dart:174-180`](../lib/core/services/rest_cloud_sync_service.dart)、`:571-631`）。Git 的轮询先 fetch、比较远端 HEAD/已同步 commit cursor，再按 diff 读取 Added/Modified/Deleted 文件（[`lib/core/services/git_sync_service.dart:1451-1525`](../lib/core/services/git_sync_service.dart)）；SSH/Git 当前共享完整 Git transport 路径，不能使用 REST Contents 索引 API，契约默认安全回退到 `syncOnce`（[`lib/core/services/cloud_sync_service.dart:66-74`](../lib/core/services/cloud_sync_service.dart)）。
 
