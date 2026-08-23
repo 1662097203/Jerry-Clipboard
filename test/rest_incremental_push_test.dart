@@ -1,13 +1,39 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
+import 'package:jerry_suite/core/models/models.dart';
+import 'package:jerry_suite/core/services/cloud_sync_config_service.dart';
+import 'package:jerry_suite/core/services/cloud_sync_service.dart';
+import 'package:jerry_suite/core/services/database_service.dart';
 import 'package:jerry_suite/core/services/rest_cloud_sync_service.dart';
 import 'package:jerry_suite/core/services/sync_digest_service.dart';
 import 'package:jerry_suite/core/services/sync_state_store.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  const pathProviderChannel = MethodChannel('plugins.flutter.io/path_provider');
+  late Directory imageSupport;
+
+  setUpAll(() async {
+    imageSupport = await Directory.systemTemp.createTemp('rest-image-skip-');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          pathProviderChannel,
+          (call) async => imageSupport.path,
+        );
+    await DatabaseService().initialize();
+  });
+
+  tearDownAll(() async {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(pathProviderChannel, null);
+    await DatabaseService().close();
+    if (await imageSupport.exists()) await imageSupport.delete(recursive: true);
+  });
+
   late Directory root;
 
   setUp(() async {
@@ -16,6 +42,32 @@ void main() {
 
   tearDown(() async {
     if (await root.exists()) await root.delete(recursive: true);
+  });
+
+  test('disabled image REST push skips API upload', () async {
+    await CloudSyncConfigService().save(
+      CloudSyncConfig(
+        repoUrl: 'https://example.test/owner/repo.git',
+        token: 'test-token',
+        aesKeyPath: '${imageSupport.path}${Platform.pathSeparator}unused.key',
+        syncClipboardImages: false,
+      ),
+    );
+    final image = ClipboardItem.withData(
+      type: ClipboardItemType.image,
+      imageData: [1],
+    );
+    await DatabaseService().addItem(image);
+
+    final result = await RestCloudSyncService().pushSingle(
+      DataChangeEvent(
+        dataType: 'clipboard',
+        op: DataOp.create,
+        localId: image.id,
+      ),
+    );
+
+    expect(result.kind, IncrementalPushKind.skipped);
   });
 
   test(

@@ -90,6 +90,48 @@ void main() {
   });
 
   test(
+    'disabled image queue dispatch skips transport, commit, and toast',
+    () async {
+      final sync = _RecordingSyncService();
+      final toasts = <String>[];
+      final queue = ImmediateSyncEventQueue(
+        onFlush: (events) async {
+          var uploaded = 0;
+          for (final event in events) {
+            final result = await dispatchQueuedIncrementalPush(
+              sync: sync,
+              event: event,
+              syncClipboardImages: false,
+              findClipboardItem: (_) async => ClipboardItem.withData(
+                type: ClipboardItemType.image,
+                imageData: [1],
+              ),
+            );
+            if (result.isUploaded) uploaded++;
+          }
+          if (uploaded > 0) {
+            await sync.commitAndPush(message: 'incremental');
+            toasts.add('同步成功');
+          }
+        },
+      );
+
+      queue.enqueue(
+        const DataChangeEvent(
+          dataType: 'clipboard',
+          op: DataOp.create,
+          localId: 1,
+        ),
+      );
+      await Future<void>.delayed(Duration.zero);
+
+      expect(sync.pushSingleCalls, 0);
+      expect(sync.commitCalls, 0);
+      expect(toasts, isEmpty);
+    },
+  );
+
+  test(
     'event-loop queue coalesces an update into the immediate push batch',
     () async {
       final delivered = <List<DataChangeEvent>>[];
@@ -205,4 +247,53 @@ void main() {
       expect(delivered, [failed]);
     },
   );
+}
+
+class _RecordingSyncService extends CloudSyncService {
+  var pushSingleCalls = 0;
+  var commitCalls = 0;
+
+  @override
+  bool get isSyncing => false;
+
+  @override
+  Future<bool> commitAndPush({required String message}) async {
+    commitCalls++;
+    return true;
+  }
+
+  @override
+  Future<bool> deleteSingle(String dataType, String? syncId) async => true;
+
+  @override
+  Future<bool> ensureRepository({SyncProgressCallback? onProgress}) async =>
+      true;
+
+  @override
+  Future<bool> isBackendAvailable() async => true;
+
+  @override
+  Future<SyncResult> pullOnly({SyncProgressCallback? onProgress}) async =>
+      SyncResult.ok(message: 'unused');
+
+  @override
+  Future<SyncResult> pullToLocal({SyncProgressCallback? onProgress}) async =>
+      SyncResult.ok(message: 'unused');
+
+  @override
+  Future<IncrementalPushResult> pushSingle(DataChangeEvent event) async {
+    pushSingleCalls++;
+    return const IncrementalPushResult.uploaded('uploaded');
+  }
+
+  @override
+  Future<bool> pushTombstone(String dataType, String syncId) async => true;
+
+  @override
+  Future<SyncResult> pushToCloud({SyncProgressCallback? onProgress}) async =>
+      SyncResult.ok(message: 'unused');
+
+  @override
+  Future<SyncResult> syncOnce({SyncProgressCallback? onProgress}) async =>
+      SyncResult.ok(message: 'unused');
 }

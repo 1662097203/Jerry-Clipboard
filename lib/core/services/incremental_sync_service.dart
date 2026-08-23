@@ -26,6 +26,30 @@ bool shouldQueueIncrementalEvent(
   return syncClipboardImages;
 }
 
+/// Applies the current policy immediately before the event reaches transport.
+/// This closes the configuration-change window between queueing and flushing.
+Future<IncrementalPushResult> dispatchQueuedIncrementalPush({
+  required CloudSyncService sync,
+  required DataChangeEvent event,
+  required bool syncClipboardImages,
+  required Future<ClipboardItem?> Function(int id) findClipboardItem,
+}) async {
+  ClipboardItem? clipboardItem;
+  if (event.dataType == 'clipboard' &&
+      event.op != DataOp.delete &&
+      event.localId != null) {
+    clipboardItem = await findClipboardItem(event.localId!);
+  }
+  if (!shouldQueueIncrementalEvent(
+    event,
+    syncClipboardImages: syncClipboardImages,
+    clipboardItem: clipboardItem,
+  )) {
+    return const IncrementalPushResult.skipped();
+  }
+  return sync.pushSingle(event);
+}
+
 /// Completes the durable state transition after a tombstone and its remote
 /// index have both been committed. A failed commit or any earlier item error
 /// intentionally leaves every deletion pending for retry.
@@ -397,12 +421,20 @@ class IncrementalSyncService {
               errors.add('${event.dataType}: 缺少 localId');
               continue;
             }
-            final sid = await _sync.pushSingle(event);
-            if (sid != null) {
-              pushed++;
-              completedEvents.add(event);
-            } else {
-              errors.add('${event.dataType} ${event.op}: 推送失败');
+            final result = await dispatchQueuedIncrementalPush(
+              sync: _sync,
+              event: event,
+              syncClipboardImages: _configService.config.syncClipboardImages,
+              findClipboardItem: _db.getClipboardItemById,
+            );
+            switch (result.kind) {
+              case IncrementalPushKind.uploaded:
+                pushed++;
+                completedEvents.add(event);
+              case IncrementalPushKind.skipped:
+                completedEvents.add(event);
+              case IncrementalPushKind.failed:
+                errors.add('${event.dataType} ${event.op}: 推送失败');
             }
           }
         } catch (e) {

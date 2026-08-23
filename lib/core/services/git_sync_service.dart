@@ -242,18 +242,30 @@ class GitSyncService extends CloudSyncService {
   /// 由 IncrementalSyncService 调用：监听到本地 create/update 事件后触发。
   /// 返回该条数据的 syncId（已存在则复用，否则新生成并持久化）。
   @override
-  Future<String?> pushSingle(DataChangeEvent event) async {
+  Future<IncrementalPushResult> pushSingle(DataChangeEvent event) async {
     final config = _configService.config;
-    if (!config.isConfigured || config.aesKeyPath == null) return null;
+    if (!config.isConfigured || config.aesKeyPath == null) {
+      return const IncrementalPushResult.failed();
+    }
 
     if (event.dataType == 'clipboard' &&
         event.op != DataOp.delete &&
         !config.syncClipboardImages &&
         event.localId != null) {
       final item = await _db.getClipboardItemById(event.localId!);
-      if (item?.isImage == true) return null;
+      if (item?.isImage == true) return const IncrementalPushResult.skipped();
     }
 
+    final syncId = await _pushSingle(event, config);
+    return syncId == null
+        ? const IncrementalPushResult.failed()
+        : IncrementalPushResult.uploaded(syncId);
+  }
+
+  Future<String?> _pushSingle(
+    DataChangeEvent event,
+    CloudSyncConfig config,
+  ) async {
     final repoDir = await _repoDir();
     final typeDir = Directory(
       p.join(repoDir.path, _dataTypeDirs[event.dataType]!),

@@ -85,7 +85,8 @@ class _RecordingSyncService extends CloudSyncService {
       SyncResult.ok(message: 'unused');
 
   @override
-  Future<String?> pushSingle(DataChangeEvent event) async => 'unused';
+  Future<IncrementalPushResult> pushSingle(DataChangeEvent event) async =>
+      const IncrementalPushResult.uploaded('unused');
 
   @override
   Future<bool> pushTombstone(String dataType, String syncId) async => true;
