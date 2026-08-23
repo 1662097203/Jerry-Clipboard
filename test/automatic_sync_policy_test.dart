@@ -113,6 +113,79 @@ void main() {
     );
   });
 
+  test('clipboard lookup failure keeps the event eligible for retry', () async {
+    final queued = <DataChangeEvent>[];
+    final ingress = IncrementalEventIngress(
+      onEnqueue: queued.add,
+      findClipboardItem: (_) async => throw StateError('isar unavailable'),
+      syncClipboardImages: () => false,
+    );
+
+    await ingress.add(
+      const DataChangeEvent(
+        dataType: 'clipboard',
+        op: DataOp.update,
+        localId: 4,
+      ),
+    );
+
+    expect(queued, hasLength(1));
+    expect(queued.single.localId, 4);
+  });
+
+  test(
+    'clipboard ingress preserves create-update-delete order during lookup',
+    () async {
+      final queued = <DataChangeEvent>[];
+      final releaseLookup = Completer<void>();
+      final ingress = IncrementalEventIngress(
+        onEnqueue: queued.add,
+        findClipboardItem: (_) async {
+          await releaseLookup.future;
+          return ClipboardItem.withData(
+            type: ClipboardItemType.text,
+            textContent: 'x',
+          );
+        },
+        syncClipboardImages: () => false,
+      );
+
+      final create = ingress.add(
+        const DataChangeEvent(
+          dataType: 'clipboard',
+          op: DataOp.create,
+          localId: 5,
+        ),
+      );
+      final update = ingress.add(
+        const DataChangeEvent(
+          dataType: 'clipboard',
+          op: DataOp.update,
+          localId: 5,
+        ),
+      );
+      final delete = ingress.add(
+        const DataChangeEvent(
+          dataType: 'clipboard',
+          op: DataOp.delete,
+          localId: 5,
+          syncId: 'clip-5',
+        ),
+      );
+
+      await Future<void>.delayed(Duration.zero);
+      expect(queued, isEmpty);
+      releaseLookup.complete();
+      await Future.wait([create, update, delete]);
+
+      expect(queued.map((event) => event.op), [
+        DataOp.create,
+        DataOp.update,
+        DataOp.delete,
+      ]);
+    },
+  );
+
   test(
     'disabled image queue dispatch skips transport, commit, and toast',
     () async {
@@ -154,6 +227,51 @@ void main() {
       expect(toasts, isEmpty);
     },
   );
+
+  test('production ingress serializes rapid clipboard mutations', () async {
+    await CloudSyncConfigService().save(
+      CloudSyncConfig(
+        repoUrl: 'https://example.test/owner/repo.git',
+        token: 'test-token',
+        aesKeyPath: '${support.path}${Platform.pathSeparator}unused.key',
+        syncClipboardImages: true,
+      ),
+    );
+    final item = ClipboardItem.withData(
+      type: ClipboardItemType.text,
+      textContent: 'x',
+    );
+    await DatabaseService().addItem(item);
+    final sync = _RecordingSyncService();
+    final service = IncrementalSyncService.forTesting(sync: sync);
+
+    service.ingestForTesting(
+      DataChangeEvent(
+        dataType: 'clipboard',
+        op: DataOp.create,
+        localId: item.id,
+      ),
+    );
+    service.ingestForTesting(
+      DataChangeEvent(
+        dataType: 'clipboard',
+        op: DataOp.update,
+        localId: item.id,
+      ),
+    );
+    service.ingestForTesting(
+      DataChangeEvent(
+        dataType: 'clipboard',
+        op: DataOp.delete,
+        localId: item.id,
+        syncId: 'clip-order',
+      ),
+    );
+    await Future<void>.delayed(const Duration(milliseconds: 30));
+
+    expect(sync.pushedEvents.map((event) => event.op), [DataOp.create]);
+    expect(sync.tombstones, ['clip-order']);
+  });
 
   test(
     'production incremental flush emits no toast for a disabled image',
@@ -315,6 +433,8 @@ class _RecordingSyncService extends CloudSyncService {
   var pushSingleCalls = 0;
   var commitCalls = 0;
   var ensureRepositoryCalls = 0;
+  final pushedEvents = <DataChangeEvent>[];
+  final tombstones = <String>[];
 
   @override
   bool get isSyncing => false;
@@ -348,11 +468,15 @@ class _RecordingSyncService extends CloudSyncService {
   @override
   Future<IncrementalPushResult> pushSingle(DataChangeEvent event) async {
     pushSingleCalls++;
+    pushedEvents.add(event);
     return const IncrementalPushResult.uploaded('uploaded');
   }
 
   @override
-  Future<bool> pushTombstone(String dataType, String syncId) async => true;
+  Future<bool> pushTombstone(String dataType, String syncId) async {
+    tombstones.add(syncId);
+    return true;
+  }
 
   @override
   Future<SyncResult> pushToCloud({SyncProgressCallback? onProgress}) async =>

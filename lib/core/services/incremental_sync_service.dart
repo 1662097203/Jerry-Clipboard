@@ -26,6 +26,53 @@ bool shouldQueueIncrementalEvent(
   return syncClipboardImages;
 }
 
+/// Serializes policy lookups with queue insertion so rapid local mutations
+/// cannot overtake one another while an Isar read is in flight.
+class IncrementalEventIngress {
+  IncrementalEventIngress({
+    required this.onEnqueue,
+    required this.findClipboardItem,
+    required this.syncClipboardImages,
+  });
+
+  final void Function(DataChangeEvent event) onEnqueue;
+  final Future<ClipboardItem?> Function(int id) findClipboardItem;
+  final bool Function() syncClipboardImages;
+  Future<void> _tail = Future<void>.value();
+
+  Future<void> add(DataChangeEvent event) {
+    final next = _tail.then((_) async {
+      if (event.dataType != 'clipboard' || event.op == DataOp.delete) {
+        onEnqueue(event);
+        return;
+      }
+      ClipboardItem? item;
+      try {
+        if (event.localId != null) {
+          item = await findClipboardItem(event.localId!);
+        }
+      } catch (error) {
+        // A lookup failure must remain retryable; backend policy guards are
+        // still applied at dispatch time.
+        debugPrint('[IncrementalSync] clipboard policy lookup failed: $error');
+        onEnqueue(event);
+        return;
+      }
+      if (shouldQueueIncrementalEvent(
+        event,
+        syncClipboardImages: syncClipboardImages(),
+        clipboardItem: item,
+      )) {
+        onEnqueue(event);
+      }
+    });
+    _tail = next.catchError((Object error, StackTrace stack) {
+      debugPrint('[IncrementalSync] ingress failed: $error');
+    });
+    return next;
+  }
+}
+
 /// Applies the current policy immediately before the event reaches transport.
 /// This closes the configuration-change window between queueing and flushing.
 Future<IncrementalPushResult> dispatchQueuedIncrementalPush({
@@ -227,6 +274,11 @@ class IncrementalSyncService {
   late final ImmediateSyncEventQueue _queue = ImmediateSyncEventQueue(
     onFlush: _flushQueuedEvents,
   );
+  late final IncrementalEventIngress _ingress = IncrementalEventIngress(
+    onEnqueue: _queue.enqueue,
+    findClipboardItem: _db.getClipboardItemById,
+    syncClipboardImages: () => _configService.config.syncClipboardImages,
+  );
 
   /// 同步状态流：每条数据同步完成后发送一个 [SyncToastEvent]，供 UI 显示提示条
   final _toastController = StreamController<SyncToastEvent>.broadcast();
@@ -243,6 +295,9 @@ class IncrementalSyncService {
 
   @visibleForTesting
   void enqueueForTesting(DataChangeEvent event) => _queue.enqueue(event);
+
+  @visibleForTesting
+  void ingestForTesting(DataChangeEvent event) => _onEvent(event);
 
   void _toast(bool success, String message) {
     if (!_toastController.isClosed) {
@@ -282,36 +337,9 @@ class IncrementalSyncService {
     final config = _configService.config;
     if (!config.isConfigured || config.aesKeyPath == null) return;
 
-    if (event.dataType == 'clipboard' && event.op != DataOp.delete) {
-      unawaited(
-        _enqueueClipboardEventIfEligible(
-          event,
-          syncClipboardImages: config.syncClipboardImages,
-        ),
-      );
-      return;
-    }
-
-    _queue.enqueue(event);
+    _ingress.add(event);
 
     // 重置防抖定时器
-  }
-
-  Future<void> _enqueueClipboardEventIfEligible(
-    DataChangeEvent event, {
-    required bool syncClipboardImages,
-  }) async {
-    final localId = event.localId;
-    final item = localId == null
-        ? null
-        : await _db.getClipboardItemById(localId);
-    if (shouldQueueIncrementalEvent(
-      event,
-      syncClipboardImages: syncClipboardImages,
-      clipboardItem: item,
-    )) {
-      _queue.enqueue(event);
-    }
   }
 
   Future<void> _recordLocalDeletion(DataChangeEvent event) async {
