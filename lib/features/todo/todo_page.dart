@@ -6,7 +6,10 @@ import 'package:intl/intl.dart';
 
 import '../../core/models/models.dart';
 import '../../core/providers/providers.dart';
+import '../../core/services/services.dart';
 import '../../shared/utils/new_item_shortcut_controller.dart';
+import 'todo_calendar_page.dart';
+import 'todo_history_page.dart';
 import 'widgets/priority_field.dart';
 
 List<DateTime> todoDateStripDates(DateTime center) => List.generate(
@@ -103,6 +106,8 @@ class TodoDesktopToolbar extends StatelessWidget {
     required this.view,
     required this.stats,
     required this.addAction,
+    this.monthAction,
+    this.historyAction,
     this.compact = false,
   });
 
@@ -111,6 +116,8 @@ class TodoDesktopToolbar extends StatelessWidget {
   final Widget view;
   final Widget stats;
   final Widget addAction;
+  final Widget? monthAction;
+  final Widget? historyAction;
   final bool compact;
 
   @override
@@ -129,6 +136,14 @@ class TodoDesktopToolbar extends StatelessWidget {
         const SizedBox(width: 4),
         action(stats),
         const SizedBox(width: 4),
+        if (monthAction != null) ...[
+          action(monthAction!),
+          const SizedBox(width: 4),
+        ],
+        if (historyAction != null) ...[
+          action(historyAction!),
+          const SizedBox(width: 4),
+        ],
         action(addAction, width: compact ? 112 : 136),
       ],
     );
@@ -145,12 +160,16 @@ class TodoCompactToolbar extends StatelessWidget {
     required this.addAction,
     required this.activeCount,
     required this.completedCount,
+    this.monthAction,
+    this.historyAction,
   });
 
   final Widget today;
   final Widget addAction;
   final int activeCount;
   final int completedCount;
+  final Widget? monthAction;
+  final Widget? historyAction;
 
   @override
   Widget build(BuildContext context) {
@@ -165,6 +184,22 @@ class TodoCompactToolbar extends StatelessWidget {
             addAction: addAction,
           ),
         ),
+        if (monthAction != null) ...[
+          const SizedBox(width: 4),
+          SizedBox(
+            height: todoToolbarActionHeight(compact: true),
+            width: 42,
+            child: monthAction,
+          ),
+        ],
+        if (historyAction != null) ...[
+          const SizedBox(width: 4),
+          SizedBox(
+            height: todoToolbarActionHeight(compact: true),
+            width: 42,
+            child: historyAction,
+          ),
+        ],
       ],
     );
   }
@@ -283,6 +318,32 @@ class _TodoPageState extends ConsumerState<TodoPage> {
 
   void _closeEditor() => setState(() => _editing = null);
 
+  Future<void> _openTodoSecondaryPage(Widget page) async {
+    await Navigator.of(context).push<void>(
+      PageRouteBuilder<void>(
+        pageBuilder: (context, animation, secondaryAnimation) => page,
+        transitionDuration: const Duration(milliseconds: 280),
+        reverseTransitionDuration: const Duration(milliseconds: 240),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
+          final position = Tween<Offset>(
+            begin: const Offset(1, 0),
+            end: Offset.zero,
+          ).chain(CurveTween(curve: Curves.easeOutCubic));
+          return SlideTransition(
+            position: animation.drive(position),
+            child: child,
+          );
+        },
+      ),
+    );
+  }
+
+  Future<void> _openTodoCalendar() =>
+      _openTodoSecondaryPage(const TodoCalendarPage());
+
+  Future<void> _openTodoHistory() =>
+      _openTodoSecondaryPage(const TodoHistoryPage());
+
   void _goToToday() {
     final now = DateTime.now();
     setState(() {
@@ -303,14 +364,10 @@ class _TodoPageState extends ConsumerState<TodoPage> {
           .read(todoNotifierProvider.notifier)
           .carryToNextDay(item);
       if (!mounted || !moved) return;
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(const SnackBar(content: Text('已顺延到明天')));
+      publishAppFeedback(success: true, message: '已顺延到明天');
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text('顺延失败：$error')));
+      publishAppFeedback(success: false, message: '顺延失败：$error');
     }
   }
 
@@ -385,6 +442,18 @@ class _TodoPageState extends ConsumerState<TodoPage> {
                     onTap: _toggleCreate,
                     compact: toolbarCompact,
                   );
+                  final monthAction = _TodoSecondaryAction(
+                    icon: Icons.calendar_month_outlined,
+                    label: '月视图',
+                    compact: toolbarCompact,
+                    onTap: _openTodoCalendar,
+                  );
+                  final historyAction = _TodoSecondaryAction(
+                    icon: Icons.history_rounded,
+                    label: '历史',
+                    compact: toolbarCompact,
+                    onTap: _openTodoHistory,
+                  );
 
                   if (constraints.maxWidth >= 720) {
                     return TodoDesktopToolbar(
@@ -405,6 +474,8 @@ class _TodoPageState extends ConsumerState<TodoPage> {
                         activeCount: active.length,
                         completedCount: done.length,
                       ),
+                      monthAction: monthAction,
+                      historyAction: historyAction,
                       addAction: addAction,
                       compact: toolbarCompact,
                     );
@@ -430,6 +501,8 @@ class _TodoPageState extends ConsumerState<TodoPage> {
                           activeCount: active.length,
                           completedCount: done.length,
                           addAction: addAction,
+                          monthAction: monthAction,
+                          historyAction: historyAction,
                         ),
                       ],
                     );
@@ -453,7 +526,13 @@ class _TodoPageState extends ConsumerState<TodoPage> {
                         spacing: compact ? 4 : 8,
                         runSpacing: compact ? 4 : 8,
                         crossAxisAlignment: WrapCrossAlignment.center,
-                        children: [todayAction, viewAction, addAction],
+                        children: [
+                          todayAction,
+                          viewAction,
+                          monthAction,
+                          historyAction,
+                          addAction,
+                        ],
                       ),
                     ],
                   );
@@ -730,6 +809,49 @@ class _ToolbarButton extends StatelessWidget {
           SizedBox(width: compact ? 4 : 6),
           Text(label, style: compact ? const TextStyle(fontSize: 13) : null),
         ],
+      ),
+    );
+  }
+}
+
+class _TodoSecondaryAction extends StatelessWidget {
+  const _TodoSecondaryAction({
+    required this.icon,
+    required this.label,
+    required this.compact,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final bool compact;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    if (compact) {
+      return IconButton(
+        onPressed: onTap,
+        tooltip: label,
+        icon: Icon(icon, size: 18),
+        style: IconButton.styleFrom(
+          backgroundColor: Theme.of(
+            context,
+          ).colorScheme.primary.withValues(alpha: 0.08),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+            side: BorderSide(color: Theme.of(context).dividerColor),
+          ),
+        ),
+      );
+    }
+    return FilledButton.tonalIcon(
+      onPressed: onTap,
+      icon: Icon(icon, size: 18),
+      label: Text(label),
+      style: FilledButton.styleFrom(
+        visualDensity: VisualDensity.compact,
+        padding: const EdgeInsets.symmetric(horizontal: 10),
       ),
     );
   }

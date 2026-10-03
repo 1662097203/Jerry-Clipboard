@@ -9,6 +9,7 @@ import '../models/models.dart';
 import 'sync_state_store.dart';
 import '../models/sync_state.dart';
 import 'ntp_time_domain.dart';
+import 'todo_calendar_service.dart';
 
 /// 数据变更操作类型
 enum DataOp { create, update, delete }
@@ -609,7 +610,8 @@ class DatabaseService {
       if (parentSyncId != null && parentSyncId.isNotEmpty) {
         item.parentSyncId = parentSyncId;
       }
-      final itemChanged = oldGroupSyncId != item.groupSyncId ||
+      final itemChanged =
+          oldGroupSyncId != item.groupSyncId ||
           oldParentSyncId != item.parentSyncId;
       if (itemChanged || groupChanged || parentChanged) {
         await _isar.writeTxn(() async {
@@ -1211,6 +1213,198 @@ class DatabaseService {
     // createdAt permanently hid a fresh row once the table exceeded one page.
     // Sync/export callers use the unbounded ordering above and are unchanged.
     return queryTodoUiPage(_isar.todoItems, limit: limit, offset: offset);
+  }
+
+  /// Returns one lightweight count DTO per day. Task bodies are never
+  /// materialized, which keeps the month view bounded even for busy months.
+  Future<List<TodoDaySummary>> getTodoMonthSummaries(DateTime month) async {
+    final start = startOfTodoMonth(month);
+    final end = endOfTodoMonth(month);
+    final result = <TodoDaySummary>[];
+    for (
+      var date = start;
+      date.isBefore(end);
+      date = date.add(const Duration(days: 1))
+    ) {
+      final next = date.add(const Duration(days: 1));
+      final active = await _isar.todoItems
+          .filter()
+          .isCompletedEqualTo(false)
+          .dueDateGreaterThan(date, include: true)
+          .dueDateLessThan(next)
+          .count();
+      final completed = await _isar.todoItems
+          .filter()
+          .isCompletedEqualTo(true)
+          .dueDateGreaterThan(date, include: true)
+          .dueDateLessThan(next)
+          .count();
+      result.add(
+        TodoDaySummary(
+          date: date,
+          activeCount: active,
+          completedCount: completed,
+        ),
+      );
+    }
+    return result;
+  }
+
+  Future<TodoPageResult> getTodosForDate(
+    DateTime date, {
+    int limit = 50,
+    int offset = 0,
+  }) async {
+    final start = startOfTodoDay(date);
+    final end = start.add(const Duration(days: 1));
+    final query = _isar.todoItems
+        .filter()
+        .dueDateGreaterThan(start, include: true)
+        .dueDateLessThan(end)
+        .sortByIsCompleted()
+        .thenByPriority()
+        .thenByDueDate()
+        .thenByCreatedAtDesc();
+    final items = await query.offset(offset).limit(limit).findAll();
+    return TodoPageResult(items: items, hasMore: items.length == limit);
+  }
+
+  Future<TodoPageResult> getHistoricalIncompleteTodos({
+    DateTime? today,
+    int limit = 50,
+    int offset = 0,
+  }) async {
+    final day = startOfTodoDay(today ?? DateTime.now());
+    final query = _isar.todoItems
+        .filter()
+        .isCompletedEqualTo(false)
+        .dueDateLessThan(day)
+        .sortByDueDateDesc()
+        .thenByCreatedAtDesc();
+    final items = await query.offset(offset).limit(limit).findAll();
+    return TodoPageResult(items: items, hasMore: items.length == limit);
+  }
+
+  Future<TodoPageResult> getUndatedIncompleteTodos({
+    int limit = 50,
+    int offset = 0,
+  }) async {
+    final query = _isar.todoItems
+        .filter()
+        .isCompletedEqualTo(false)
+        .dueDateIsNull()
+        .sortByCreatedAtDesc();
+    final items = await query.offset(offset).limit(limit).findAll();
+    return TodoPageResult(items: items, hasMore: items.length == limit);
+  }
+
+  /// Reschedules only the selected unfinished rows in one transaction.
+  /// Remote identities are retained so the incremental sync layer updates the
+  /// existing cloud files instead of creating duplicates.
+  Future<int> rescheduleTodosByIds(
+    Iterable<Id> ids,
+    DateTime targetDate, {
+    DateTime? now,
+  }) async {
+    final uniqueIds = ids.toSet();
+    if (uniqueIds.isEmpty) return 0;
+    final effectiveNow = now ?? DateTime.now();
+    final events = <DataChangeEvent>[];
+    await _isar.writeTxn(() async {
+      await _rescheduleTodoIdsInTxn(
+        uniqueIds,
+        targetDate: targetDate,
+        now: effectiveNow,
+        events: events,
+      );
+    });
+    for (final event in events) {
+      _emit(event, force: true);
+    }
+    return events.length;
+  }
+
+  Future<int> rescheduleTodosForDate(
+    DateTime sourceDate,
+    DateTime targetDate, {
+    DateTime? now,
+  }) async {
+    final effectiveNow = now ?? DateTime.now();
+    final events = <DataChangeEvent>[];
+    await _isar.writeTxn(() async {
+      final start = startOfTodoDay(sourceDate);
+      final end = start.add(const Duration(days: 1));
+      final ids = await _isar.todoItems
+          .filter()
+          .isCompletedEqualTo(false)
+          .dueDateGreaterThan(start, include: true)
+          .dueDateLessThan(end)
+          .idProperty()
+          .findAll();
+      await _rescheduleTodoIdsInTxn(
+        ids.toSet(),
+        targetDate: targetDate,
+        now: effectiveNow,
+        events: events,
+      );
+    });
+    for (final event in events) {
+      _emit(event, force: true);
+    }
+    return events.length;
+  }
+
+  Future<int> rescheduleTodosInMonth(
+    DateTime month,
+    DateTime targetDate, {
+    DateTime? now,
+  }) async {
+    final effectiveNow = now ?? DateTime.now();
+    final events = <DataChangeEvent>[];
+    await _isar.writeTxn(() async {
+      final start = startOfTodoMonth(month);
+      final end = endOfTodoMonth(month);
+      final ids = await _isar.todoItems
+          .filter()
+          .isCompletedEqualTo(false)
+          .dueDateGreaterThan(start, include: true)
+          .dueDateLessThan(end)
+          .idProperty()
+          .findAll();
+      await _rescheduleTodoIdsInTxn(
+        ids.toSet(),
+        targetDate: targetDate,
+        now: effectiveNow,
+        events: events,
+      );
+    });
+    for (final event in events) {
+      _emit(event, force: true);
+    }
+    return events.length;
+  }
+
+  Future<void> _rescheduleTodoIdsInTxn(
+    Set<Id> ids, {
+    required DateTime targetDate,
+    required DateTime now,
+    required List<DataChangeEvent> events,
+  }) async {
+    for (final id in ids) {
+      final existing = await _isar.todoItems.get(id);
+      if (existing == null || existing.isCompleted) continue;
+      final changed = prepareTodoForDate(existing, targetDate, defaultTime: now)
+        ..updatedAt = now;
+      await _isar.todoItems.put(changed);
+      events.add(
+        DataChangeEvent(
+          dataType: 'todo',
+          op: DataOp.update,
+          syncId: changed.syncId,
+          localId: changed.id,
+        ),
+      );
+    }
   }
 
   Future<void> saveTodo(

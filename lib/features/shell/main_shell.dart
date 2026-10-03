@@ -22,8 +22,48 @@ import '../time/ntp_settings_card.dart';
 import 'cloud_sync_settings.dart';
 import 'local_data_management.dart';
 
+typedef ManualPullActionFactory =
+    ManualPullAction Function({
+      required CloudSyncService Function() getCurrentSync,
+      required Future<T> Function<T>(Future<T> Function()) runSerialized,
+      required void Function({required bool success, required String message})
+      feedback,
+    });
+
+typedef WindowsBackdropApplier =
+    Future<void> Function({required bool darkMode});
+typedef WindowTitleBarBuilder = Widget Function(Widget child);
+typedef ShellTabPagesBuilder = List<Widget> Function();
+
 class MainShell extends ConsumerStatefulWidget {
-  const MainShell({super.key});
+  const MainShell({
+    super.key,
+    this.isWindowsOverride,
+    this.manualPullActionFactory,
+    this.applyWindowsBackdropOverride,
+    this.windowTitleBarBuilder,
+    this.tabPagesBuilder,
+    this.settingsOverride,
+  });
+
+  /// Test seam for exercising desktop-only controls on every host platform.
+  final bool? isWindowsOverride;
+
+  /// Creates the desktop pull action after its production dependencies are
+  /// assembled by [_MainShellState].
+  final ManualPullActionFactory? manualPullActionFactory;
+
+  /// Prevents widget tests from invoking the native acrylic plugin.
+  final WindowsBackdropApplier? applyWindowsBackdropOverride;
+
+  /// Replaces native title-bar chrome in widget tests.
+  final WindowTitleBarBuilder? windowTitleBarBuilder;
+
+  /// Supplies inert tab bodies to keep shell navigation tests focused.
+  final ShellTabPagesBuilder? tabPagesBuilder;
+
+  /// Supplies display settings without starting persistence-backed providers.
+  final AppSettings? settingsOverride;
 
   @override
   ConsumerState<MainShell> createState() => _MainShellState();
@@ -36,7 +76,10 @@ class _MainShellState extends ConsumerState<MainShell>
   final _todoCreateShortcut = NewItemShortcutController();
   final _noteCreateShortcut = NewItemShortcutController();
   late final NewItemShortcutDispatcher _createShortcutDispatcher;
+  late final ManualPullAction _manualPullAction;
   String? _lastVisualKey;
+
+  bool get _isWindows => widget.isWindowsOverride ?? Platform.isWindows;
 
   static const _standardTimeTab = (Icons.schedule_rounded, '标准时间');
 
@@ -61,7 +104,13 @@ class _MainShellState extends ConsumerState<MainShell>
       notes: _noteCreateShortcut,
     );
     // 仅 Windows 平台注册全局 Enter 快捷键（Android 无桌面快捷键场景）
-    if (Platform.isWindows) {
+    if (_isWindows) {
+      _manualPullAction =
+          (widget.manualPullActionFactory ?? ManualPullAction.new)(
+            getCurrentSync: getCloudSyncService,
+            runSerialized: CloudSyncCoordinator.shared.run,
+            feedback: publishAppFeedback,
+          );
       HardwareKeyboard.instance.addHandler(_handleGlobalEnter);
     }
   }
@@ -95,7 +144,7 @@ class _MainShellState extends ConsumerState<MainShell>
 
   @override
   void dispose() {
-    if (Platform.isWindows) {
+    if (_isWindows) {
       HardwareKeyboard.instance.removeHandler(_handleGlobalEnter);
     }
     _controller.dispose();
@@ -106,41 +155,48 @@ class _MainShellState extends ConsumerState<MainShell>
   Widget build(BuildContext context) {
     // 主题由 MaterialApp 统一解析；这里读取实际亮度，确保“跟随系统”
     // 时 Windows 窗口背景和页面主题保持一致。
-    final themePreference = ref.watch(
-      settingsNotifierProvider.select((s) => s.themeModePreference),
-    );
+    final themePreference =
+        widget.settingsOverride?.themeModePreference ??
+        ref.watch(
+          settingsNotifierProvider.select((s) => s.themeModePreference),
+        );
     final darkMode = Theme.of(context).brightness == Brightness.dark;
-    final windowOpacity = ref.watch(
-      settingsNotifierProvider.select((s) => s.windowOpacity),
-    );
+    final windowOpacity =
+        widget.settingsOverride?.windowOpacity ??
+        ref.watch(settingsNotifierProvider.select((s) => s.windowOpacity));
     final visualKey = '$themePreference:$darkMode:$windowOpacity';
     if (_lastVisualKey != visualKey) {
       _lastVisualKey = visualKey;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         // 仅 Windows 平台应用按系统版本选择的低成本窗口背景
-        if (Platform.isWindows) {
-          applyWindowsBackdrop(darkMode: darkMode);
+        if (_isWindows) {
+          (widget.applyWindowsBackdropOverride ?? applyWindowsBackdrop)(
+            darkMode: darkMode,
+          );
         }
       });
     }
 
     // 两个平台共享同一组页面
-    final tabPages = <Widget>[
-      const ClipboardPage(),
-      StickyNotesPage(createShortcut: _stickyCreateShortcut),
-      TodoPage(
-        createShortcut: _todoCreateShortcut,
-        onFocusTodo: _startTodoFocus,
-      ),
-      NotesPage(createShortcut: _noteCreateShortcut),
-      const PomodoroPage(),
-      const DashboardPage(),
-      const NtpTimePage(),
-    ];
+    final tabPages =
+        widget.tabPagesBuilder?.call() ??
+        <Widget>[
+          const ClipboardPage(),
+          StickyNotesPage(createShortcut: _stickyCreateShortcut),
+          TodoPage(
+            createShortcut: _todoCreateShortcut,
+            onFocusTodo: _startTodoFocus,
+          ),
+          NotesPage(createShortcut: _noteCreateShortcut),
+          const PomodoroPage(),
+          const DashboardPage(),
+          const NtpTimePage(),
+        ];
 
     // Windows：按系统版本使用 Mica 或不透明背景 + 渐变 + 自定义标题栏
-    if (Platform.isWindows) {
-      final settings = ref.read(settingsNotifierProvider);
+    if (_isWindows) {
+      final settings =
+          widget.settingsOverride ?? ref.read(settingsNotifierProvider)!;
       return _SyncToastOverlay(
         child: _buildWindowsShell(context, settings, darkMode, tabPages),
       );
@@ -174,8 +230,9 @@ class _MainShellState extends ConsumerState<MainShell>
         ),
         child: Column(
           children: [
-            WindowTitleBarBox(
-              child: MoveWindow(
+            (widget.windowTitleBarBuilder ??
+                (child) => WindowTitleBarBox(child: child))(
+              MoveWindow(
                 child: Padding(
                   padding: const EdgeInsets.only(left: 18),
                   child: Row(
@@ -216,14 +273,35 @@ class _MainShellState extends ConsumerState<MainShell>
                   bottom: BorderSide(color: Theme.of(context).dividerColor),
                 ),
               ),
-              child: TabBar(
-                controller: _controller,
-                isScrollable: true,
-                tabAlignment: TabAlignment.start,
-                dividerColor: Colors.transparent,
-                tabs: [
-                  for (final tab in _allTabs)
-                    Tab(icon: Icon(tab.$1, size: 18), text: tab.$2),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: TabBar(
+                      controller: _controller,
+                      isScrollable: true,
+                      tabAlignment: TabAlignment.start,
+                      dividerColor: Colors.transparent,
+                      tabs: [
+                        for (final tab in _allTabs)
+                          Tab(icon: Icon(tab.$1, size: 18), text: tab.$2),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  FilledButton.tonalIcon(
+                    style: FilledButton.styleFrom(
+                      visualDensity: VisualDensity.compact,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 8,
+                      ),
+                    ),
+                    onPressed: _manualPullAction.isRunning
+                        ? null
+                        : _runManualPull,
+                    icon: const Icon(Icons.cloud_download_rounded, size: 18),
+                    label: const Text('同步'),
+                  ),
                 ],
               ),
             ),
@@ -312,6 +390,18 @@ class _MainShellState extends ConsumerState<MainShell>
     _controller.animateTo(4);
   }
 
+  Future<void> _runManualPull() async {
+    if (_manualPullAction.isRunning) return;
+    setState(() {});
+    try {
+      await _manualPullAction.run();
+    } catch (_) {
+      // The action already routes unexpected errors to the shared feedback.
+    } finally {
+      if (mounted) setState(() {});
+    }
+  }
+
   Future<void> _showAppearanceSettings(AppSettings settings) async {
     final result = await Navigator.of(context).push<AppSettings>(
       PageRouteBuilder<AppSettings>(
@@ -335,11 +425,10 @@ class _MainShellState extends ConsumerState<MainShell>
     if (result != null) {
       await ref.read(settingsNotifierProvider.notifier).updateSettings(result);
       await ref.read(ntpNotifierProvider.notifier).configure(result);
-      if (Platform.isWindows &&
-          result.hotkeyShowWindow != settings.hotkeyShowWindow) {
+      if (_isWindows && result.hotkeyShowWindow != settings.hotkeyShowWindow) {
         await HotkeyService().updateHotkey(result.hotkeyShowWindow);
       }
-    } else if (Platform.isWindows) {
+    } else if (_isWindows) {
       // 取消时回退预览效果
       await applyWindowsBackdrop(
         darkMode: settings.resolvesDarkMode(
@@ -941,9 +1030,7 @@ class _DataManagementPanelState extends State<_DataManagementPanel> {
       await action();
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('操作失败：$e')));
+        publishAppFeedback(success: false, message: '操作失败：$e');
       }
     } finally {
       if (mounted) setState(() => _processing = false);
@@ -959,21 +1046,16 @@ class _DataManagementPanelState extends State<_DataManagementPanel> {
         final config = CloudSyncConfigService();
         if (!config.config.isConfigured) {
           if (mounted) {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(const SnackBar(content: Text('未配置云同步，无法清理')));
+            publishAppFeedback(success: false, message: '未配置云同步，无法清理');
           }
           return;
         }
         final result = await CloudSyncCoordinator().run(sync.clearCloudData);
         if (result.success) await CloudSyncScheduler().stop();
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                result.success ? result.message : '清理失败：${result.message}',
-              ),
-            ),
+          publishAppFeedback(
+            success: result.success,
+            message: result.success ? result.message : '清理失败：${result.message}',
           );
         }
       },
@@ -991,9 +1073,7 @@ class _DataManagementPanelState extends State<_DataManagementPanel> {
         final config = CloudSyncConfigService();
         if (!config.config.isConfigured) {
           if (mounted) {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(const SnackBar(content: Text('未配置云同步，无法清理')));
+            publishAppFeedback(success: false, message: '未配置云同步，无法清理');
           }
           return;
         }
@@ -1002,12 +1082,11 @@ class _DataManagementPanelState extends State<_DataManagementPanel> {
         );
         if (result.success) await CloudSyncScheduler().stop();
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                result.success ? result.message : '彻底清理失败：${result.message}',
-              ),
-            ),
+          publishAppFeedback(
+            success: result.success,
+            message: result.success
+                ? result.message
+                : '彻底清理失败：${result.message}',
           );
         }
       },
@@ -1023,9 +1102,7 @@ class _DataManagementPanelState extends State<_DataManagementPanel> {
         final config = CloudSyncConfigService();
         if (!config.config.isConfigured) {
           if (mounted) {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(const SnackBar(content: Text('未配置云同步，无法清理')));
+            publishAppFeedback(success: false, message: '未配置云同步，无法清理');
           }
           return;
         }
@@ -1034,12 +1111,9 @@ class _DataManagementPanelState extends State<_DataManagementPanel> {
         );
         if (result.success) await CloudSyncScheduler().stop();
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                result.success ? result.message : '清理失败：${result.message}',
-              ),
-            ),
+          publishAppFeedback(
+            success: result.success,
+            message: result.success ? result.message : '清理失败：${result.message}',
           );
         }
       },
@@ -1053,8 +1127,9 @@ class _DataManagementPanelState extends State<_DataManagementPanel> {
       action: () async {
         final deleted = await _localCleanup.clearDataType(dataType);
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('已清除本地$label $deleted 条；自动同步已暂停')),
+          publishAppFeedback(
+            success: true,
+            message: '已清除本地$label $deleted 条；自动同步已暂停',
           );
         }
       },
@@ -1069,9 +1144,10 @@ class _DataManagementPanelState extends State<_DataManagementPanel> {
       action: () async {
         final deleted = await _localCleanup.clearAllData();
         if (mounted) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text('已清除本地数据 $deleted 条；自动同步已暂停')));
+          publishAppFeedback(
+            success: true,
+            message: '已清除本地数据 $deleted 条；自动同步已暂停',
+          );
         }
       },
     );
@@ -1086,12 +1162,9 @@ class _DataManagementPanelState extends State<_DataManagementPanel> {
       action: () async {
         final deleted = await _localCleanup.clearLocalSyncRepository();
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                deleted ? '本地同步仓库已清除；自动同步已暂停' : '本地同步仓库不存在；自动同步已暂停',
-              ),
-            ),
+          publishAppFeedback(
+            success: true,
+            message: deleted ? '本地同步仓库已清除；自动同步已暂停' : '本地同步仓库不存在；自动同步已暂停',
           );
         }
       },

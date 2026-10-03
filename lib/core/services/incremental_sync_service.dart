@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
 
+import '../models/clipboard_item.dart';
 import 'cloud_sync_config_service.dart';
 import 'cloud_sync_factory.dart';
 import 'cloud_sync_service.dart';
@@ -8,6 +9,93 @@ import 'database_service.dart';
 import 'sync_serializer.dart';
 import 'sync_digest_service.dart';
 import 'sync_state_store.dart';
+
+/// Determines whether a local change should enter incremental cloud sync.
+///
+/// Clipboard deletes are intentionally never filtered: their tombstones must
+/// reach every device even if the deleted item was an image. A missing local
+/// row also remains eligible so the existing retry/error handling can decide
+/// how to recover it.
+bool shouldQueueIncrementalEvent(
+  DataChangeEvent event, {
+  required bool syncClipboardImages,
+  ClipboardItem? clipboardItem,
+}) {
+  if (event.dataType != 'clipboard' || event.op == DataOp.delete) return true;
+  if (clipboardItem?.isImage != true) return true;
+  return syncClipboardImages;
+}
+
+/// Serializes policy lookups with queue insertion so rapid local mutations
+/// cannot overtake one another while an Isar read is in flight.
+class IncrementalEventIngress {
+  IncrementalEventIngress({
+    required this.onEnqueue,
+    required this.findClipboardItem,
+    required this.syncClipboardImages,
+  });
+
+  final void Function(DataChangeEvent event) onEnqueue;
+  final Future<ClipboardItem?> Function(int id) findClipboardItem;
+  final bool Function() syncClipboardImages;
+  Future<void> _tail = Future<void>.value();
+
+  Future<void> add(DataChangeEvent event) {
+    final next = _tail.then((_) async {
+      if (event.dataType != 'clipboard' || event.op == DataOp.delete) {
+        onEnqueue(event);
+        return;
+      }
+      ClipboardItem? item;
+      try {
+        if (event.localId != null) {
+          item = await findClipboardItem(event.localId!);
+        }
+      } catch (error) {
+        // A lookup failure must remain retryable; backend policy guards are
+        // still applied at dispatch time.
+        debugPrint('[IncrementalSync] clipboard policy lookup failed: $error');
+        onEnqueue(event);
+        return;
+      }
+      if (shouldQueueIncrementalEvent(
+        event,
+        syncClipboardImages: syncClipboardImages(),
+        clipboardItem: item,
+      )) {
+        onEnqueue(event);
+      }
+    });
+    _tail = next.catchError((Object error, StackTrace stack) {
+      debugPrint('[IncrementalSync] ingress failed: $error');
+    });
+    return next;
+  }
+}
+
+/// Applies the current policy immediately before the event reaches transport.
+/// This closes the configuration-change window between queueing and flushing.
+Future<IncrementalPushResult> dispatchQueuedIncrementalPush({
+  required CloudSyncService sync,
+  required DataChangeEvent event,
+  required bool syncClipboardImages,
+  required Future<ClipboardItem?> Function(int id) findClipboardItem,
+}) async {
+  ClipboardItem? clipboardItem;
+  if (event.dataType == 'clipboard' &&
+      event.op != DataOp.delete &&
+      event.localId != null) {
+    clipboardItem = await findClipboardItem(event.localId!);
+  }
+  if (!shouldQueueIncrementalEvent(
+    event,
+    syncClipboardImages: syncClipboardImages,
+    clipboardItem: clipboardItem,
+  )) {
+    return const IncrementalPushResult.skipped();
+  }
+  return sync.pushSingle(event);
+}
 
 /// Completes the durable state transition after a tombstone and its remote
 /// index have both been committed. A failed commit or any earlier item error
@@ -167,19 +255,29 @@ class IncrementalSyncService {
   static final IncrementalSyncService _instance =
       IncrementalSyncService._internal();
   factory IncrementalSyncService() => _instance;
-  IncrementalSyncService._internal();
+  IncrementalSyncService._internal() : _syncOverride = null;
+
+  @visibleForTesting
+  IncrementalSyncService.forTesting({required CloudSyncService sync})
+    : _syncOverride = sync;
 
   final _db = DatabaseService();
   final _configService = CloudSyncConfigService();
   final _stateStore = SyncStateStore();
+  final CloudSyncService? _syncOverride;
 
   /// 动态获取同步服务：SSH/REST 模式切换后自动适配
-  CloudSyncService get _sync => getCloudSyncService();
+  CloudSyncService get _sync => _syncOverride ?? getCloudSyncService();
 
   StreamSubscription<DataChangeEvent>? _sub;
   bool _isFlushing = false;
   late final ImmediateSyncEventQueue _queue = ImmediateSyncEventQueue(
     onFlush: _flushQueuedEvents,
+  );
+  late final IncrementalEventIngress _ingress = IncrementalEventIngress(
+    onEnqueue: _queue.enqueue,
+    findClipboardItem: _db.getClipboardItemById,
+    syncClipboardImages: () => _configService.config.syncClipboardImages,
   );
 
   /// 同步状态流：每条数据同步完成后发送一个 [SyncToastEvent]，供 UI 显示提示条
@@ -194,6 +292,12 @@ class IncrementalSyncService {
   bool get isRunning => _sub != null;
   bool get isFlushing => _isFlushing;
   int get pendingCount => _queue.pendingCount;
+
+  @visibleForTesting
+  void enqueueForTesting(DataChangeEvent event) => _queue.enqueue(event);
+
+  @visibleForTesting
+  void ingestForTesting(DataChangeEvent event) => _onEvent(event);
 
   void _toast(bool success, String message) {
     if (!_toastController.isClosed) {
@@ -233,8 +337,7 @@ class IncrementalSyncService {
     final config = _configService.config;
     if (!config.isConfigured || config.aesKeyPath == null) return;
 
-    // 防抖：合并队列中同一对象的事件
-    _queue.enqueue(event);
+    _ingress.add(event);
 
     // 重置防抖定时器
   }
@@ -354,12 +457,20 @@ class IncrementalSyncService {
               errors.add('${event.dataType}: 缺少 localId');
               continue;
             }
-            final sid = await _sync.pushSingle(event);
-            if (sid != null) {
-              pushed++;
-              completedEvents.add(event);
-            } else {
-              errors.add('${event.dataType} ${event.op}: 推送失败');
+            final result = await dispatchQueuedIncrementalPush(
+              sync: _sync,
+              event: event,
+              syncClipboardImages: _configService.config.syncClipboardImages,
+              findClipboardItem: _db.getClipboardItemById,
+            );
+            switch (result.kind) {
+              case IncrementalPushKind.uploaded:
+                pushed++;
+                completedEvents.add(event);
+              case IncrementalPushKind.skipped:
+                completedEvents.add(event);
+              case IncrementalPushKind.failed:
+                errors.add('${event.dataType} ${event.op}: 推送失败');
             }
           }
         } catch (e) {

@@ -820,12 +820,13 @@ class SshGitSyncService extends CloudSyncService {
   bool _hasPendingPush = false;
 
   @override
-  Future<String?> pushSingle(DataChangeEvent event) async {
+  Future<IncrementalPushResult> pushSingle(DataChangeEvent event) async {
     if (event.dataType == 'clipboard' &&
+        event.op != DataOp.delete &&
         !_configService.config.syncClipboardImages &&
         event.localId != null) {
       final item = await _db.getClipboardItemById(event.localId!);
-      if (item?.isImage == true) return event.syncId ?? '';
+      if (item?.isImage == true) return const IncrementalPushResult.skipped();
     }
     // SSH Git 模式下，单条推送延迟到 commitAndPush 统一执行。
     // IncrementalSyncService 会在防抖窗口结束后调用 commitAndPush，
@@ -833,7 +834,7 @@ class SshGitSyncService extends CloudSyncService {
     _hasPendingPush = true;
     // 返回 syncId（已有则复用，否则生成新 UUID），
     // 非 null 表示事件已被接受，IncrementalSyncService 据此显示乐观成功提示。
-    return event.syncId ?? _uuid.v4();
+    return IncrementalPushResult.uploaded(event.syncId ?? _uuid.v4());
   }
 
   @override

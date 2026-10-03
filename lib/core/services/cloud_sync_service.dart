@@ -45,6 +45,27 @@ class SyncResult {
   );
 }
 
+/// Distinguishes an uploaded record from an intentional policy skip and a
+/// retryable transport failure.
+enum IncrementalPushKind { uploaded, skipped, failed }
+
+class IncrementalPushResult {
+  const IncrementalPushResult._(this.kind, [this.syncId]);
+
+  const IncrementalPushResult.uploaded(String syncId)
+    : this._(IncrementalPushKind.uploaded, syncId);
+
+  const IncrementalPushResult.skipped() : this._(IncrementalPushKind.skipped);
+
+  const IncrementalPushResult.failed() : this._(IncrementalPushKind.failed);
+
+  final IncrementalPushKind kind;
+  final String? syncId;
+
+  bool get isUploaded => kind == IncrementalPushKind.uploaded;
+  bool get isSkipped => kind == IncrementalPushKind.skipped;
+}
+
 /// 云同步服务抽象接口
 ///
 /// 用于抹平 Windows（Git CLI）与 Android（REST API）的差异。
@@ -89,8 +110,8 @@ abstract class CloudSyncService {
   /// 增量推送单条数据（加密写入对应文件，不自动 commit/push）
   ///
   /// 由 [IncrementalSyncService] 调用：监听到本地 create/update 事件后触发。
-  /// 返回该条数据的 syncId（已存在则复用，否则新生成并持久化）。
-  Future<String?> pushSingle(DataChangeEvent event);
+  /// Returns an uploaded ID, intentional policy skip, or retryable failure.
+  Future<IncrementalPushResult> pushSingle(DataChangeEvent event);
 
   /// 删除云端单条数据（删除对应文件，不自动 commit/push）
   ///

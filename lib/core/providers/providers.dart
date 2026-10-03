@@ -8,6 +8,7 @@ import 'ntp_provider.dart';
 
 export 'sticky_note_provider.dart';
 export 'todo_provider.dart';
+export 'todo_calendar_provider.dart';
 export 'note_provider.dart';
 export 'note_group_provider.dart';
 export 'pomodoro_provider.dart';
