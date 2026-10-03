@@ -172,6 +172,13 @@ class _TodoCalendarPageState extends ConsumerState<TodoCalendarPage> {
     }
   }
 
+  Future<void> _toggleTodo(TodoItem todo) async {
+    await ref.read(todoNotifierProvider.notifier).toggle(todo);
+    if (mounted) {
+      await ref.read(todoCalendarNotifierProvider.notifier).refresh();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(todoCalendarNotifierProvider);
@@ -363,8 +370,7 @@ class _TodoCalendarPageState extends ConsumerState<TodoCalendarPage> {
         onLoadMore: notifier.loadMoreSelectedDate,
         onToggle: (todo, selected) =>
             notifier.toggleSelection(todo.id, selected),
-        onToggleCompleted: (todo) =>
-            ref.read(todoNotifierProvider.notifier).toggle(todo),
+        onToggleCompleted: _toggleTodo,
       ),
     );
   }
@@ -387,8 +393,7 @@ class _TodoCalendarPageState extends ConsumerState<TodoCalendarPage> {
           onLoadMore: notifier.loadMoreUndated,
           onToggle: (todo, selected) =>
               notifier.toggleSelection(todo.id, selected),
-          onToggleCompleted: (todo) =>
-              ref.read(todoNotifierProvider.notifier).toggle(todo),
+          onToggleCompleted: _toggleTodo,
         );
       },
     );

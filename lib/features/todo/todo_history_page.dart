@@ -55,6 +55,13 @@ class _TodoHistoryPageState extends ConsumerState<TodoHistoryPage> {
     }
   }
 
+  Future<void> _toggleTodo(TodoItem todo) async {
+    await ref.read(todoNotifierProvider.notifier).toggle(todo);
+    if (mounted) {
+      await ref.read(todoHistoryNotifierProvider.notifier).refresh();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(todoHistoryNotifierProvider);
@@ -156,8 +163,7 @@ class _TodoHistoryPageState extends ConsumerState<TodoHistoryPage> {
                 onRescheduleMonth: () => _rescheduleMonth(entry.key),
                 onToggle: (todo, selected) =>
                     notifier.toggleSelection(todo.id, selected),
-                onToggleCompleted: (todo) =>
-                    ref.read(todoNotifierProvider.notifier).toggle(todo),
+                onToggleCompleted: _toggleTodo,
               ),
           ],
         );
@@ -182,8 +188,7 @@ class _TodoHistoryPageState extends ConsumerState<TodoHistoryPage> {
           actionInProgress: state.actionInProgress,
           onToggle: (todo, selected) =>
               notifier.toggleSelection(todo.id, selected),
-          onToggleCompleted: (todo) =>
-              ref.read(todoNotifierProvider.notifier).toggle(todo),
+          onToggleCompleted: _toggleTodo,
         );
       },
     );

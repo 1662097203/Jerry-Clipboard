@@ -87,7 +87,7 @@ class TodoCalendarNotifier extends StateNotifier<TodoCalendarState> {
     final request = ++_generation;
     final normalizedMonth = startOfTodoMonth(month);
     final selected = selectedDate == null
-        ? (isTodoSameDay(state.selectedDate, normalizedMonth)
+        ? (_sameMonth(state.selectedDate, normalizedMonth)
               ? state.selectedDate
               : normalizedMonth)
         : startOfTodoDay(selectedDate);
@@ -120,6 +120,9 @@ class TodoCalendarNotifier extends StateNotifier<TodoCalendarState> {
       );
     }
   }
+
+  static bool _sameMonth(DateTime left, DateTime right) =>
+      left.year == right.year && left.month == right.month;
 
   Future<void> selectDate(DateTime date) async {
     final selected = startOfTodoDay(date);
