@@ -22,3 +22,4 @@ export 'sync_state_store.dart';
 export 'sync_index_codec.dart';
 export 'ntp_time_domain.dart';
 export 'ntp_time_service.dart';
+export 'todo_calendar_service.dart';
