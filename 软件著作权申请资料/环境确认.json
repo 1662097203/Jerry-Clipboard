@@ -1,0 +1,5 @@
+{
+  "environment_confirmed": true,
+  "confirmation_note": "用户选择安装完整 DOCX 环境；.NET SDK 10.0.300 已安装，内置 DocxToolkit.Cli 已恢复、构建并通过测试文档验证。Skill 环境检查脚本在 Windows 系统 bash 编码下误报，已使用 Git Bash 直接检查确认 READY。",
+  "confirmed_at": "2026-08-09T06:35:58+00:00"
+}

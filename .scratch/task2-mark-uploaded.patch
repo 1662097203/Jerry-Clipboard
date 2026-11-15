@@ -1,0 +1,7 @@
+diff --git a/lib/core/services/incremental_sync_service.dart b/lib/core/services/incremental_sync_service.dart
+--- a/lib/core/services/incremental_sync_service.dart
++++ b/lib/core/services/incremental_sync_service.dart
+@@ -225,0 +226,3 @@ class IncrementalSyncService {
++          for (final fileName in uploadedTombstoneFiles) {
++            await _stateStore.markDeletionUploaded(fileName);
++          }

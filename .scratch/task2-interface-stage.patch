@@ -1,0 +1,38 @@
+diff --git a/lib/core/services/cloud_sync_service.dart b/lib/core/services/cloud_sync_service.dart
+--- a/lib/core/services/cloud_sync_service.dart
++++ b/lib/core/services/cloud_sync_service.dart
+@@ -61,0 +62,9 @@
++  /// Polls the compact remote index without falling back to a full sync.
++  /// Backends inherit this conservative failure until Task 3/4 provides their
++  /// index-aware implementations.
++  Future<SyncResult> syncRemoteIndex({SyncProgressCallback? onProgress}) =>
++      Future<SyncResult>.value(
++        SyncResult.failure(
++          'Current sync backend does not support index polling',
++        ),
++      );
+diff --git a/lib/core/services/git_sync_service.dart b/lib/core/services/git_sync_service.dart
+--- a/lib/core/services/git_sync_service.dart
++++ b/lib/core/services/git_sync_service.dart
+@@ -28 +28 @@
+-class GitSyncService implements CloudSyncService {
++class GitSyncService extends CloudSyncService {
+diff --git a/lib/core/services/rest_cloud_sync_service.dart b/lib/core/services/rest_cloud_sync_service.dart
+--- a/lib/core/services/rest_cloud_sync_service.dart
++++ b/lib/core/services/rest_cloud_sync_service.dart
+@@ -102 +102 @@
+-class RestCloudSyncService implements CloudSyncService {
++class RestCloudSyncService extends CloudSyncService {
+diff --git a/lib/core/services/ssh_git_sync_service.dart b/lib/core/services/ssh_git_sync_service.dart
+--- a/lib/core/services/ssh_git_sync_service.dart
++++ b/lib/core/services/ssh_git_sync_service.dart
+@@ -112 +112 @@
+-class SshGitSyncService implements CloudSyncService {
++class SshGitSyncService extends CloudSyncService {
+diff --git a/lib/core/services/incremental_sync_service.dart b/lib/core/services/incremental_sync_service.dart
+--- a/lib/core/services/incremental_sync_service.dart
++++ b/lib/core/services/incremental_sync_service.dart
+@@ -246,3 +246,0 @@
+-          for (final fileName in uploadedTombstoneFiles) {
+-            await _stateStore.markDeletionUploaded(fileName);
+-          }

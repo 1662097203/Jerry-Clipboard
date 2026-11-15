@@ -1,0 +1,29 @@
+diff --git a/lib/core/services/incremental_sync_service.dart b/lib/core/services/incremental_sync_service.dart
+--- a/lib/core/services/incremental_sync_service.dart
++++ b/lib/core/services/incremental_sync_service.dart
+@@ -11,0 +12,15 @@ import 'sync_state_store.dart';
++/// Completes the durable state transition after a tombstone and its remote
++/// index have both been committed. A failed commit or any earlier item error
++/// intentionally leaves every deletion pending for retry.
++Future<void> finalizeCommittedTombstones({
++  required SyncStateStore store,
++  required Iterable<String> fileNames,
++  required bool commitSucceeded,
++  required bool hasErrors,
++}) async {
++  if (!commitSucceeded || hasErrors) return;
++  for (final fileName in fileNames) {
++    await store.markDeletionUploaded(fileName);
++  }
++}
++
+@@ -194 +210 @@
+-              _toast(false, '删除同步失败：${SyncSerializer.dataTypeLabel(event.dataType)}');
++              errors.add('删除${SyncSerializer.dataTypeLabel(event.dataType)}失败');
+@@ -224,0 +237,6 @@
++        await finalizeCommittedTombstones(
++          store: _stateStore,
++          fileNames: uploadedTombstoneFiles,
++          commitSucceeded: success,
++          hasErrors: errors.isNotEmpty,
++        );

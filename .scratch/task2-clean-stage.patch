@@ -1,0 +1,89 @@
+diff --git a/lib/core/services/cloud_sync_service.dart b/lib/core/services/cloud_sync_service.dart
+--- a/lib/core/services/cloud_sync_service.dart
++++ b/lib/core/services/cloud_sync_service.dart
+@@ -58,0 +59,11 @@ abstract class CloudSyncService {
++  /// Reads the compact remote index and applies only indexed differences.
++  ///
++  /// The conservative default prevents a scheduler from silently turning an
++  /// index poll into a broad sync before a backend implements this operation.
++  Future<SyncResult> syncRemoteIndex({SyncProgressCallback? onProgress}) =>
++      Future<SyncResult>.value(
++        SyncResult.failure(
++          'Current sync backend does not support index polling',
++        ),
++      );
++
+diff --git a/lib/core/services/incremental_sync_service.dart b/lib/core/services/incremental_sync_service.dart
+--- a/lib/core/services/incremental_sync_service.dart
++++ b/lib/core/services/incremental_sync_service.dart
+@@ -8,0 +9,2 @@
++import 'sync_digest_service.dart';
++import 'sync_state_store.dart';
+@@ -36,0 +39 @@ class IncrementalSyncService {
++  final _stateStore = SyncStateStore();
+@@ -53,0 +57 @@ class IncrementalSyncService {
++  Future<void> _eventStateWrite = Future<void>.value();
+@@ -83,0 +87,6 @@ class IncrementalSyncService {
++    // Deletion intent is durable before it reaches the debounced cloud queue.
++    // Serialising writes preserves the order of rapid local mutations.
++    _eventStateWrite = _eventStateWrite.then(
++      (_) => _recordLocalDeletion(event),
++    );
++
+@@ -95,0 +106,10 @@ class IncrementalSyncService {
++  Future<void> _recordLocalDeletion(DataChangeEvent event) async {
++    if (event.op != DataOp.delete || event.syncId?.trim().isEmpty != false) {
++      return;
++    }
++    await SyncDeletionRegistry.recordLocalDeletion(
++      store: _stateStore,
++      event: event,
++    );
++  }
++
+@@ -123,0 +145,4 @@ class IncrementalSyncService {
++    // A failed local state write is a sync failure, not a best-effort hint.
++    // Do not start network I/O until every preceding tombstone is durable.
++    await _eventStateWrite;
++
+@@ -136,0 +162 @@ class IncrementalSyncService {
++    final uploadedTombstoneFiles = <String>[];
+@@ -159,0 +186,6 @@ class IncrementalSyncService {
++              uploadedTombstoneFiles.add(
++                SyncDigestService.remoteFileName(
++                  event.dataType,
++                  event.syncId!,
++                ),
++              );
+@@ -194 +226 @@ class IncrementalSyncService {
+-        if (success) {
++        if (success && errors.isEmpty) {
++          for (final fileName in uploadedTombstoneFiles) {
++            await _stateStore.markDeletionUploaded(fileName);
++          }
+diff --git a/lib/core/services/sync_state_store.dart b/lib/core/services/sync_state_store.dart
+--- a/lib/core/services/sync_state_store.dart
++++ b/lib/core/services/sync_state_store.dart
+@@ -117,0 +118,22 @@ class SyncStateStore {
++  /// Marks an existing tombstone as durably present in the remote index.
++  /// This is intentionally separate from [recordDeletion]: a local deletion
++  /// must survive a failed network write as pending work.
++  Future<void> markDeletionUploaded(
++    String fileName, {
++    DateTime? uploadedAt,
++  }) async {
++    await _ensureLoaded();
++    final index = _state.deleted.indexWhere(
++      (record) => record.fileName == fileName,
++    );
++    if (index < 0) {
++      throw StateError('Cannot mark unknown tombstone as uploaded: $fileName');
++    }
++    final deleted = List<DeletedSyncRecord>.of(_state.deleted);
++    deleted[index] = deleted[index].copyWith(
++      uploadedAt: (uploadedAt ?? DateTime.now()).toUtc(),
++    );
++    _state = _state.copyWith(deleted: deleted);
++    await save();
++  }
++

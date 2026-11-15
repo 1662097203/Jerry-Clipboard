@@ -1,0 +1,17 @@
+diff --git a/lib/core/services/incremental_sync_service.dart b/lib/core/services/incremental_sync_service.dart
+--- a/lib/core/services/incremental_sync_service.dart
++++ b/lib/core/services/incremental_sync_service.dart
+@@ -237,6 +237,0 @@
+-        await finalizeCommittedTombstones(
+-          store: _stateStore,
+-          fileNames: uploadedTombstoneFiles,
+-          commitSucceeded: success,
+-          hasErrors: errors.isNotEmpty,
+-        );
+@@ -245,0 +240,6 @@
++        await finalizeCommittedTombstones(
++          store: _stateStore,
++          fileNames: uploadedTombstoneFiles,
++          commitSucceeded: success,
++          hasErrors: errors.isNotEmpty,
++        );

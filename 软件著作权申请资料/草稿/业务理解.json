@@ -1,0 +1,685 @@
+{
+  "software_name": "Jerry Suite",
+  "business_understanding_required": true,
+  "source_documents": [
+    {
+      "path": "pubspec.yaml",
+      "role": "项目依赖、版本和平台能力"
+    },
+    {
+      "path": "lib/main.dart",
+      "role": "应用启动与平台服务初始化"
+    },
+    {
+      "path": "lib/app.dart",
+      "role": "主题、路由入口和应用外壳"
+    },
+    {
+      "path": "lib/features/shell/main_shell.dart",
+      "role": "六个业务模块导航、设置和平台布局"
+    },
+    {
+      "path": "lib/features/clipboard/clipboard_page.dart",
+      "role": "剪贴板列表、搜索、筛选和清理"
+    },
+    {
+      "path": "lib/features/sticky_notes/sticky_notes_page.dart",
+      "role": "便签编辑、回收站和恢复"
+    },
+    {
+      "path": "lib/features/todo/todo_page.dart",
+      "role": "待办日期、优先级、提醒和专注入口"
+    },
+    {
+      "path": "lib/features/notes/notes_page.dart",
+      "role": "笔记、分组、Markdown 和图片"
+    },
+    {
+      "path": "lib/features/pomodoro/pomodoro_page.dart",
+      "role": "番茄钟计时和历史记录"
+    },
+    {
+      "path": "lib/features/dashboard/dashboard_page.dart",
+      "role": "效率统计和趋势展示"
+    },
+    {
+      "path": "lib/core/services/database_service.dart",
+      "role": "Isar 数据模型访问、分页、批量写入和清理"
+    },
+    {
+      "path": "lib/core/services/cloud_sync_service.dart",
+      "role": "云同步公共接口和数据类型约定"
+    },
+    {
+      "path": "lib/core/services/cloud_sync_factory.dart",
+      "role": "Windows/Android 同步后端选择"
+    },
+    {
+      "path": "lib/core/services/git_sync_service.dart",
+      "role": "Windows Git CLI 同步"
+    },
+    {
+      "path": "lib/core/services/ssh_git_sync_service.dart",
+      "role": "纯 Dart SSH Git 同步"
+    },
+    {
+      "path": "lib/core/services/rest_cloud_sync_service.dart",
+      "role": "移动端 REST 同步与游标恢复"
+    },
+    {
+      "path": "lib/core/services/sync_serializer.dart",
+      "role": "六类业务数据序列化"
+    },
+    {
+      "path": "lib/core/services/crypto_service.dart",
+      "role": "AES 加密和解密"
+    },
+    {
+      "path": "lib/core/services/cloud_sync_scheduler.dart",
+      "role": "定时和 WorkManager 后台同步"
+    },
+    {
+      "path": "android/app/src/main/AndroidManifest.xml",
+      "role": "Android 权限、通知和运行配置"
+    },
+    {
+      "path": "android/app/build.gradle.kts",
+      "role": "Android SDK、签名和发布配置"
+    },
+    {
+      "path": "docs/jerry-suite-project-summary.md",
+      "role": "项目架构和业务总结"
+    },
+    {
+      "path": "docs/windows-android-audit-report.md",
+      "role": "Windows/Android 功能与稳定性审计"
+    },
+    {
+      "path": "docs/android-app-audit-and-fixes.md",
+      "role": "Android 端适配和修复证据"
+    },
+    {
+      "path": "docs/windows-cloud-sync-recovery-fix.md",
+      "role": "Windows 云同步和历史清理修复证据"
+    }
+  ],
+  "project_evidence_file": "业务理解证据.md",
+  "product_positioning": "面向个人和小型团队的跨设备生产力信息管理软件，以本地优先方式统一管理剪贴板、便签、待办、笔记和专注记录，并通过加密云同步在 Windows 与 Android 设备之间保持数据一致。",
+  "industry": "个人生产力与信息管理软件",
+  "target_users": [
+    "需要在多台 Windows 电脑和 Android 手机之间复用文本、链接或图片的个人用户",
+    "需要集中管理临时信息、待办事项、长期笔记和专注时间的学生、开发者及办公人员",
+    "重视本地数据可控性、加密和可选云同步的个人用户"
+  ],
+  "core_value": "把分散在系统剪贴板、便签、任务清单和笔记中的信息放入一个可搜索、可整理、可同步的本地工作区；用户可以选择同步方式和图片策略，保留对本地数据及云端仓库的控制。",
+  "business_features": [
+    "剪贴板捕获与检索",
+    "便签编辑与回收站",
+    "待办计划与提醒",
+    "分组笔记与 Markdown 内容",
+    "番茄钟专注记录",
+    "效率仪表盘",
+    "加密云同步",
+    "本地及云端数据管理"
+  ],
+  "business_feature_details": {
+    "剪贴板捕获与检索": "监听系统剪贴板事件，保存文本、链接和图片，支持搜索、类型筛选、固定、排序、复制和清理未固定内容；图片内容按需加载以控制内存。",
+    "便签编辑与回收站": "创建带标题和正文的便签，设置颜色、固定状态，支持搜索、编辑、删除、回收站恢复和永久删除。",
+    "待办计划与提醒": "按日期查看待办，支持标题、描述、优先级、截止时间、提醒时间和完成状态；待办可以启动番茄钟专注。",
+    "分组笔记与 Markdown 内容": "在笔记分组中创建和编辑笔记，维护标题、正文、标签和图片，支持分组重命名、删除、回收站和恢复。",
+    "番茄钟专注记录": "按工作、短休息和长休息进行倒计时，支持开始、暂停、重置、跳过和自动进入休息，保存专注历史并可关联待办。",
+    "效率仪表盘": "展示剪贴板累计捕获、今日新增、周趋势、来源统计、待办数量和专注时长，帮助用户了解个人信息处理与专注情况。",
+    "加密云同步": "将六类业务数据序列化后使用 AES-GCM 加密，按数据类型写入 Gitee、GitHub 或 Gitea 仓库；根据平台使用 Git CLI、纯 Dart SSH 或 REST API，支持手动、增量、定时和 Android 后台同步。",
+    "本地及云端数据管理": "设置页提供主题、窗口和快捷键配置，以及按模块清除本地数据、清除本地同步仓库、清理云端文件、清理指定数据类型和重写云端历史等操作。"
+  },
+  "operation_flow": [
+    "用户启动软件后进入 Jerry Suite 主界面，通过底部导航或顶部标签在剪贴板、便签、待办、笔记、番茄钟和仪表盘之间切换。",
+    "系统剪贴板发生变化时，软件自动保存可识别的文本、链接或图片；用户可以在剪贴板页搜索、筛选、固定、复制或删除记录。",
+    "用户在便签、待办或笔记页面创建需要短期处理或长期保存的内容，并按优先级、日期、分组和完成状态整理。",
+    "用户从待办启动番茄钟，完成工作和休息阶段后，软件把结果写入专注历史，并在仪表盘中汇总。",
+    "用户在设置中配置仓库地址、认证方式和 AES 密钥，选择是否同步剪贴板图片，然后执行立即同步、同步至云端或同步至本地。",
+    "软件在同步完成后刷新各业务页面；网络、鉴权、解密或远端数据异常时保留同步游标并提示重试，避免不完整数据覆盖本地内容。"
+  ],
+  "application_purpose": "用于个人跨设备收集、整理、检索和加密同步日常信息与生产力数据。",
+  "main_functions": "Jerry Suite 是一款面向 Windows 和 Android 的个人生产力信息管理软件。软件启动后提供剪贴板、便签、待办、笔记、番茄钟和仪表盘六个主要模块。剪贴板模块可以监听系统剪贴板变化，保存文本、链接和图片记录，并提供搜索、类型筛选、按添加时间或最近使用排序、固定、复制、删除和清理未固定内容等操作；图片内容采用按需读取方式，降低大量图片对运行内存的影响。便签模块用于记录临时信息，用户可以编辑标题和正文、选择颜色、固定重要便签，并通过搜索和回收站管理历史内容。待办模块按日期展示任务，支持标题、描述、优先级、截止时间、提醒时间、完成状态和删除恢复，用户还可以从待办直接开始一段番茄钟专注。笔记模块支持分组管理长文本内容、标签、Markdown 写作和图片，提供分组创建、重命名、删除、回收站恢复和永久删除功能。番茄钟模块提供工作、短休息和长休息倒计时，支持开始、暂停、重置、跳过、自动进入休息和专注历史记录，并可显示关联待办。仪表盘按日、周和来源汇总剪贴板捕获量、待办完成情况和专注时间，帮助用户回顾信息处理活动。软件还提供云同步设置，用户可以配置 Gitee、GitHub 或 Gitea 仓库、Token 或 SSH 密钥、AES 加密密钥和自动同步间隔；六类业务数据先加密再写入云端，支持手动同步、增量同步、定时同步和 Android 后台同步，并可单独选择是否同步剪贴板图片。设置页同时提供主题模式、Windows 窗口外观、快捷键、本地数据清理、云端文件清理、指定模块清理和云端历史重写功能，使用户可以在统一界面内完成信息记录、任务安排、专注执行和跨设备数据维护。",
+  "technical_characteristics": "Flutter 跨平台界面、Isar 本地数据库、AES-GCM 加密、Git/SSH/REST 多后端同步、Riverpod 状态管理、WorkManager 后台任务。",
+  "software_technical_option": "应用软件",
+  "software_category": "应用软件",
+  "manual_sections": [
+    {
+      "title": "一、相关文档",
+      "intent": "说明本软件操作手册与项目内其他文档的对应关系。",
+      "paragraphs": [
+        "本手册用于说明 Jerry Suite 的安装后使用方式。项目中的同步修复报告、Android 适配报告和性能优化报告用于补充版本变更、平台差异及故障处理背景，实际使用时以软件界面和设置页当前显示内容为准。"
+      ],
+      "include_feature_overview": false,
+      "include_operation_modules": false,
+      "include_operation_flow": false
+    },
+    {
+      "title": "二、软件说明与功能特点",
+      "intent": "概括软件适用场景、主要功能和本地优先的使用方式。",
+      "paragraphs": [
+        "Jerry Suite 用于集中处理日常复制内容、临时便签、任务安排、长期笔记和专注时间。软件首先把数据保存在本机，用户需要跨设备使用时再配置加密云同步；图片同步可以单独关闭。"
+      ],
+      "include_feature_overview": true,
+      "include_operation_modules": false,
+      "include_operation_flow": true
+    },
+    {
+      "title": "三、系统要求",
+      "intent": "列出 Windows 和 Android 端运行软件所需的系统条件。",
+      "paragraphs": [
+        "Windows 端需要 Windows 10 或更高版本；Android 端最低支持 Android 7.0（API 24），建议使用较新的 Android 系统。云同步还需要可访问所配置的 Gitee、GitHub 或 Gitea 仓库，并准备对应认证信息和 AES 密钥。"
+      ],
+      "include_feature_overview": false,
+      "include_operation_modules": false,
+      "include_operation_flow": false
+    },
+    {
+      "title": "四、主要功能操作",
+      "intent": "按真实页面分别说明日常信息处理、任务管理和专注记录流程。",
+      "paragraphs": [],
+      "include_feature_overview": false,
+      "include_operation_modules": true,
+      "include_operation_flow": true
+    },
+    {
+      "title": "五、云同步与数据管理",
+      "intent": "说明云同步配置、同步方向、图片策略和清理操作。",
+      "paragraphs": [],
+      "include_feature_overview": false,
+      "include_operation_modules": true,
+      "include_operation_flow": true
+    },
+    {
+      "title": "六、常见问题解答",
+      "intent": "根据软件真实运行场景说明同步、密钥、提醒和数据恢复问题。",
+      "paragraphs": [],
+      "include_feature_overview": false,
+      "include_operation_modules": false,
+      "include_operation_flow": false
+    },
+    {
+      "title": "七、术语表",
+      "intent": "解释用户在设置和同步过程中会看到的业务术语。",
+      "paragraphs": [],
+      "include_feature_overview": false,
+      "include_operation_modules": false,
+      "include_operation_flow": false
+    }
+  ],
+  "manual_modules": [
+    {
+      "title": "主界面与模块导航",
+      "evidence": [
+        "lib/features/shell/main_shell.dart",
+        "lib/app.dart"
+      ],
+      "purpose": "作为软件的统一入口，在六个业务模块之间切换，并从右上角进入设置。",
+      "usage": "用户启动软件后需要选择要处理的内容类型，或先进入设置配置外观和同步。",
+      "entry": "启动 Jerry Suite 后自动进入主界面；Windows 使用顶部标签，Android 手机使用底部导航，宽屏 Android 使用顶部标签。",
+      "visible_elements": [
+        "Jerry Suite 标题",
+        "剪贴板、便签、待办、笔记、番茄钟、仪表盘导航项",
+        "设置按钮",
+        "当前页面内容区域",
+        "Windows 窗口控制按钮"
+      ],
+      "operation_steps": [
+        "启动软件并查看当前选中的模块。",
+        "点击导航项切换到剪贴板、便签、待办、笔记、番茄钟或仪表盘。",
+        "点击右上角设置按钮进入外观、同步和数据管理设置。"
+      ],
+      "validation_rules": [],
+      "feedback": [
+        "选中的导航项显示当前页面，页面内容随模块切换更新。",
+        "打开设置后，设置页从右侧进入；保存或关闭后返回主界面。"
+      ],
+      "screenshot": "截图预留：主界面及底部导航（Android）或顶部标签和窗口栏（Windows）。"
+    },
+    {
+      "title": "剪贴板",
+      "evidence": [
+        "lib/features/clipboard/clipboard_page.dart",
+        "lib/features/clipboard/home_page.dart",
+        "lib/core/services/clipboard_service.dart"
+      ],
+      "purpose": "自动保存并检索系统剪贴板中的文本、链接和图片。",
+      "usage": "用户复制过一段文字、网址或图片后，需要在稍后查找、再次复制、固定或删除它。",
+      "entry": "从主界面点击“剪贴板”进入。",
+      "visible_elements": [
+        "搜索剪贴板内容输入框",
+        "全部/文本/链接/图片筛选",
+        "固定按钮",
+        "排序按钮",
+        "清空按钮",
+        "剪贴板卡片",
+        "复制、固定、删除等卡片操作"
+      ],
+      "operation_steps": [
+        "在搜索框输入关键字，列表按内容筛选。",
+        "使用类型筛选或排序菜单缩小范围。",
+        "点击卡片上的固定或复制操作保留或使用内容。",
+        "点击清空并确认，删除全部未固定内容；固定内容不会被该操作删除。",
+        "点击图片卡片时按需加载预览内容。"
+      ],
+      "validation_rules": [
+        "搜索内容为空时显示全部记录。",
+        "清空操作需要二次确认，删除后不可从该操作恢复。"
+      ],
+      "feedback": [
+        "复制后显示“已复制到剪切板”。",
+        "删除后提示已删除的记录数量。",
+        "加载失败时在页面显示错误提示。"
+      ],
+      "screenshot": "截图预留：剪贴板列表、搜索筛选和卡片操作结果。"
+    },
+    {
+      "title": "便签",
+      "evidence": [
+        "lib/features/sticky_notes/sticky_notes_page.dart",
+        "lib/features/sticky_notes/widgets/note_card.dart",
+        "lib/core/providers/sticky_note_provider.dart"
+      ],
+      "purpose": "记录需要快速查看或临时保留的短文本信息。",
+      "usage": "用户需要记录临时号码、地址、提醒语或工作片段，并希望通过颜色或固定状态快速找到它。",
+      "entry": "从主界面点击“便签”进入，或在搜索框按提示使用 Enter 新建。",
+      "visible_elements": [
+        "搜索标题或内容输入框",
+        "便签卡片网格",
+        "回收站按钮",
+        "新建和编辑区域",
+        "标题输入框",
+        "正文编辑区",
+        "颜色、固定、删除和保存操作"
+      ],
+      "operation_steps": [
+        "在便签页点击新建或按提示创建便签。",
+        "填写标题和内容，必要时选择颜色并固定。",
+        "点击保存返回列表，在卡片菜单中打开、编辑或删除。",
+        "进入回收站后可以恢复便签或永久删除。"
+      ],
+      "validation_rules": [
+        "标题和正文为空时仍可进入编辑，但列表会使用无标题提示。",
+        "永久删除为不可恢复操作，需要确认。"
+      ],
+      "feedback": [
+        "保存后便签出现在列表中。",
+        "删除后进入回收站，恢复后重新回到便签列表。",
+        "回收站为空时显示相应提示。"
+      ],
+      "screenshot": "截图预留：便签列表、编辑页面和回收站。"
+    },
+    {
+      "title": "待办",
+      "evidence": [
+        "lib/features/todo/todo_page.dart",
+        "lib/core/providers/todo_provider.dart",
+        "lib/core/services/notification_service.dart"
+      ],
+      "purpose": "按日期和完成状态安排需要执行的任务，并可设置提醒和专注入口。",
+      "usage": "用户需要把待处理事项按今天、指定日期或全部待办整理，并跟踪进行中和已完成数量。",
+      "entry": "从主界面点击“待办”进入。",
+      "visible_elements": [
+        "日期条",
+        "今天按钮",
+        "待办视图设置",
+        "添加待办按钮",
+        "进行中/已完成统计",
+        "待办标题和描述输入框",
+        "优先级、截止时间和到期提醒控件",
+        "编辑、专注此待办、删除菜单"
+      ],
+      "operation_steps": [
+        "在日期条选择目标日期，或在视图设置中选择自定义日期或全部待办。",
+        "点击添加待办，输入标题和可选描述。",
+        "设置优先级、截止时间和提醒时间后保存。",
+        "在列表中勾选完成状态，或打开菜单编辑、删除、恢复和专注此待办。",
+        "选择专注此待办后进入番茄钟页面。"
+      ],
+      "validation_rules": [
+        "待办标题是主要识别内容，编辑器提示可按 Enter 保存。",
+        "截止时间和提醒时间为可选项；提醒需要系统通知权限。"
+      ],
+      "feedback": [
+        "保存后待办按日期和完成状态显示。",
+        "完成或取消完成后统计数量更新。",
+        "没有当前日期待办时显示空状态提示。",
+        "提醒时间到达时由系统通知提示。"
+      ],
+      "screenshot": "截图预留：待办紧凑工具栏、编辑器、日期筛选和完成状态。"
+    },
+    {
+      "title": "笔记与分组",
+      "evidence": [
+        "lib/features/notes/notes_page.dart",
+        "lib/core/models/note.dart",
+        "lib/core/models/note_group.dart"
+      ],
+      "purpose": "按分组保存较长文本、标签、Markdown 内容和图片。",
+      "usage": "用户需要把可长期查阅的资料、想法或工作记录从临时便签中分离出来，并按主题组织。",
+      "entry": "从主界面点击“笔记”进入。",
+      "visible_elements": [
+        "分组选择控件",
+        "搜索笔记输入框",
+        "新建笔记按钮",
+        "创建/重命名/删除分组按钮",
+        "笔记列表",
+        "标题输入框",
+        "Markdown 编辑区",
+        "图片选择按钮",
+        "回收站"
+      ],
+      "operation_steps": [
+        "选择一个笔记分组，或创建新分组。",
+        "点击新建笔记，填写标题和正文，可添加标签和图片。",
+        "保存后在列表中打开、编辑、移动或移入回收站。",
+        "在分组菜单中重命名或删除分组；删除分组时按界面提示处理其中的笔记。",
+        "打开回收站可恢复笔记或永久删除。"
+      ],
+      "validation_rules": [
+        "图片不能超过 8 MB。",
+        "笔记删除先进入回收站，永久删除需要确认。",
+        "没有分组时软件会提供默认分组。"
+      ],
+      "feedback": [
+        "保存后笔记显示在当前分组。",
+        "图片选择失败或超过限制时显示提示。",
+        "回收站为空时显示空状态。"
+      ],
+      "screenshot": "截图预留：分组列表、笔记编辑器、Markdown 内容和回收站。"
+    },
+    {
+      "title": "番茄钟",
+      "evidence": [
+        "lib/features/pomodoro/pomodoro_page.dart",
+        "lib/core/providers/pomodoro_provider.dart",
+        "lib/core/models/pomodoro_record.dart"
+      ],
+      "purpose": "以工作和休息阶段组织专注活动，并保存历史记录。",
+      "usage": "用户准备执行一个待办或一段独立工作时，用固定时长完成专注，再按计划进入短休息或长休息。",
+      "entry": "从主界面点击“番茄钟”进入，或从待办菜单选择“专注此待办”。",
+      "visible_elements": [
+        "倒计时显示",
+        "开始/暂停按钮",
+        "重置按钮",
+        "跳过按钮",
+        "当前阶段标识",
+        "专注历史记录",
+        "工作、短休息、长休息时长设置",
+        "长休间隔和自动休息开关"
+      ],
+      "operation_steps": [
+        "在设置区域调整工作、短休息、长休息时长和长休间隔。",
+        "点击开始进入当前阶段，必要时点击暂停或重置。",
+        "阶段结束后按设置自动进入休息，或点击跳过进入下一阶段。",
+        "从待办进入时查看关联任务，完成后在历史区域查看记录。"
+      ],
+      "validation_rules": [
+        "时长使用分钟设置，具体可选范围由界面控件限制。",
+        "Android 运行期间可能需要通知权限和唤醒锁以保持提醒。"
+      ],
+      "feedback": [
+        "倒计时根据当前阶段实时变化。",
+        "阶段结束时显示通知或进入下一阶段。",
+        "完成记录出现在历史列表和仪表盘统计中。"
+      ],
+      "screenshot": "截图预留：倒计时、阶段控制、时长设置和历史记录。"
+    },
+    {
+      "title": "效率仪表盘",
+      "evidence": [
+        "lib/features/dashboard/dashboard_page.dart",
+        "lib/core/services/database_service.dart"
+      ],
+      "purpose": "把剪贴板捕获、待办完成和番茄钟专注记录汇总成可读的效率概览，帮助用户比较今天与本周的活动变化。",
+      "usage": "用户完成一段信息收集、任务处理或专注工作后，可以进入仪表盘核对当天累计数量、查看本周趋势，并根据来源统计判断哪些活动占用了较多时间。",
+      "entry": "从主界面点击“仪表盘”进入；返回其他模块修改数据后再次进入即可查看最新汇总。",
+      "visible_elements": [
+        "效率概览标题",
+        "剪贴板累计捕获数量",
+        "剪贴板今日新增数量",
+        "待办总数、进行中数量和已完成数量",
+        "番茄钟完成次数和专注总时长",
+        "按日期展示的本周剪贴板活动图表",
+        "按日期展示的本周专注时长图表",
+        "剪贴板来源或内容类型统计",
+        "暂无数据时的空状态提示"
+      ],
+      "operation_steps": [
+        "进入仪表盘，先查看顶部概览卡片，确认剪贴板今日新增、待办完成和专注时长等关键数字。",
+        "向下查看本周剪贴板趋势图，沿日期比较复制活动的高低；没有记录的日期显示为零或空数据状态。",
+        "查看本周专注时长图表，结合番茄钟完成次数判断每天的专注投入。",
+        "查看来源统计，区分不同来源或内容类型的剪贴板记录，定位需要整理的内容。",
+        "发现统计不符合预期时返回剪贴板、待办或番茄钟页面完成新增、编辑或删除，再重新打开仪表盘核对结果。"
+      ],
+      "validation_rules": [
+        "统计只读取本机数据库中已经保存的记录，不会凭空生成活动数据。",
+        "日期趋势以当前设备日期为准；删除本地记录后对应统计会随数据重新计算。",
+        "云端同步完成后需要等待业务模块刷新，仪表盘才会反映新拉取的数据。"
+      ],
+      "feedback": [
+        "统计卡片和图表根据本地数据更新，进入页面时显示当前汇总。",
+        "暂无记录时显示空数据状态和零值，不使用示例数据冒充真实活动。",
+        "数据不足以形成趋势时保留图表区域并提示继续使用软件积累记录。"
+      ],
+      "screenshot": "截图预留：效率概览卡片、本周剪贴板趋势图、本周专注时长图表和来源统计。"
+    },
+    {
+      "title": "外观与通用设置",
+      "evidence": [
+        "lib/features/shell/main_shell.dart",
+        "lib/shared/theme/app_theme.dart",
+        "lib/core/models/app_settings.dart"
+      ],
+      "purpose": "调整主题、窗口外观和快捷键等应用行为。",
+      "usage": "用户需要切换浅色、深色或跟随系统模式，或在 Windows 上调整窗口透明度和显示快捷键。",
+      "entry": "点击主界面右上角设置按钮，打开设置页的外观标签。",
+      "visible_elements": [
+        "主题选择",
+        "窗口透明度（Windows）",
+        "显示窗口快捷键（Windows）",
+        "恢复默认按钮",
+        "保存按钮",
+        "右上角关闭按钮"
+      ],
+      "operation_steps": [
+        "选择浅色、深色或跟随系统主题。",
+        "Windows 用户根据需要调整透明度并录入显示窗口快捷键。",
+        "点击保存应用设置，或点击关闭返回并放弃未保存修改。",
+        "需要恢复初始配置时点击恢复默认。"
+      ],
+      "validation_rules": [
+        "Windows 快捷键录入需要按下有效的修饰键和普通键组合。",
+        "透明度由滑块限制在可用范围内。"
+      ],
+      "feedback": [
+        "主题和窗口外观预览随选择变化。",
+        "保存后设置持久化到本机，重新启动后仍然有效。",
+        "设置页从右侧滑入，关闭或保存后向右滑出。"
+      ],
+      "screenshot": "截图预留：设置页外观标签、主题选择和保存/关闭按钮。"
+    },
+    {
+      "title": "云同步设置与同步操作",
+      "evidence": [
+        "lib/features/shell/cloud_sync_settings.dart",
+        "lib/core/services/cloud_sync_factory.dart",
+        "lib/core/services/rest_cloud_sync_service.dart",
+        "lib/core/services/ssh_git_sync_service.dart",
+        "lib/core/services/git_sync_service.dart"
+      ],
+      "purpose": "配置远端仓库、认证、加密密钥和同步策略，并执行数据同步。",
+      "usage": "用户需要在多台设备间同步数据，或希望控制图片是否进入云端仓库。",
+      "entry": "打开设置页的云同步标签。",
+      "visible_elements": [
+        "仓库地址输入框",
+        "分支和用户名输入框",
+        "Token 输入框",
+        "SSH 认证开关",
+        "AES 密钥生成/选择按钮",
+        "自动同步开关和间隔",
+        "同步剪贴板图片开关",
+        "立即同步、同步至云端、同步至本地按钮",
+        "同步状态和错误提示"
+      ],
+      "operation_steps": [
+        "填写 Gitee、GitHub 或 Gitea 仓库地址和分支。",
+        "选择 Token 或 SSH 认证方式，并配置对应凭据。",
+        "生成或选择 AES 密钥；使用多台设备时为设备配置相同密钥文件。",
+        "选择自动同步间隔，并决定是否同步剪贴板图片。",
+        "点击立即同步执行双向同步，或选择同步至云端、同步至本地执行单向操作。",
+        "根据状态提示确认同步成功；如果出现网络、认证或解密错误，修正配置后再次同步。"
+      ],
+      "validation_rules": [
+        "未配置仓库、凭据或 AES 密钥时不能执行云同步。",
+        "关闭图片同步时只上传和下载文本、链接等非图片剪贴板数据。",
+        "不同设备必须使用相同 AES 密钥才能解密同一仓库数据。",
+        "Android 后台周期任务受系统网络和最低 15 分钟周期限制。"
+      ],
+      "feedback": [
+        "成功时显示上传、拉取数量和完成状态。",
+        "拉取失败、文件无法解密或远端列表不完整时保留游标并提示下次重试。",
+        "同步完成后六个业务模块会重新加载本地数据。"
+      ],
+      "screenshot": "截图预留：云同步配置、图片开关、密钥区域和同步结果提示。"
+    },
+    {
+      "title": "本地、云端与历史数据管理",
+      "evidence": [
+        "lib/features/shell/main_shell.dart",
+        "lib/features/shell/local_data_management.dart",
+        "lib/core/services/local_data_cleanup_service.dart",
+        "lib/core/services/cloud_sync_service.dart"
+      ],
+      "purpose": "让用户明确选择要清除的数据范围，分别管理本地记录、本地同步仓库、云端文件和云端历史。",
+      "usage": "用户需要释放本地空间、重新建立本地同步仓库、删除云端数据，或在仓库容量过大时重写历史。",
+      "entry": "打开设置页的数据管理标签。",
+      "visible_elements": [
+        "按模块清除本地数据按钮",
+        "清除全部本地数据按钮",
+        "Windows 清除本地同步仓库按钮",
+        "清理云端文件按钮",
+        "彻底清空云端及历史按钮",
+        "按板块清理云端按钮",
+        "确认输入框或二次确认对话框"
+      ],
+      "operation_steps": [
+        "选择本地数据类型或全部本地数据，确认后删除本机记录。",
+        "Windows 用户可单独清除本地 Git 同步仓库，但不会删除本地数据库。",
+        "选择清理云端文件删除当前云端数据文件。",
+        "需要删除历史可选择彻底清空云端及历史，确认后由软件重写目标分支。",
+        "需要只清理一个模块时，在按板块清理云端区域选择对应类型。"
+      ],
+      "validation_rules": [
+        "本地清理不会自动删除云端；云端清理不会自动删除本地数据库。",
+        "彻底清空云端及历史属于高风险操作，需要明确确认。",
+        "云端托管平台可能在垃圾回收、缓存或审计系统中暂时保留不可达历史。"
+      ],
+      "feedback": [
+        "操作完成后显示删除数量和自动同步暂停状态。",
+        "失败时显示具体错误，原有数据不会在未完成复验时被覆盖。",
+        "清除后可重新配置或手动同步恢复需要的数据。"
+      ],
+      "screenshot": "截图预留：数据管理页、本地清理、云端清理和历史重写确认界面。"
+    }
+  ],
+  "system_requirements": [
+    {
+      "item": "操作系统",
+      "minimum": "Windows 10；Android 7.0（API 24）",
+      "recommended": "Windows 11；Android 10 或更高版本"
+    },
+    {
+      "item": "运行设备",
+      "minimum": "可运行 Flutter 桌面应用的普通 Windows 电脑，或支持 API 24 的 Android 手机/平板",
+      "recommended": "具备稳定网络连接、至少 4 GB 内存的 Windows 电脑或 Android 设备"
+    },
+    {
+      "item": "云同步条件",
+      "minimum": "可访问 Gitee、GitHub 或 Gitea 仓库，并准备 Token 或 SSH 密钥及 AES 密钥",
+      "recommended": "使用稳定网络、专用同步仓库和多设备共享的 AES 密钥文件"
+    }
+  ],
+  "faq": [
+    {
+      "question": "为什么同步后只看到剪贴板，待办或笔记没有显示？",
+      "answer": "先确认设备使用了同一个仓库、分支和 AES 密钥。当前版本在发现本地只有剪贴板数据时会自动执行一次恢复性全量拉取；若仍失败，请查看同步提示中的网络、权限或解密错误并重试。"
+    },
+    {
+      "question": "关闭同步剪贴板图片后，本地图片会被删除吗？",
+      "answer": "不会。关闭开关只阻止图片上传和下载，文本及链接仍会同步；本地图片仍保存在本机。"
+    },
+    {
+      "question": "为什么不同设备无法解密同步内容？",
+      "answer": "云端文件使用 AES-GCM 加密。请在各设备选择同一份 AES 密钥文件，并确认没有误选其他算法或密钥。"
+    },
+    {
+      "question": "清理云端文件会删除本地记录吗？",
+      "answer": "不会。清理云端只删除远端仓库中的数据文件；本地记录保留。若还要删除本地数据，需要在本地数据管理区域单独操作。"
+    },
+    {
+      "question": "彻底清空云端及历史是否能保证平台物理删除所有旧对象？",
+      "answer": "软件会重写目标分支，使旧提交不再能从该分支访问；托管平台的垃圾回收、缓存、镜像或审计系统可能暂时保留不可达对象，软件无法控制平台的物理回收时间。"
+    },
+    {
+      "question": "Android 后台为什么不会按设置的几分钟立即同步？",
+      "answer": "Android WorkManager 受系统调度和网络条件限制，周期任务最低通常为 15 分钟；需要立即同步时请打开软件并点击立即同步。"
+    },
+    {
+      "question": "删除待办或笔记后还能恢复吗？",
+      "answer": "便签和笔记删除后先进入回收站，可以恢复；永久删除后不能恢复。待办和剪贴板的删除行为以当前页面的确认提示为准。"
+    },
+    {
+      "question": "Windows 安装后同步失败怎么办？",
+      "answer": "优先使用 SSH 模式并确认私钥、仓库地址和分支正确；如果选择 Token 模式，Windows 端还需要可用的 Git 命令。遇到容量超限时应先关闭图片同步、清理云端数据或重写历史。"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "剪贴板",
+      "definition": "操作系统中用于暂存复制内容的区域，Jerry Suite 会把可识别的文本、链接和图片保存为历史记录。"
+    },
+    {
+      "term": "待办",
+      "definition": "需要在某个日期或时间前完成的任务，可设置优先级、截止时间、提醒和完成状态。"
+    },
+    {
+      "term": "番茄钟",
+      "definition": "由工作阶段和休息阶段组成的专注计时方式，软件会保存每次完成的专注记录。"
+    },
+    {
+      "term": "回收站",
+      "definition": "便签或笔记删除后的暂存区域，用户可以从这里恢复或永久删除内容。"
+    },
+    {
+      "term": "AES 密钥",
+      "definition": "用于加密和解密同步文件的本地密钥文件，多台设备需要使用同一密钥才能读取同一仓库。"
+    },
+    {
+      "term": "同步游标",
+      "definition": "软件记录的远端提交位置，用于判断下一次同步需要读取哪些变化；数据不完整时不会推进游标。"
+    },
+    {
+      "term": "同步至云端",
+      "definition": "将本机数据加密后写入配置的远端仓库，并按当前数据清理规则处理云端多余文件。"
+    },
+    {
+      "term": "同步至本地",
+      "definition": "读取远端仓库中的加密数据，解密后写入本机数据库并刷新各业务模块。"
+    }
+  ],
+  "model_authored": true,
+  "external_research_notes": "",
+  "confirmation_required": true,
+  "user_confirmed": true,
+  "confirmation_stage": "business",
+  "next_action": "请确认申请表中的软件名称、版本、开发完成日期、发表状态和著作权人等字段；确认后生成申请表草稿并进入代码材料选取门禁。",
+  "review_notes": [
+    "请确认模型判断的行业领域、目标用户和主要功能是否符合实际申报口径。",
+    "请确认操作手册结构是否按真实页面和流程展开，而不是套用抽象功能列表。"
+  ],
+  "confirmation_note": "用户已确认按建议整理业务理解；证据来源仅保留可追溯源码、平台配置和项目审计文档，不作为正式申报附件。已排除日志、敏感配置、临时文件和工具文档。",
+  "confirmed_at": "2026-08-10T00:12:08+00:00"
+}

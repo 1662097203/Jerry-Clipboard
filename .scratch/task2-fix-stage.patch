@@ -1,0 +1,20 @@
+diff --git a/lib/core/services/incremental_sync_service.dart b/lib/core/services/incremental_sync_service.dart
+--- a/lib/core/services/incremental_sync_service.dart
++++ b/lib/core/services/incremental_sync_service.dart
+@@ -84,13 +84,13 @@ class IncrementalSyncService {
+ 
+   /// 收到一条变更事件
+-    // Deletion intent is durable before it reaches the debounced cloud queue.
+-    // Serialising writes preserves the order of rapid local mutations.
+-    _eventStateWrite = _eventStateWrite.then(
+-      (_) => _recordLocalDeletion(event),
+-    );
+-
+   void _onEvent(DataChangeEvent event) {
++    // Deletion intent is durable before it reaches the debounced cloud queue.
++    // Serialising writes preserves the order of rapid local mutations.
++    _eventStateWrite = _eventStateWrite.then(
++      (_) => _recordLocalDeletion(event),
++    );
++
+     // 未配置云同步则忽略

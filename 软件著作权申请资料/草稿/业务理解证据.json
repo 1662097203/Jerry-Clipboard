@@ -1,0 +1,560 @@
+{
+  "software_name": "Jerry Suite",
+  "project_root": "D:\\Linjerry\\JerryClipboard",
+  "instruction": "本文件只收集证据，不决定行业、功能或手册结构。请由模型阅读这些证据以及必要的项目源码后，另行编写业务理解模型稿。",
+  "documents": [
+    {
+      "path": "AGENTS.md",
+      "size": 318,
+      "headings": [
+        "Agent skills",
+        "Issue tracker",
+        "Triage labels",
+        "Domain docs"
+      ],
+      "opening": "Agent skills Issue tracker Issues are tracked as local Markdown under .scratch/<feature / . See docs/agents/issue-tracker.md . Triage labels Use the five default triage role names. See docs/agents/triage-labels.md . Domain docs This is a single-context repository. See docs/agents/domain.md ."
+    },
+    {
+      "path": "README.md",
+      "size": 650,
+      "headings": [
+        "jerry_suite",
+        "Getting Started"
+      ],
+      "opening": "jerry suite A new Flutter project. Getting Started This project is a starting point for a Flutter application. A few resources to get you started if this is your first Flutter project: - Learn Flutter - Write your first Flutter app - Flutter learning resources For help getting started with Flutter development, view the online documentation, which offers tutorials, samples, guidance on mobile development, and a full API reference."
+    },
+    {
+      "path": "github信息.md",
+      "size": 223,
+      "headings": [],
+      "opening": "git@github.com:linjerry2233/Jerry-Clipboard.git 私钥在系统默认的.ssh目录下c:/Users/xunfe/.ssh/github ed25519，github ed25519，该文件为私钥，使用该私钥链接github，提交commit为：first commit"
+    },
+    {
+      "path": "log-after-sync.txt",
+      "size": 233604,
+      "headings": [],
+      "opening": "ÿþ-\u0000-\u0000-\u0000-\u0000-\u0000-\u0000-\u0000-\u0000-\u0000 \u0000b\u0000e\u0000g\u0000i\u0000n\u0000n\u0000i\u0000n\u0000g\u0000 \u0000o\u0000f\u0000 \u0000m\u0000a\u0000i\u0000n\u0000 \u0000 \u00000\u00008\u0000-\u00000\u00008\u0000 \u00001\u00004\u0000:\u00001\u00001\u0000:\u00000\u00009\u0000.\u00009\u00001\u00006\u0000 \u0000 \u00003\u00001\u00005\u00008\u0000 \u0000 \u00004\u00002\u00004\u00000\u0000 \u0000I\u0000 \u0000O\u0000s\u0000e\u0000n\u0000s\u0000e\u0000K\u0000i\u0000l\u0000l\u0000A\u0000c\u0000t\u0000i\u0000o\u0000n\u0000:\u0000 \u0000K\u0000i\u0000l\u0000l\u0000A\u0000c\u0000t\u0000i\u0000o\u0000n\u0000:\u0000 \u0000[\u0000a\u0000t\u0000o\u0000m\u0000i\u0000c\u0000 \u0000c\u0000l\u0000e\u0000a\u0000n\u0000]\u0000 \u0000s\u0000t\u0000a\u0000r\u0000t\u0000 \u0000n\u0000a\u0000m\u0000e\u0000=\u0000n\u0000i\u0000r\u0000v\u0000a\u0000n\u0000a\u0000,\u0000 \u0000r\u0000e\u0000q\u0000u\u0000e\u0000s\u0000t\u0000I\u0000d\u0000=\u0000-\u00001\u0000,\u0000 \u0000s\u0000t\u0000a\u0000r\u0000t\u0000A\u0000v\u0000a\u0000i\u0000l\u0000=\u00002\u00007\u00003\u00009\u0000,\u0000 \u0000s\u0000t\u0000a\u0000r\u0000t\u0000F\u0000r\u0000e\u0000e\u0000M\u0000B\u0000=\u00002\u00009\u00000\u0000,\u0000 \u0000p\u0000u\u0000r\u0000p\u0000o\u0000s\u0000e\u0000A\u0000v\u0000a\u0000i\u0000l\u0000M\u0000B\u0000=\u0000-\u00001\u0000,\u0000 \u0000p\u0000u\u0000r\u0000p\u0000o\u0000s\u0000e\u0000F\u0000r\u0000e\u0000e\u0000M\u0000B\u0000=\u00003\u00009\u00000\u0000,\u0000 \u0000a\u0000n\u0000o\u0000n\u0000R\u0000s\u0000s\u0000T\u0000a\u0000r\u0000g\u0000e\u0000t\u0000=\u00001\u00000\u00000\u0000,\u0000 \u0000m\u0000i\u0000n\u0000B\u0000g\u0000C\u0000o\u0000u\u0000n\u0000t\u0000=\u00002\u00004\u0000,\u0000 \u0000m\u0000a\u0000x\u0000A\u0000p\u0000p\u0000C\u0000a\u0000r\u0000e\u0000=\u00007\u00009\u0000,\u0000 \u0000s\u0000w\u0000a\u0000p\u0000T\u0000a\u0000r\u0000g\u0000e\u0000t\u0000=\u00000\u0000,\u0000 \u0000s\u0000c\u0000e\u0000n\u0000e\u0000=\u0000N\u0000i\u0000r\u0000v\u0000a\u0000n\u0000a\u0000L\u0000o\u0000w\u0000F\u0000r\u0000e\u0000e\u0000,\u0000 \u0000t\u0000y\u0000p\u0000e\u0000=\u0000c\u0000a\u0000c\u0000h\u0000e\u0000d\u0000,\u0000 \u0000q\u0000b\u0000=\u0000f\u0000a\u0000l\u0000s\u0000e\u0000,\u0000 \u0000c\u0000c\u0000h\u0000O\u0000n\u0000l\u0000y\u0000=\u0000t\u0000r\u0000u\u0000e\u0000,\u0000 \u0000u\u0000r\u0000g\u0000e\u0000n\u0000c\u0000y\u0000=\u0000f\u0000a\u0000l\u0000s\u0000e\u0000,\u0000 \u0000h\u0000o\u0000g\u0000g\u0000i\u0000n\u0000g\u0000C\u0000p\u0000u\u0000P\u0000i\u0000d\u0000s\u0000=\u0000{\u0000}\u0000,\u0000 \u0000i\u0000n\u0000v\u0000a\u0000l\u0000i\u0000d\u0000-\u0000c\u0000n\u0000t\u0000=\u00000\u0000 \u0000 \u00000\u00008\u0000-\u00000\u00008\u0000 \u00001\u00004\u0000:\u00001\u00001\u0000:\u00000\u00009\u0000.\u00009\u00002\u00000\u0000 \u0000 \u00003\u00001\u00005\u00008\u0000 \u0000 \u00004\u00002\u00004\u00000\u0000 \u0000D\u0000 \u0000C\u0000l\u0000e\u0000a\u0000r\u0000A\u0000p\u0000p\u0000C\u0000a\u0000r\u0000e\u0000:\u0000 \u0000g\u0000e\u0000t\u0000B\u0000a\u0000s\u0000e\u0000A\u0000p\u0000p\u0000c\u0000a\u0000r\u0000e\u0000L\u0000i\u0000s\u0000t\u0000"
+    },
+    {
+      "path": "log-final-sync-2.txt",
+      "size": 843876,
+      "headings": [],
+      "opening": "ÿþ-\u0000-\u0000-\u0000-\u0000-\u0000-\u0000-\u0000-\u0000-\u0000 \u0000b\u0000e\u0000g\u0000i\u0000n\u0000n\u0000i\u0000n\u0000g\u0000 \u0000o\u0000f\u0000 \u0000m\u0000a\u0000i\u0000n\u0000 \u0000 \u00000\u00008\u0000-\u00000\u00008\u0000 \u00001\u00005\u0000:\u00001\u00005\u0000:\u00002\u00000\u0000.\u00008\u00001\u00004\u0000 \u0000 \u00001\u00006\u00006\u00002\u0000 \u00002\u00005\u00000\u00004\u00004\u0000 \u0000I\u0000 \u0000S\u0000D\u0000M\u0000 \u0000 \u0000 \u0000 \u0000 \u0000:\u0000 \u0000R\u0000e\u0000s\u0000o\u0000u\u0000r\u0000c\u0000e\u0000I\u0000m\u0000p\u0000l\u0000:\u0000:\u0000N\u0000e\u0000e\u0000d\u0000s\u0000V\u0000a\u0000l\u0000i\u0000d\u0000a\u0000t\u0000e\u0000:\u0000 \u0000n\u0000e\u0000e\u0000d\u0000s\u0000 \u0000v\u0000a\u0000l\u0000i\u0000d\u0000a\u0000t\u0000e\u0000 \u0000=\u0000 \u0000t\u0000r\u0000u\u0000e\u0000,\u0000 \u0000f\u0000o\u0000r\u0000 \u0000d\u0000i\u0000s\u0000p\u0000l\u0000a\u0000y\u0000 \u00007\u00007\u0000-\u00000\u0000 \u0000 \u00000\u00008\u0000-\u00000\u00008\u0000 \u00001\u00005\u0000:\u00001\u00005\u0000:\u00002\u00000\u0000.\u00008\u00001\u00005\u0000 \u0000 \u00001\u00008\u00003\u00003\u0000 \u0000 \u00001\u00008\u00003\u00003\u0000 \u0000W\u0000 \u0000H\u0000w\u0000c\u0000C\u0000o\u0000m\u0000p\u0000o\u0000s\u0000e\u0000r\u0000:\u0000 \u0000c\u0000o\u0000m\u0000m\u0000a\u0000n\u0000d\u0000 \u00000\u0000x\u00004\u00000\u00008\u00000\u00000\u00000\u00000\u0000 \u0000g\u0000e\u0000n\u0000e\u0000r\u0000a\u0000t\u0000e\u0000d\u0000 \u0000e\u0000r\u0000r\u0000o\u0000r\u0000 \u00004\u0000 \u0000 \u00000\u00008\u0000-\u00000\u00008\u0000 \u00001\u00005\u0000:\u00001\u00005\u0000:\u00002\u00000\u0000.\u00008\u00001\u00005\u0000 \u0000 \u00001\u00008\u00003\u00003\u0000 \u0000 \u00001\u00008\u00003\u00003\u0000 \u0000W\u0000 \u0000H\u0000w\u0000c\u0000C\u0000o\u0000m\u0000p\u0000o\u0000s\u0000e\u0000r\u0000:\u0000 \u0000c\u0000o\u0000m\u0000m\u0000a\u0000n\u0000d\u0000 \u00000\u0000x\u00004\u00000\u00008\u00000\u00000\u00000\u00000\u0000 \u0000g\u0000e\u0000n\u0000e\u0000r\u0000a\u0000t\u0000e\u0000d\u0000 \u0000e\u0000r\u0000r\u0000o\u0000r\u0000 \u00004\u0000 \u0000 \u00000\u00008\u0000-\u00000\u00008\u0000 \u00001\u00005\u0000:\u00001\u00005\u0000:\u00002\u00000\u0000.\u00008\u00001\u00005\u0000 \u0000 \u00001\u00008\u00003\u00003\u0000 \u0000 \u00001\u00008\u00003\u00003\u0000 \u0000W\u0000 \u0000H\u0000w\u0000c\u0000C\u0000o\u0000m\u0000p\u0000o\u0000s\u0000e\u0000r\u0000:\u0000 \u0000c\u0000o\u0000m\u0000m\u0000a\u0000n\u0000d\u0000 \u00000\u0000x\u00004\u00000\u00008\u00000\u00000\u00000\u00000\u0000 \u0000g\u0000e\u0000n\u0000e\u0000r\u0000a\u0000t\u0000e\u0000d\u0000 \u0000e\u0000r\u0000r\u0000o\u0000r\u0000 \u00004\u0000 \u0000 \u00000\u00008\u0000-\u00000\u00008\u0000 \u00001\u00005\u0000:\u00001\u00005\u0000:\u00002\u00000\u0000.\u00008\u00001\u00005\u0000 \u0000 \u00001\u00008\u00003\u00003\u0000 \u0000 \u00001\u00008\u00003\u00003\u0000 \u0000W\u0000 \u0000H\u0000w\u0000c\u0000C\u0000o\u0000m\u0000p\u0000o\u0000s\u0000e\u0000r\u0000:\u0000 \u0000c\u0000o\u0000m\u0000m\u0000a\u0000n\u0000d\u0000 \u00000\u0000x\u00004\u00000\u0000"
+    },
+    {
+      "path": "log-final-sync.txt",
+      "size": 496524,
+      "headings": [],
+      "opening": "ÿþ-\u0000-\u0000-\u0000-\u0000-\u0000-\u0000-\u0000-\u0000-\u0000 \u0000b\u0000e\u0000g\u0000i\u0000n\u0000n\u0000i\u0000n\u0000g\u0000 \u0000o\u0000f\u0000 \u0000m\u0000a\u0000i\u0000n\u0000 \u0000 \u00000\u00008\u0000-\u00000\u00008\u0000 \u00001\u00005\u0000:\u00001\u00004\u0000:\u00003\u00006\u0000.\u00004\u00007\u00004\u0000 \u0000 \u00004\u00005\u00001\u00009\u0000 \u0000 \u00005\u00001\u00005\u00007\u0000 \u0000D\u0000 \u0000O\u0000L\u0000K\u0000-\u0000N\u0000A\u0000S\u0000 \u0000:\u0000 \u0000g\u0000e\u0000t\u0000 \u0000s\u0000c\u0000o\u0000r\u0000e\u0000 \u0000r\u0000e\u0000s\u0000u\u0000l\u0000t\u0000 \u0000 \u0000 \u0000 \u0000 \u0000m\u0000I\u0000n\u0000s\u0000t\u0000a\u0000n\u0000c\u0000e\u0000I\u0000d\u0000:\u0000 \u0000-\u00001\u0000 \u0000m\u0000P\u0000o\u0000l\u0000i\u0000c\u0000y\u0000I\u0000d\u0000:\u0000 \u00003\u00003\u00004\u00002\u00003\u00004\u00000\u0000 \u0000m\u0000L\u0000e\u0000v\u0000e\u0000l\u0000:\u0000 \u00001\u0000 \u0000m\u0000V\u0000a\u0000l\u0000u\u0000e\u0000:\u0000 \u00001\u00000\u00000\u0000 \u0000m\u0000T\u0000e\u0000c\u0000h\u0000n\u0000o\u0000l\u0000o\u0000g\u0000y\u0000:\u0000 \u00002\u0000 \u0000m\u0000N\u0000e\u0000t\u0000I\u0000d\u0000:\u0000 \u00005\u00000\u00005\u0000 \u0000m\u0000U\u0000i\u0000d\u0000:\u0000 \u00001\u00000\u00008\u00008\u00005\u0000 \u0000m\u0000P\u0000e\u0000r\u0000i\u0000o\u0000d\u0000:\u0000 \u00000\u0000 \u0000m\u0000T\u0000h\u0000r\u0000e\u0000s\u0000h\u0000o\u0000l\u0000d\u0000:\u0000 \u00000\u0000 \u0000m\u0000B\u0000a\u0000d\u0000R\u0000e\u0000a\u0000s\u0000o\u0000n\u0000T\u0000y\u0000p\u0000e\u0000:\u0000 \u00000\u0000 \u0000m\u0000B\u0000a\u0000d\u0000R\u0000e\u0000a\u0000s\u0000o\u0000n\u0000:\u0000 \u00000\u0000 \u0000m\u0000S\u0000c\u0000e\u0000n\u0000e\u0000:\u0000 \u00000\u0000 \u0000m\u0000C\u0000B\u0000C\u0000l\u0000i\u0000e\u0000n\u0000t\u0000I\u0000d\u0000:\u0000 \u00003\u00000\u00009\u00001\u00001\u00005\u00004\u0000 \u0000 \u00000\u00008\u0000-\u00000\u00008\u0000 \u00001\u00005\u0000:\u00001\u00004\u0000:\u00003\u00006\u0000.\u00004\u00007\u00004\u0000 \u0000 \u00004\u00005\u00001\u00009\u0000 \u0000 \u00007\u00002\u00001\u00002\u0000 \u0000E\u0000 \u0000S\u0000m\u0000a\u0000r\u0000t\u0000D\u0000a\u0000t\u0000a\u0000S\u0000w\u0000i\u0000t\u0000c\u0000h\u0000S\u0000t\u0000a\u0000t\u0000e\u0000M\u0000a\u0000n\u0000a\u0000g\u0000e\u0000r\u0000:\u0000 \u0000n\u0000u\u0000l\u0000l\u0000 \u0000n\u0000e\u0000t\u0000w\u0000o\u0000r\u0000k\u0000 \u0000s\u0000c\u0000o\u0000r\u0000e\u0000 \u0000o\u0000r\u0000 \u0000u\u0000n\u0000e\u0000x\u0000p\u0000e\u0000c\u0000t\u0000e\u0000d\u0000 \u0000t\u0000e\u0000c\u0000h\u0000 \u0000 \u00000\u00008\u0000-\u00000\u00008\u0000 \u00001\u00005\u0000:\u00001\u00004\u0000:\u00003\u00006\u0000.\u00004\u00007\u00004\u0000 \u0000 \u00004\u00005\u00001\u00009\u0000 \u0000 \u00005\u00001\u00005\u00007\u0000 \u0000D\u0000 \u0000O\u0000L\u0000K\u0000-\u0000N\u0000A\u0000S\u0000 \u0000:\u0000 \u0000n\u0000e\u0000t\u0000w\u0000o\u0000r\u0000k\u0000S\u0000c\u0000o\u0000r\u0000e\u0000C\u0000h\u0000a\u0000n\u0000g\u0000e\u0000 \u0000n\u0000e\u0000t\u0000w\u0000o\u0000r\u0000k\u0000I\u0000"
+    },
+    {
+      "path": "log-sync-isolate.txt",
+      "size": 497818,
+      "headings": [],
+      "opening": "ÿþ-\u0000-\u0000-\u0000-\u0000-\u0000-\u0000-\u0000-\u0000-\u0000 \u0000b\u0000e\u0000g\u0000i\u0000n\u0000n\u0000i\u0000n\u0000g\u0000 \u0000o\u0000f\u0000 \u0000m\u0000a\u0000i\u0000n\u0000 \u0000 \u00000\u00008\u0000-\u00000\u00008\u0000 \u00001\u00004\u0000:\u00001\u00005\u0000:\u00004\u00003\u0000.\u00008\u00006\u00008\u0000 \u0000 \u00001\u00006\u00001\u00007\u0000 \u0000 \u00005\u00004\u00004\u00009\u0000 \u0000D\u0000 \u0000v\u0000e\u0000n\u0000d\u0000o\u0000r\u0000.\u0000q\u0000t\u0000i\u0000.\u0000b\u0000l\u0000u\u0000e\u0000t\u0000o\u0000o\u0000t\u0000h\u0000@\u00001\u0000.\u00000\u0000-\u0000i\u0000b\u0000s\u0000 \u0000h\u0000a\u0000n\u0000d\u0000l\u0000e\u0000r\u0000:\u0000 \u0000[\u0000i\u0000b\u0000s\u0000 \u0000h\u0000a\u0000n\u0000d\u0000l\u0000e\u0000r\u0000.\u0000c\u0000p\u0000p\u0000:\u00003\u00007\u00002\u0000]\u0000 \u0000S\u0000e\u0000r\u0000i\u0000a\u0000l\u0000C\u0000l\u0000o\u0000c\u0000k\u0000V\u0000o\u0000t\u0000e\u0000:\u0000 \u0000v\u0000o\u0000t\u0000e\u0000 \u0000f\u0000o\u0000r\u0000 \u0000U\u0000A\u0000R\u0000T\u0000 \u0000C\u0000L\u0000K\u0000 \u0000O\u0000N\u0000 \u0000 \u00000\u00008\u0000-\u00000\u00008\u0000 \u00001\u00004\u0000:\u00001\u00005\u0000:\u00004\u00003\u0000.\u00008\u00006\u00009\u0000 \u0000 \u00001\u00006\u00001\u00007\u0000 \u0000 \u00005\u00004\u00004\u00009\u0000 \u0000D\u0000 \u0000v\u0000e\u0000n\u0000d\u0000o\u0000r\u0000.\u0000q\u0000t\u0000i\u0000.\u0000b\u0000l\u0000u\u0000e\u0000t\u0000o\u0000o\u0000t\u0000h\u0000@\u00001\u0000.\u00000\u0000-\u0000w\u0000a\u0000k\u0000e\u0000 \u0000l\u0000o\u0000c\u0000k\u0000:\u0000 \u0000[\u0000w\u0000a\u0000k\u0000e\u0000 \u0000l\u0000o\u0000c\u0000k\u0000.\u0000c\u0000p\u0000p\u0000:\u00001\u00003\u00005\u0000]\u0000 \u0000A\u0000c\u0000q\u0000u\u0000i\u0000r\u0000e\u0000 \u0000w\u0000a\u0000k\u0000e\u0000l\u0000o\u0000c\u0000k\u0000 \u0000i\u0000s\u0000 \u0000a\u0000c\u0000q\u0000u\u0000i\u0000r\u0000e\u0000d\u0000 \u0000 \u0000 \u00000\u00008\u0000-\u00000\u00008\u0000 \u00001\u00004\u0000:\u00001\u00005\u0000:\u00004\u00003\u0000.\u00008\u00006\u00009\u0000 \u0000 \u00001\u00006\u00001\u00007\u0000 \u0000 \u00005\u00004\u00004\u00009\u0000 \u0000I\u0000 \u0000v\u0000e\u0000n\u0000d\u0000o\u0000r\u0000.\u0000q\u0000t\u0000i\u0000.\u0000b\u0000l\u0000u\u0000e\u0000t\u0000o\u0000o\u0000t\u0000h\u0000@\u00001\u0000.\u00000\u0000-\u0000i\u0000b\u0000s\u0000 \u0000h\u0000a\u0000n\u0000d\u0000l\u0000e\u0000r\u0000:\u0000 \u0000[\u0000i\u0000b\u0000s\u0000 \u0000h\u0000a\u0000n\u0000d\u0000l\u0000e\u0000r\u0000.\u0000c\u0000p\u0000p\u0000:\u00007\u00009\u00005\u0000]\u0000 \u0000P\u0000r\u0000o\u0000c\u0000e\u0000s\u0000s\u0000I\u0000b\u0000s\u0000C\u0000m\u0000d\u0000:\u0000 \u0000W\u0000r\u0000i\u0000t\u0000i\u0000n\u0000g\u0000 \u0000I\u0000B\u0000S\u0000 \u0000W\u0000A\u0000K\u0000E\u0000 \u0000A\u0000C\u0000K\u0000 \u0000 \u00000\u00008\u0000-\u00000\u00008\u0000 \u00001\u00004\u0000:\u00001\u00005\u0000:\u00004\u00003\u0000.\u00008\u00007\u00000\u0000 \u0000 \u00004\u00007\u00004\u00001\u0000 \u0000 \u00005\u00001\u00004\u00005\u0000 \u0000I\u0000 \u0000b\u0000l\u0000u\u0000e\u0000t\u0000"
+    },
+    {
+      "path": "logcat.txt",
+      "size": 114291,
+      "headings": [],
+      "opening": "﻿--------- beginning of main 07-25 13:39:46.911 7575 9855 D NetworkService[0]: isNetworkAvailableForFeature or linkProperties is null 07-25 13:39:46.911 7575 9855 D NetworkService[0]: isNetworkAvailableForFeature or linkProperties is null 07-25 13:39:46.911 7575 9855 D NetworkService[0]: isNetworkAvailableForFeature or linkProperties is null 07-25 13:39:46.911 7575 9855 D NetworkService[0]: isNetworkAvailableForFeature or linkProperties is null 07-25 13:39:46.911 7575 9855 D NetworkService[0]: getActiveNetworks networkList size:2 07-25 13:39:46.912 7575 9855 D SubsysThreadPool: execute task 07-25 13:39:46.912 1923 1923 I [UAH CLIENT]: UahPlatformResAcquire 07-25 13:39:46.912 1923 1923 I [UAH CLIENT]: UahEventAcquire, cmdid:-3, pkg:2109 11160, identity:qcom-perfd 07-25 13:39:46.915 1923 2022 E ANDR-PERF-RESOURCEQS: Resource with major=16, minor=0 not supported 07-25 13:39:46.912 3399 6677"
+    },
+    {
+      "path": "logcat_full.txt",
+      "size": 1312088,
+      "headings": [],
+      "opening": "﻿--------- beginning of system 07-25 13:38:11.876 3399 3399 D PulseLight: battery policy has not changed 07-25 13:38:11.877 3399 3722 D BatteryStatsImplExtImpl: mActiveProcesses size = 55 07-25 13:38:11.877 3399 3722 D BatteryStatsImplExtImpl: rpmhStats is null or interval time is too short. 07-25 13:38:12.929 3399 6476 V AlarmManager: sending alarm Alarm{27e8d22 type 1 origWhen 1784957892927 whenElapsed 4268907443 android} uid 1000 whenElapsed 4268907443 windowLength 0 maxWhenElapsed 4268907443 repeatInterval 0 action null component null tag StorgaeBandInfoAlarmTag flags 0x9 procName system server 07-25 13:38:14.053 3399 10209 D ClipboardService: clipboardAccessAllowed: op=29 result=true callingPackage=com.jerrysuite.jerry suite 07-25 13:38:14.937 3399 6476 V AlarmManager: sending alarm Alarm{f22aa5 type 1 origWhen 1784957894934 whenElapsed 4268909449 android} uid 1000 whenElapsed 42689"
+    },
+    {
+      "path": "shallow-netstats-samples.txt",
+      "size": 1837,
+      "headings": [],
+      "opening": "15:25:46 143 tun1 0x0 10885 1 1682 11 1801 11 15:25:47 143 tun1 0x0 10885 1 3566 25 2965 21 15:25:49 143 tun1 0x0 10885 1 3566 25 2965 21 15:25:50 143 tun1 0x0 10885 1 3566 25 2965 21 15:25:52 143 tun1 0x0 10885 1 3566 25 2965 21 15:25:53 143 tun1 0x0 10885 1 3566 25 2965 21 15:25:55 143 tun1 0x0 10885 1 3566 25 2965 21 15:25:56 143 tun1 0x0 10885 1 3566 25 2965 21 15:25:57 143 tun1 0x0 10885 1 3566 25 2965 21 15:25:59 143 tun1 0x0 10885 1 3566 25 2965 21 15:26:00 143 tun1 0x0 10885 1 3566 25 2965 21 15:26:01 143 tun1 0x0 10885 1 3566 25 2965 21 15:26:03 143 tun1 0x0 10885 1 3566 25 2965 21 15:26:04 143 tun1 0x0 10885 1 3566 25 2965 21 15:26:06 143 tun1 0x0 10885 1 3566 25 2965 21 15:26:07 143 tun1 0x0 10885 1 3566 25 2965 21 15:26:08 143 tun1 0x0 10885 1 3566 25 2965 21 15:26:10 143 tun1 0x0 10885 1 3566 25 2965 21 15:26:11 143 tun1 0x0 10885 1 3566 25 2965 21 15:26:12 143 tun1 0x0 1088"
+    },
+    {
+      "path": "sync-netstats-samples.txt",
+      "size": 2486,
+      "headings": [],
+      "opening": "15:21:24 143 tun1 0xffffff82 10885 1 385 2 110 2 15:21:25 143 tun1 0x0 10885 1 239228 208 6356 104 15:21:27 143 tun1 0x0 10885 1 1309532 1128 14968 241 15:21:28 143 tun1 0x0 10885 1 5215828 3887 39700 656 15:21:30 143 tun1 0x0 10885 1 3404520 2515 79172 1358 15:21:31 143 tun1 0x0 10885 1 790832 591 19184 328 15:21:32 143 tun1 0x0 10885 1 1498568 1129 35072 589 15:21:34 143 tun1 0x0 10885 1 2654956 2004 64860 1073 15:21:35 143 tun1 0x0 10885 1 2451384 1817 58208 971 15:21:37 143 tun1 0x0 10885 1 960752 723 22488 377 15:21:38 143 tun1 0x0 10885 1 913268 678 21956 361 15:21:40 10885 4780150986 3743644 54001235 900922 15:21:41 10885 4780150986 3743644 54001235 900922 15:21:42 10885 4780150986 3743644 54001235 900922 15:21:44 143 tun1 0x0 10885 1 156 2 172 2 15:21:45 143 tun1 0x0 10885 1 156 2 172 2 15:21:47 143 tun1 0x0 10885 1 11000 152 372632 260 15:21:48 143 tun1 0x0 10885 1 11480 157 372"
+    },
+    {
+      "path": "SoftwareCopyright-Skill/README.md",
+      "size": 10708,
+      "headings": [
+        "Software Copyright Materials Skill",
+        "功能概览",
+        "演示截图",
+        "目录结构",
+        "下载并安装",
+        "运行要求和环境校验",
+        "必需环境",
+        "可选环境",
+        "使用过程中会自动检查吗？",
+        "基本使用",
+        "开源协议",
+        "代码材料说明",
+        "官网填报和提交",
+        "著作权申请表填写示例",
+        "申请流程",
+        "生成文件怎么用"
+      ],
+      "opening": "Software Copyright Materials Skill 这是一个用于生成中文软件著作权申请资料的通用 Skill 仓库，适用于支持本地 Skill 目录机制的 coding agent 软件。 项目地址：https://github.com/Fokkyp/SoftwareCopyright-Skill 真正的 Skill 位于： 安装时不要把仓库根目录当作普通单个 skill 复制。只需将 software-copyright-materials/ 这个实际 skill 目录放置到你的 coding agent 软件要求的 skill 目录下，即可加载使用。 功能概览 本项目完全免费。请不要相信任何使用本项目包装出来的付费服务。 软件著作权申请本身不神秘，真正麻烦的是整理材料：申请表字段要写对，操作手册要像样，代码材料要按规则截取，软件名称、版本号、页数还要保持一致。很多开发者最后会把这件事交给付费代办或资料整理服务，花钱买的往往也只是这些文档整理工作。 这个 skill 的目标很直接：让开发者不用再为整理软著材料额外付费，也不用把项目代码和产品细节交给外部商家来回沟通。把真实项目交给支持该 skill 的代码助手，它会按流程引导你确认关键信息，并在本地生成一整套可检查、可修改、可提交前再导出的软著申请资料。 - 自己生成整套资料 ：从项目分析、业务理解、申请表信息、操作手册到代码材料，一套流程跑完，不再依赖外部代办整理文档。 - 从真实源码抽取代码 ：代码材料只来自开发者已有项目，禁止 AI 编造源码，适合对材料真实性敏感的开发者。 - 自动处理前 30 页 / 后 30 页规则 ：源码足够时按常见鉴别材料要求生成前 30 页和后 30 页；不足 60 页时按规则生成全部代码材料。 - 操作手册不套模板 ：先理解项目业务、页面和功能，再写面向审核员的操作说明，避免只有空泛功能列表。 - 申请表字段集中整理 ：软件名称、版本号、著作权人、开发环境、运行环境、源程序量、功能说明等字段统一生成到 申请表信息.txt ，官网填报时可以对照复制。 - 关键节点都让"
+    },
+    {
+      "path": "docs/android-adaptation-plan.md",
+      "size": 42084,
+      "headings": [
+        "Jerry Suite Android 版本适配任务文档",
+        "完成状态总览",
+        "目录",
+        "一、项目现状与差距分析",
+        "1.1 当前平台支持",
+        "1.2 Windows 专属依赖清单",
+        "1.3 服务层兼容性矩阵",
+        "1.4 UI 层桌面专用代码位置",
+        "二、总体架构设计",
+        "2.1 平台抽象层（Platform Abstraction Layer）",
+        "2.2 云同步架构重构",
+        "2.3 UI 响应式布局策略",
+        "2.4 后台任务策略",
+        "三、技术选型与替代方案",
+        "3.1 依赖包替换清单",
+        "3.2 保留不动的依赖",
+        "3.3 新增依赖",
+        "pubspec.yaml 新增",
+        "四、详细任务清单",
+        "阶段 0：工程准备",
+        "T0.1 生成 Android 工程脚手架",
+        "T0.2 依赖更新",
+        "T0.3 平台抽象层搭建",
+        "阶段 1：核心服务适配"
+      ],
+      "opening": "Jerry Suite Android 版本适配任务文档 版本 ：v1.1 创建日期 ：2026-07-21 最后更新 ：2026-07-22 目标 ：在保留全部现有功能的前提下，将 Windows 桌面版 Jerry Suite 高保真适配到 Android 平台 原则 ：单一代码库、平台分支、不破坏 Windows 现有功能 完成状态总览 阶段 状态 说明 ------ ------ ------ Phase 1：工程搭建与核心服务 ✅ 全部完成 Android 工程、依赖、平台抽象层、通知、剪贴板 Phase 2：云同步重构 ✅ 全部完成 REST API 抽象层 + 实现 + 工厂 + WorkManager Phase 3：UI 布局适配 ✅ 全部完成 6 大页面响应式 + 长按菜单 + 设置面板 Phase 4：系统服务与后台 🟡 平台守卫完成 采用 Platform.isWindows 守卫 + no-op 策略，未实现原生前台服务/BootReceiver Phase 5：原生配置与测试 🟡 配置完成 Manifest/ProGuard/权限完成，测试未开始 编译验证 ✅ 通过 flutter analyze 无错误， flutter build apk --debug 成功 当前可交付 ：Android debug APK（ build/app/outputs/flutter-apk/app-debug.apk ），可在 Android 7.0+ 设备安装运行。 待完成事项 ： - 应用图标自定义（当前使用 Flutter 默认图标） - 番茄钟前台服务通知（wakelock 已集成） - Android BootReceiver 开机自启 - T4.1-T4.5 全量测试 - Windows 回归验证 --- 目录 - 一、项目现状与差距分析 - 二、总体架构设计 - 三、技术选型与替代方案 - 四、详细任务清单 - 五、分阶段实施计划 - 六、风险与应对 - 七、验收标准 --- 一、项目现状与差距分析 1.1 当前平台支持 - 仅有 window"
+    },
+    {
+      "path": "docs/android-app-audit-and-fixes.md",
+      "size": 7433,
+      "headings": [
+        "Android 端专项检查与修复报告",
+        "检查范围",
+        "已确认并修复的问题",
+        "新增回归测试",
+        "自动化验证结果",
+        "Android 16 真机验收",
+        "仍需后续处理的外部兼容项"
+      ],
+      "opening": "Android 端专项检查与修复报告 检查日期：2026-07-28 真机：RMX3706，Android 16（API 36），arm64-v8a 应用：Jerry Suite 1.2.0+3 检查范围 - Android Manifest、Gradle、SDK 和发布签名； - 应用启动、生命周期、剪贴板监听和运行日志； - WorkManager 后台云同步； - 通知权限、待办提醒和设备重启恢复； - 番茄钟倒计时、唤醒锁和常驻通知； - 云同步、数据库写入和 provider 刷新回归； - Dart 静态分析、Android lint、debug/release 构建和真机安装。 已确认并修复的问题 严重度 问题 根因 修复 --- --- --- --- --- 1 高 后台自动同步拿不到用户配置 WorkManager 在独立 Dart isolate 中运行；原回调只初始化数据库，没有重新读取 cloud sync.json ，随后按默认配置创建同步服务 新增 executeCloudSyncTask ，严格按“数据库 → 配置 → 同步服务”顺序初始化，并在数据库初始化失败时明确返回失败 2 高 自动同步任务可能刚注册就被取消 start() 调用同步的 stop() ； stop() 没有等待 cancelByUniqueName ，注册和取消存在竞态； Workmanager.initialize 也没有等待完成 start/stop/initialize 全部改为可等待的顺序操作，先完成取消再注册新周期任务 3 中 Android 每 3 秒读取一次剪贴板 代码注释说明轮询仅用于 Windows 丢失原生事件，但实现对 Android 也启动了 Timer；这会耗电，并在 Android 10+ 后台限制下产生无效访问 Android 只使用原生剪贴板事件，轮询仅保留给 Windows 4 高 待办提醒在退出应用或重启手机后丢失 原实现只使用 Dart Timer ，进程结束后 Timer 不存在；Manifest 也缺少通知调度和开机恢复 r"
+    },
+    {
+      "path": "docs/android-cloud-sync-root-cause-and-fix.md",
+      "size": 8378,
+      "headings": [
+        "Android 云端同步到本地故障：根因与修复",
+        "结论",
+        "故障证据",
+        "根本原因与修复",
+        "1. Git 协议控制字符编码错误",
+        "2. zlib 边界查找接近平方级复杂度",
+        "3. delta 对象解析不完整",
+        "4. 数据已落库但页面不刷新",
+        "新增回归测试",
+        "`test/git_protocol_test.dart`",
+        "`test/cloud_sync_refresh_test.dart`",
+        "验证结果",
+        "真机验收记录",
+        "已排除项与后续观察项"
+      ],
+      "opening": "Android 云端同步到本地故障：根因与修复 结论 Android 端无法从云端同步到本地不是单一问题，而是协议层、packfile 解析层和 UI 状态层连续存在缺陷： 1. Git wire protocol 把 LF 和 NUL 控制字符编码成了普通文本，SSH 握手请求无效； 2. packfile 中每个 zlib 流的边界通过反复解压、二分搜索定位，在移动端开销过大； 3. delta 对象的 base offset 计算时机错误，也没有登记已解析 delta 的 pack offset； 4. 云端数据写入 Isar 时会抑制本地变更事件，但 UI provider 没有另一条刷新通道。 这四项已全部修复，并增加了真实 Git pack 和数据刷新回归测试。 故障证据 项目中的真机日志 logcat full.txt 显示： 之后没有 fetch: received ... 、 fetch 完成 或 pullAllToLocal 日志，也没有 认证、AES、Isar 异常。这说明流程已完成 SSH 连接并启动 git-upload-pack ，但没有完成 Git fetch 协议交互。 修复前新增的真实 Git pack 回归测试还出现了两种确定性失败： - 小型仓库 30 秒内无法完成解析； - 优化 zlib 读取后，解析器报告 delta base 无法解析，计算出的对象 SHA 也不属于真实仓库。 这些现象分别对应控制字符、zlib 边界算法和 delta/SHA 处理缺陷。 根本原因与修复 1. Git 协议控制字符编码错误 涉及文件： - lib/core/services/git protocol.dart - lib/core/services/ssh git sync service.dart 原实现使用了错误的转义写法。运行时产生的是普通字符，而不是协议要求的 LF（ 0x0a ）和 NUL（ 0x00 ）。受影响内容包括： - want <sha 和 done pkt-line； - receive-pack 的 ref updat"
+    },
+    {
+      "path": "docs/android-release-signing.md",
+      "size": 1207,
+      "headings": [
+        "Android Release 签名",
+        "当前配置",
+        "Gradle 行为",
+        "验证命令"
+      ],
+      "opening": "Android Release 签名 当前配置 - Release 签名类型：PKCS12 - Key alias： jerry-suite-release - Keystore： android/keys/jerry-suite-release-final.jks - 证书 SHA-256： 9215D08964BDAB13A3A3D00566062758750DB95EFCCC7EE10E8D2343923D4A7D - APK 签名方案：APK Signature Scheme v2 Keystore 和密码已加入 Git 忽略规则，不会提交到仓库。必须备份 keystore 和对应密码；如果丢失，后续版本无法覆盖安装当前版本，只能更换 applicationId 或卸载重装。 Gradle 行为 android/app/build.gradle.kts 从 android/key.properties 或以下用户环境变量读取签名信息： - JERRY ANDROID STORE FILE - JERRY ANDROID STORE PASSWORD - JERRY ANDROID KEY ALIAS - JERRY ANDROID KEY PASSWORD Release 构建缺少完整签名配置时会直接失败，不再允许生成未签名 APK。Debug 构建不受影响。 验证命令 每次交付 Android APK 前都必须确认 apksigner 输出 Verifies ，并核对证书 SHA-256 指纹没有变化。"
+    },
+    {
+      "path": "docs/android-todo-ui-and-cross-module-sync-fix.md",
+      "size": 1428,
+      "headings": [
+        "Android 待办布局与跨模块同步修复",
+        "问题",
+        "修复",
+        "回归验证"
+      ],
+      "opening": "Android 待办布局与跨模块同步修复 问题 - 待办页顶部“添加待办”和统计卡片各占一整行，手机屏幕上内容区域过短。 - Android 使用 REST 增量同步时，只要本地已有剪贴板数据且保存的远端 HEAD 没变化，就会直接跳过拉取。旧版本可能已经在只写入剪贴板后推进游标，导致待办、便签、笔记等模块永久缺失。 修复 - Android 待办工具栏改为紧凑单行：日期筛选、添加待办和完成统计合并显示；桌面端保留原来的宽布局。 - DatabaseService 增加按数据类型的轻量计数检查，不读取图片字段。 - REST 同步在“游标相同但本地数据类别不完整”时自动重新执行全量拉取；完整数据仍走原来的快速跳过路径。 - 恢复性全量拉取成功后写入 hasCompleteRemoteSnapshot 标记，避免后续每次同步重复下载整仓库；清空云端或旧版本迁移会重置该标记。 - 全量拉取结束仍通过 cloudDataChanged 通知各模块 provider 刷新 Isar 数据。 回归验证 - flutter test test/rest sync cursor test.dart - flutter test test/todo layout metrics test.dart - flutter test test/cloud sync refresh test.dart - flutter analyze - flutter test （72 项全部通过） - Release APK 已使用现有正式证书签名并通过 apksigner verify ： output/jerry suite-android-release.apk"
+    },
+    {
+      "path": "docs/android-windows-stability-fix.md",
+      "size": 2051,
+      "headings": [
+        "Android 与 Windows 稳定性修复",
+        "已确认的问题",
+        "修复内容",
+        "验证"
+      ],
+      "opening": "Android 与 Windows 稳定性修复 已确认的问题 1. Windows 安装包没有携带 Git CLI。Windows 配置启用 SSH 时，旧工厂仍然选择 Git CLI，安装到没有 Git 的电脑后同步无法启动。 2. Android 的剪贴板同步元数据查询使用 findAll() ，会把图片字节一并加载到内存；查询的 limit 也在全量查询完成后才截断，数据量增加时会造成卡顿和内存峰值。 3. Android 待办页顶部日期、操作按钮、统计栏和底部导航栏使用桌面端固定高度，小屏幕可用于列表的空间过少。 4. 剪贴板监听事件可能在上一次刷新尚未完成时再次触发，导致并发查询和过多重建。 修复内容 - SSH 模式在 Windows、macOS、Linux、Android 和 iOS 统一使用纯 Dart SshGitSyncService ，不再依赖系统 PATH 中的 Git；非 SSH 桌面配置仍保留 Git CLI 实现。 - SSH 私钥绝对路径失效时，按配置的文件名回退到当前用户的 SSH 目录。 - Isar 剪贴板查询在数据库层应用 limit ；Android UI 最多加载 80 条展示记录，云同步仍直接读取完整数据库，不影响同步完整性。 - getClipboardSyncMeta() 改用 id 、 syncId 、 syncUpdatedAt 属性投影，避免加载 imageData 。 - 仪表盘原本会在启动时再次全量读取剪贴板，实际统计只使用设置中的计数；已移除这次重复的大对象查询。 - 图片预览缓存限制为 8 MB，并把重复刷新串行化；搜索结果使用代次号防止旧请求覆盖新结果。 - Android 待办页使用紧凑尺寸：外边距、日期格、顶部按钮、添加按钮、统计栏、待办行均压缩；手机底部 NavigationBar 高度压缩为 60 dp，Windows 布局不变。 验证 - flutter analyze ：通过，无问题。 - flutter test ：50 项全部通过。 - 新增布局、Android 展示限量和后端选择回归测试"
+    },
+    {
+      "path": "docs/clipboard-image-sync-default-policy.md",
+      "size": 688,
+      "headings": [
+        "剪贴板图片云同步默认策略"
+      ],
+      "opening": "剪贴板图片云同步默认策略 剪贴板图片同步现在是显式 opt-in： - 新建 CloudSyncConfig 默认 syncClipboardImages: false ； - 读取没有 syncClipboardImages 字段的旧配置时按 false 处理； - 已明确保存的 true 或 false 保持不变； - 当前 Windows 配置已切换为关闭； - 关闭后只跳过云同步，不删除本地图片； - Windows Git、Android REST、Android SSH、增量和全量同步共用同一开关。 用户以后可在设置的“云同步”页主动开启图片同步。开启后图片仍使用原有 AES 加密流程；关闭时只同步文本和链接，避免大体积图片持续扩大 Git 仓库。"
+    },
+    {
+      "path": "docs/cloud-data-cleanup-fix.md",
+      "size": 5050,
+      "headings": [
+        "云端数据清理功能问题与修复说明",
+        "结论",
+        "根本原因",
+        "Android REST",
+        "Android SSH",
+        "Windows Git",
+        "公共行为",
+        "修复内容",
+        "超过托管平台配额时",
+        "历史提交是否能彻底删除",
+        "验证"
+      ],
+      "opening": "云端数据清理功能问题与修复说明 结论 原“清理云端数据”并非只有一个故障，而是 Windows、Android REST、Android SSH 三条链路各有缺陷，同时清理后的自动同步还可能把本地数据重新上传。因此用户会看到“点击后没有效果”或“刚清空又恢复”。 本次将功能拆成两个独立操作： 1. 清理云端文件 ：删除当前分支中的同步数据文件，保留 Git 提交历史。 2. 彻底清空云端及历史 ：创建一个不带 parent 的空根提交，强制更新目标分支，使旧提交和旧数据不再能从该分支访问。 两种操作均不删除本地数据库，并在成功后暂停自动同步，避免本地数据在下一轮全量同步时被重新上传。 根本原因 Android REST - 删除请求没有携带配置中的 branch 。当同步分支不是仓库默认分支时，程序会从目标分支读取文件 SHA，却尝试在默认分支删除，服务端会拒绝请求。 - 批量清理忽略了单文件删除失败，最后仍返回“成功”，甚至显示删除了 0 个文件。 - 删除结束后没有重新读取远端目录进行复验。 Android SSH - git-receive-pack 的成功状态格式是 ok refs/heads/<branch ，旧代码却判断该行是否以 ok 结尾，导致实际成功的推送被判定为失败。 - 按数据类型清理在 SSH 后端没有实现。 - 清理结束后没有再次 fetch 并检查远端 tree。 Windows Git - 只删除数据目录第一层的 JSON 文件，嵌套目录中的历史数据会残留。 - reset 等关键 Git 命令未检查退出码。 - 提交后没有检查远端跟踪分支中是否仍有数据文件。 - 暂存使用范围不够明确，现统一使用 git add -A ，确保删除记录被提交。 - 当 Gitee 仓库已经超过容量配额时，服务端会拒绝“删除文件后再 push”和“空根提交强推”；此时普通清理按钮无法绕过平台限制。 公共行为 - 清理操作不影响本地数据库，但定时全量同步会再次把本地数据推到云端，造成“清理无效”的表象。 - 原界面没有区分“删除当前数据”和“删除分支历史”，容易"
+    },
+    {
+      "path": "docs/jerry-suite-project-summary.md",
+      "size": 9395,
+      "headings": [
+        "Jerry Suite 项目总结",
+        "一、项目定位",
+        "二、功能地图",
+        "三、总体架构",
+        "四、本地数据层",
+        "五、云同步设计",
+        "后端选择",
+        "远端格式与安全",
+        "同步触发方式",
+        "图片同步策略",
+        "近期同步故障的处理结果",
+        "六、平台适配",
+        "Windows",
+        "Android",
+        "七、性能与稳定性措施",
+        "八、代码规模与验证证据",
+        "九、当前项目风险与建议",
+        "十、结论"
+      ],
+      "opening": "Jerry Suite 项目总结 生成日期：2026-08-09 总结范围： D:\\Linjerry\\JerryClipboard 当前工作区 参考 Skill： SoftwareCopyright-Skill/software-copyright-materials （仓库提交 dfc15dc ） 一、项目定位 Jerry Suite 是一个面向 Windows 和 Android 的个人生产力应用。它把跨设备剪贴板、便签、待办、笔记、番茄钟和数据仪表盘放在同一个工作区内，并通过用户配置的 Gitee、GitHub 或 Gitea 仓库进行加密同步。项目不是单纯的剪贴板工具，而是“本地优先的数据收集与整理工具 + 可选云端同步”。 当前版本号来自 pubspec.yaml ： 1.2.0+3 。应用显示名称为 Jerry Suite ，Android application ID 为 com.jerrysuite.jerry suite 。 二、功能地图 模块 用户可见功能 本地数据实体 --- --- --- 剪贴板 监听文本、链接和图片；搜索、置顶、复制、删除、分页加载、图片预览 ClipboardItem 便签 创建、编辑、置顶、颜色、回收站、恢复和分页加载 StickyNote 待办 日期筛选、优先级、完成状态、描述、提醒、关联番茄钟、分页加载 TodoItem 笔记 标题、正文、标签、分组、图片、回收站和恢复 Note 、 NoteGroup 番茄钟 工作/短休息/长休息计时、自动开始休息、待办关联、历史记录和提醒 PomodoroRecord 仪表盘 剪贴板累计量、今日/周趋势、来源统计和同步状态概览 AppSettings + 聚合查询 设置页还包含外观、云同步、本地数据管理、云端数据清理、按模块清理和重写云端历史等功能。 三、总体架构 应用入口在 lib/main.dart 。启动时初始化 Isar、剪贴板监听、通知、Windows 桌面服务和云同步配置，然后运行 JerrySuiteApp 。 MainShell 根据平台提供 Windows 自定义"
+    },
+    {
+      "path": "docs/performance-optimization-report.md",
+      "size": 9142,
+      "headings": [
+        "Windows / Android 性能与主题优化报告",
+        "结论",
+        "已修复问题",
+        "资源消耗边界",
+        "极端情况与兜底",
+        "验证",
+        "本地数据与同步仓库清理",
+        "本轮 Android “同步 0 条”修复",
+        "本轮 Android 同步卡顿/闪退修复",
+        "本轮云端同步流量过大/失败修复"
+      ],
+      "opening": "Windows / Android 性能与主题优化报告 日期：2026-08-08 结论 本轮已修复 Android 主题状态模型、列表全量加载和图片解码缓存三个主要性能/稳定性问题。主题现在有三种持久化模式：浅色（默认）、深色、跟随系统。Windows 与 Android 共用 MaterialApp.themeMode ，系统模式会随系统亮度变化。 已修复问题 范围 根因 修复 --- --- --- Android 主题 只有 darkMode 布尔值，MaterialApp 没有 darkTheme/themeMode ，无法表达系统模式；旧默认值还是深色 增加 AppThemeMode 三态字段，默认浅色，设置页改为三态下拉框，兼容旧 Isar 数据 剪贴板/便签/待办/笔记 Provider 直接 findAll() ，数据量大时一次性把记录和图片引用放入 Dart 堆 数据库查询支持 offset + limit ；列表首屏按页加载，滚动接近底部再追加；云同步专用无参读取保持全量，不影响同步完整性 Windows 剪贴板列表 桌面 UI 原来不设上限，历史越多常驻内存越大 Windows 首页最多 120 条，Android 最多 80 条，均支持继续加载 图片预览 Base64/网络图片按原始尺寸解码，容易产生大纹理和 GPU 峰值 全局 Flutter 图片缓存上限 16 MB/60 项；剪贴板图片 LRU 上限 8 MB；笔记图片预览限制为 1024×920 解码尺寸 绘制开销 长列表中的卡片重绘会互相影响 列表项增加 RepaintBoundary ，保持懒构建 仪表盘 仪表盘也会读取全部待办和番茄记录 仪表盘改为读取最近窗口；完整数据仍由列表页分页展示 资源消耗边界 以下是代码层面的保守上限，不是对所有手机/电脑的固定实测值： - Android：剪贴板首屏 80 条，普通数据列表每页 60 条，图片预览缓存 8 MB，Flutter 全局图片缓存 16 MB。单次追加只产生一页对象，不会随着云端历史无限增长。 - Windows：剪贴板首屏 1"
+    },
+    {
+      "path": "docs/sync-partial-pull-fix.md",
+      "size": 1048,
+      "headings": [
+        "跨设备同步成功但内容不全修复",
+        "根因",
+        "修复",
+        "验证"
+      ],
+      "opening": "跨设备同步成功但内容不全修复 根因 Android 在启用 SSH Git 同步时，拉取流程会统计远端条目的解密/解析错误，但无论错误数量都返回成功，并推进 lastSyncedCommitHash 。因此界面显示“同步成功”，失败条目不会在下一次同步重试，最终表现为本地内容缺失或空白。 修复 - 新增 SshPullOutcome ，同时记录成功、跳过和失败条目。 - 远端条目解密、解析失败，或 Git tree/blob 对象缺失时，SSH 拉取返回失败。 - 发生失败时不推进 lastSyncedCommitHash ，并停止双向同步中的后续上传，避免用不完整的本地数据覆盖云端。 - 下次同步会重新拉取未完成的远端提交。 - 正常成功且仅跳过不参与同步的条目（例如关闭开关后的剪贴板图片）仍会推进游标。 验证 - flutter analyze ：通过 - flutter test ：46 项通过 - Windows Release：重新构建 - Android Release APK：重新构建 - Inno Setup 6.7.3 安装包：重新生成"
+    },
+    {
+      "path": "docs/sync-stability-image-settings-animation-fix.md",
+      "size": 2475,
+      "headings": [
+        "Windows 同步稳定性、图片同步开关与设置页动画修复",
+        "Windows 同步状态抖动",
+        "根本原因",
+        "修复",
+        "剪贴板图片同步开关",
+        "设置页动画",
+        "验证"
+      ],
+      "opening": "Windows 同步稳定性、图片同步开关与设置页动画修复 Windows 同步状态抖动 根本原因 1. 定时同步、手动同步和增量同步可能同时操作同一个 Git 工作区，产生索引、锁文件或推送竞争。 2. 增量同步在单条数据写入工作区后立即显示乐观成功，但真正的 commit/push 可能随后失败，导致成功和失败提示互相覆盖。 3. 单条数据加密或解析失败时会立即发送错误状态，但批处理仍继续并在结尾发送成功状态。 4. 短暂的 DNS、连接中断或超时直接暴露为失败，没有进行有限重试。 修复 - 新增进程内同步协调器，定时、手动和增量同步按提交顺序串行执行。 - 增量同步不再逐条发布乐观成功，只在整批 commit/push 完成后发布一次最终结果。 - 单条处理错误会累计到本次任务，任务不会再以“部分失败但整体成功”结束。 - Windows Git fetch/push 对可识别的瞬时网络错误最多重试三次；认证失败、分支冲突等确定性错误不会反复重试。 - 远端数据解析失败时不更新 lastSyncedCommitHash ，下次同步仍会重试该数据。 剪贴板图片同步开关 云同步设置中新增“同步剪贴板图片”开关。 - 默认开启，兼容旧版本行为。 - 关闭后不上传新的剪贴板图片。 - 关闭后不下载或覆盖云端图片。 - 云端图片的删除事件不会误删本地图片。 - 文本和链接剪贴板不受影响。 - 配置写入 cloud sync.json ，Windows 和 Android 共用。 关闭开关不会删除本地图片。若还需要删除云端已经存在的图片，应在关闭开关后执行一次“同步至云端”，由全量覆盖流程清理不再参与同步的图片文件。 设置页动画 - 设置页使用自定义水平路由动画，从屏幕右侧向左滑入。 - 保存、右上角关闭、系统返回时均向右滑出。 - 移除原先由平台路由带来的渐变/弹窗动画。 - 设置页右上角新增关闭按钮，关闭时不保存未提交的设置。 验证 - flutter analyze ：通过。 - 全部 36 项 Flutter 测试：通过。 - 新增并发回归测试：确认同步操作最大并发数为"
+    },
+    {
+      "path": "docs/windows-android-audit-report.md",
+      "size": 6428,
+      "headings": [
+        "Jerry Suite Windows / Android 全面审计报告",
+        "1. 审计方法",
+        "2. 问题清单与处理结果",
+        "3. 关键代码落点",
+        "4. 验证结果",
+        "5. 剩余风险与发布前置条件",
+        "6. 结论"
+      ],
+      "opening": "Jerry Suite Windows / Android 全面审计报告 审计日期：2026-08-08 审计范围：Flutter 共享层、Windows 桌面端、Android 端、云同步（SSH / Git CLI / REST）、安装与发布产物。 审计目标：定位“同步成功但本地内容为空或不完整”、Windows 安装后无法同步、Android 卡顿/闪退和待办界面空间不足等问题，并验证修复结果。 1. 审计方法 - 静态检查：同步工厂、拉取/推送流程、Isar 查询、Provider 刷新、图片缓存、Android/Windows 布局、Gradle/Inno Setup 配置。 - 动态/回归检查： flutter analyze 、Flutter 单元测试、Git 本地裸仓库同步夹具、SSH/REST 拉取错误保护测试。 - 发布验收：Windows Release、Inno Setup 安装包、Android Release APK；Android 真机安装并启动验证。 2. 问题清单与处理结果 编号 严重度 问题与根因 处理结果 --- --- --- --- A-01 P1 Windows 安装包没有携带 Git。旧逻辑在桌面端无条件选择 Git CLI，安装到未安装 Git 的机器后同步无法启动。 已修复：SSH 配置在所有平台使用纯 Dart SshGitSyncService ，不依赖 PATH 中的 Git；增加后端选择回归测试。非 SSH 桌面配置仍使用 Git CLI，见“剩余风险”。 A-02 P1 Git CLI 增量拉取中， git show 读取远端文件失败时被静默跳过，随后可能推进 lastSyncedCommitHash ，导致下次同步不再重试，表现为“显示成功但内容不全”。 已修复：失败计入 itemErrorCount ，游标不前进，并提示下次重试。 A-03 P1 REST 拉取中远端文件 404、空内容或数据类型不匹配没有统一阻止游标前进，网络/平台最终一致性抖动可能造成部分数据永久漏拉。 已修复：上述情况计入 pullE"
+    },
+    {
+      "path": "docs/windows-cloud-sync-recovery-fix.md",
+      "size": 4883,
+      "headings": [
+        "Windows 云同步与云端彻底清理修复记录",
+        "问题范围",
+        "根本原因",
+        "1. 未推送提交被误判为同步成功",
+        "2. 普通推送没有进入服务忙碌状态",
+        "3. 数据管理操作绕过了全局同步协调器",
+        "4. Gitee 仓库超过容量配额",
+        "修复方法",
+        "恢复待推送 commit",
+        "串行化同步和清理",
+        "避免未变化数据重复写入",
+        "显示真实远端错误",
+        "彻底清空历史的行为",
+        "验证",
+        "涉及文件"
+      ],
+      "opening": "Windows 云同步与云端彻底清理修复记录 问题范围 本次重点检查 Windows 客户端的两条失败路径： 1. 普通同步提示失败，或失败后很快又显示成功，但远端数据没有更新。 2. “清理云端文件”及“彻底清空云端及历史”操作失败或没有实际效果。 根本原因 1. 未推送提交被误判为同步成功 旧版提交逻辑只检查 git status --porcelain 。如果上一次已经成功创建本地 commit、但 push 因网络等原因失败，工作区会保持干净，同时本地分支领先远端。下次同步看到“工作区干净”便直接返回成功，不再重试 push。 这会造成两个表象： - Windows 客户端先显示同步失败，随后又立即显示成功； - 本地仓库中仍有待推送 commit，云端内容没有变化。 2. 普通推送没有进入服务忙碌状态 公共 commitAndPush 调用以前没有设置 isSyncing 。清理操作可能在增量推送期间同时执行，二者会并发修改同一个 Git 工作区、索引和分支，导致提交、推送或历史重写不稳定。 3. 数据管理操作绕过了全局同步协调器 设置页的数据清理按钮直接调用 Git 同步服务，没有通过 CloudSyncCoordinator 。因此它可能与手动同步、定时同步或剪贴板触发的增量同步重叠。 4. Gitee 仓库超过容量配额 2026-08-01 对真实仓库执行受控 push 时，Gitee 返回： 因此本次现场故障不是分支冲突或 SSH 认证失败，而是服务端容量钩子拒绝 push。旧版把该 stderr 丢弃并统一显示为“远端有冲突或网络错误”，掩盖了根因。 仓库持续膨胀的代码原因是：全量同步会为每条数据生成新的随机 nonce。即使业务明文没有变化，密文和 Git blob 也会变化，历史中的大对象不断累积。 修复方法 恢复待推送 commit GitSyncService. commitAndPush 现在会先 fetch，再分别检查： - 工作区是否有未提交修改； - origin/<branch ..HEAD 是否存在本地领先提交。 即使工作区完全干"
+    },
+    {
+      "path": "docs/windows-dragging-performance-fix.md",
+      "size": 1770,
+      "headings": [
+        "Windows 窗口拖动卡顿修复",
+        "根因",
+        "修复",
+        "验证",
+        "另一台电脑验收"
+      ],
+      "opening": "Windows 窗口拖动卡顿修复 根因 应用原先在所有 Windows 版本启动时强制启用 WindowEffect.acrylic ，同时使用透明窗口和 Flutter 自定义拖动区域。Acrylic 需要桌面合成器持续处理背景模糊；在 Windows 10、旧显卡驱动、集成显卡、远程桌面或虚拟机环境中，窗口移动消息会排队，表现为窗口滞后跟随鼠标轨迹。 该问题与云同步无直接关系。同步或剪贴板监听只有在同一时刻占用 UI isolate 时才会进一步放大卡顿。 修复 - 新增 windows backdrop policy.dart ，解析 Windows build 号。 - Windows 11（build = 22000）使用系统 Mica，不再使用 Acrylic。 - Windows 10、版本无法识别或异常环境使用不透明 Solid 背景，确保拖动不依赖透明合成。 - 启动初始化、主题切换和设置预览统一使用同一套背景策略，避免运行中重新切回 Acrylic。 - 保留 Flutter 自定义标题栏和渐变视觉；Solid 模式下渐变仍保留，但底层窗口不再透出桌面背景。 验证 - test/windows backdrop policy test.dart 覆盖 Windows 11、Windows 10 和未知版本三种策略。 - flutter analyze ：No issues found。 - flutter test ：68 tests passed。 - Windows Release： build/windows/x64/runner/Release/jerry suite.exe 构建成功。 - Inno Setup： output/JerrySuite Setup v1.2.0.exe 构建成功。 另一台电脑验收 1. 完全退出旧版 jerry suite.exe 。 2. 安装最新安装包并启动。 3. 在标题栏连续拖动窗口，观察窗口是否实时跟随鼠标。 4. 若仍有延迟，记录 winver 、显卡型号/驱动版本，以及是否使用远程桌面；此时应优先"
+    },
+    {
+      "path": "windows/CMakeLists.txt",
+      "size": 4266,
+      "headings": [
+        "Project-level configuration.",
+        "The name of the executable created for the application. Change this to change",
+        "the on-disk name of your application.",
+        "Explicitly opt in to modern CMake behaviors to avoid warnings with recent",
+        "versions of CMake.",
+        "Define build configuration option.",
+        "Define settings for the Profile build mode.",
+        "Use Unicode for all projects.",
+        "Compilation settings that should be applied to most targets.",
+        "Be cautious about adding new options here, as plugins use this function by",
+        "default. In most cases, you should add new options to specific targets instead",
+        "of modifying this function.",
+        "Flutter library and tool build rules.",
+        "Application build; see runner/CMakeLists.txt.",
+        "Generated plugin build rules, which manage building the plugins and adding",
+        "them to the application.",
+        "=== Installation ===",
+        "Support files are copied into place next to the executable, so that it can",
+        "run in place. This is done instead of making a separate bundle (as on Linux)",
+        "so that building and running from within Visual Studio will work.",
+        "Make the \"install\" step default, as it's required to run.",
+        "Copy the native assets provided by the build.dart from all packages.",
+        "Fully re-copy the assets directory on each build to avoid having stale files",
+        "from a previous install."
+      ],
+      "opening": "Project-level configuration. cmake minimum required(VERSION 3.14) project(jerry suite LANGUAGES CXX) The name of the executable created for the application. Change this to change the on-disk name of your application. set(BINARY NAME \"jerry suite\") Explicitly opt in to modern CMake behaviors to avoid warnings with recent versions of CMake. cmake policy(VERSION 3.14...3.25) Define build configuration option. get property(IS MULTICONFIG GLOBAL PROPERTY GENERATOR IS MULTI CONFIG) if(IS MULTICONFIG) set(CMAKE CONFIGURATION TYPES \"Debug;Profile;Release\" CACHE STRING \"\" FORCE) else() if(NOT CMAKE BUILD TYPE AND NOT CMAKE CONFIGURATION TYPES) set(CMAKE BUILD TYPE \"Debug\" CACHE STRING \"Flutter build mode\" FORCE) set property(CACHE CMAKE BUILD TYPE PROPERTY STRINGS \"Debug\" \"Profile\" \"Release\") endif() endif() Define settings for the Profile build mode. set(CMAKE EXE LINKER FLAGS PROFILE \"${CMAKE E"
+    },
+    {
+      "path": "docs/agents/domain.md",
+      "size": 420,
+      "headings": [
+        "Domain Docs"
+      ],
+      "opening": "Domain Docs This repository uses a single-context domain documentation layout. Before exploring an area, read CONTEXT.md at the repository root when it exists and any relevant ADRs under docs/adr/ . Missing domain files are expected and should not block work. Use vocabulary defined in CONTEXT.md . If a proposed change conflicts with an ADR, surface the conflict explicitly rather than silently overriding it."
+    },
+    {
+      "path": "docs/agents/issue-tracker.md",
+      "size": 645,
+      "headings": [
+        "Issue tracker: Local Markdown",
+        "Conventions"
+      ],
+      "opening": "Issue tracker: Local Markdown Issues and PRDs for this repo live as Markdown files in .scratch/ . Conventions - One feature per directory: .scratch/<feature-slug / - The PRD is .scratch/<feature-slug /PRD.md - Implementation issues are .scratch/<feature-slug /issues/<NN -<slug .md , numbered from 01 - Triage state is recorded as a Status: line near the top of each issue file - Comments and conversation history append under a Comments heading When a skill publishes to the issue tracker, create the corresponding file under .scratch/<feature-slug / . When a skill fetches a ticket, read the referenced Markdown file."
+    },
+    {
+      "path": "docs/agents/triage-labels.md",
+      "size": 499,
+      "headings": [
+        "Triage Labels"
+      ],
+      "opening": "Triage Labels Canonical role Local status Meaning --- --- --- needs-triage needs-triage Maintainer evaluation required needs-info needs-info Waiting for reporter information ready-for-agent ready-for-agent Fully specified and agent-ready ready-for-human ready-for-human Human implementation required wontfix wontfix Will not be actioned Use the corresponding local status whenever a skill refers to one of these roles."
+    },
+    {
+      "path": "windows/flutter/CMakeLists.txt",
+      "size": 3851,
+      "headings": [
+        "This file controls Flutter-level build steps. It should not be edited.",
+        "Configuration provided via flutter tool.",
+        "TODO: Move the rest of this into files in ephemeral. See",
+        "https://github.com/flutter/flutter/issues/57146.",
+        "Set fallback configurations for older versions of the flutter tool.",
+        "=== Flutter Library ===",
+        "Published to parent scope for install step.",
+        "=== Wrapper ===",
+        "Wrapper sources needed for a plugin.",
+        "Wrapper sources needed for the runner.",
+        "=== Flutter tool backend ===",
+        "_phony_ is a non-existent file to force this command to run every time,",
+        "since currently there's no way to get a full input/output list from the",
+        "flutter tool."
+      ],
+      "opening": "This file controls Flutter-level build steps. It should not be edited. cmake minimum required(VERSION 3.14) set(EPHEMERAL DIR \"${CMAKE CURRENT SOURCE DIR}/ephemeral\") Configuration provided via flutter tool. include(${EPHEMERAL DIR}/generated config.cmake) TODO: Move the rest of this into files in ephemeral. See https://github.com/flutter/flutter/issues/57146. set(WRAPPER ROOT \"${EPHEMERAL DIR}/cpp client wrapper\") Set fallback configurations for older versions of the flutter tool. if (NOT DEFINED FLUTTER TARGET PLATFORM) set(FLUTTER TARGET PLATFORM \"windows-x64\") endif() === Flutter Library === set(FLUTTER LIBRARY \"${EPHEMERAL DIR}/flutter windows.dll\") Published to parent scope for install step. set(FLUTTER LIBRARY ${FLUTTER LIBRARY} PARENT SCOPE) set(FLUTTER ICU DATA FILE \"${EPHEMERAL DIR}/icudtl.dat\" PARENT SCOPE) set(PROJECT BUILD DIR \"${PROJECT DIR}/build/\" PARENT SCOPE) set(AOT LI"
+    },
+    {
+      "path": "windows/runner/CMakeLists.txt",
+      "size": 1836,
+      "headings": [
+        "Define the application target. To change its name, change BINARY_NAME in the",
+        "top-level CMakeLists.txt, not the value here, or `flutter run` will no longer",
+        "work.",
+        "Any new source files that you add to the application should be added here.",
+        "Apply the standard set of build settings. This can be removed for applications",
+        "that need different build settings.",
+        "Add preprocessor definitions for the build version.",
+        "Disable Windows macros that collide with C++ standard library functions.",
+        "Add dependency libraries and include directories. Add any application-specific",
+        "dependencies here.",
+        "Run the Flutter tool portions of the build. This must not be removed."
+      ],
+      "opening": "cmake minimum required(VERSION 3.14) project(runner LANGUAGES CXX) Define the application target. To change its name, change BINARY NAME in the top-level CMakeLists.txt, not the value here, or flutter run will no longer work. Any new source files that you add to the application should be added here. add executable(${BINARY NAME} WIN32 \"flutter window.cpp\" \"main.cpp\" \"utils.cpp\" \"win32 window.cpp\" \"${FLUTTER MANAGED DIR}/generated plugin registrant.cc\" \"Runner.rc\" \"runner.exe.manifest\" ) Apply the standard set of build settings. This can be removed for applications that need different build settings. apply standard settings(${BINARY NAME}) Add preprocessor definitions for the build version. target compile definitions(${BINARY NAME} PRIVATE \"FLUTTER VERSION=\\\"${FLUTTER VERSION}\\\"\") target compile definitions(${BINARY NAME} PRIVATE \"FLUTTER VERSION MAJOR=${FLUTTER VERSION MAJOR}\") target co"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-08-01-gitee-repository-recovery.md",
+      "size": 9466,
+      "headings": [
+        "Gitee Repository Recovery Implementation Plan",
+        "Global Constraints",
+        "Task 1: Skip unchanged encrypted files",
+        "Task 2: Report the real Git push failure",
+        "Task 3: Recover the Gitee repository",
+        "Task 4: Update documentation and run final acceptance",
+        "Task 5: Make clipboard image sync opt-in"
+      ],
+      "opening": "Gitee Repository Recovery Implementation Plan For agentic workers: REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox ( - [ ] ) syntax for tracking. Goal: Recreate the over-quota Gitee sync repository, restore one current snapshot, and prevent unchanged encrypted data from inflating Git history again. Architecture: Move encrypted-file change detection into a focused writer that decrypts an existing envelope before deciding whether to generate a new random-nonce envelope. Preserve the last sanitized Git stderr in GitSyncService so every sync and cleanup result can report the actual remote rejection. Recover the live repository as a separate controlled operation while the application is stopped. Tech Stack: Flutter/Dart, cryptography , local Git integration fixtures, Gitee SSH"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-08-08-local-data-cleanup.md",
+      "size": 7559,
+      "headings": [
+        "双端本地数据与同步仓库清理 Implementation Plan",
+        "Global Constraints",
+        "Task 1: 本地清理服务与失败测试",
+        "Task 2: 设置页本地数据清理按钮",
+        "Task 3: Full verification and build checks"
+      ],
+      "opening": "双端本地数据与同步仓库清理 Implementation Plan For agentic workers: REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task with verification checkpoints. Goal: 为 Windows 和 Android 增加安全、可验证的本地模块数据清理能力，并为 Windows 增加本地 cloud sync repo 清除按钮，同时保持云端清理行为独立。 Architecture: 新增 LocalDataCleanupService 作为本地清理唯一入口，复用 DatabaseService 的六类数据清理方法；Windows 仓库删除只针对应用支持目录中的 cloud sync repo ，清理前停止调度器并关闭自动同步。共享设置页根据 Platform.isWindows 显示仓库按钮，Android 只显示本地模块和全部数据按钮。 Tech Stack: Flutter/Dart 3.11, Riverpod, Isar, path provider , Flutter test, Windows attrib command for read-only file attributes. Global Constraints - 本地清理不得调用 CloudSyncService.clearCloudData ，不得删除云端文件。 - Windows 本地仓库清理只允许操作 <ApplicationSupportDirectory /cloud sync repo 。 - 清理必须保留 cloud sync.json 、AES 密钥、SSH 密钥和本地应用数据库文件（除非用户明确点击本地数据清理）。 - 清理成功后 autoSyncEnabled 必须持久化为 false ，避免后台同步立即恢复。 - 不修改现有云端清理按钮的文案和语义。 --- Task 1: 本地清理服务与失败"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-07-11-jerry-suite-design.md",
+      "size": 12199,
+      "headings": [
+        "Jerry Suite - Multi-Function Desktop Application",
+        "Overview",
+        "Architecture",
+        "Directory Structure",
+        "Navigation Flow",
+        "Data Flow",
+        "Data Models",
+        "1. StickyNote (New Isar Collection)",
+        "2. TodoItem (New Isar Collection)",
+        "3. Note (New Isar Collection)",
+        "4. PomodoroRecord (New Isar Collection)",
+        "5. AppSettings (Extended)",
+        "Feature Specifications",
+        "TAB 1: Clipboard (Refactored)",
+        "TAB 2: Sticky Notes",
+        "TAB 3: Todo",
+        "TAB 4: Notes",
+        "TAB 5: Pomodoro Timer",
+        "TAB 6: Dashboard (Statistics)",
+        "Technical Decisions",
+        "Notification Service",
+        "Markdown Handling",
+        "Charts",
+        "Backward Compatibility"
+      ],
+      "opening": "Jerry Suite - Multi-Function Desktop Application Date : 2026-07-11 Status : Draft Original Project : Jerry Clipboard → Jerry Suite Overview Transform the existing Jerry Clipboard (a Windows clipboard manager) into Jerry Suite, a multi-function desktop productivity application with 6 TAB modules: Clipboard, Sticky Notes, Todo, Notes, Pomodoro Timer, and Dashboard. All data stored locally via Isar DB. Notifications use Windows native flutter local notifications . --- Architecture Directory Structure Navigation Flow Data Flow --- Data Models 1. StickyNote (New Isar Collection) 2. TodoItem (New Isar Collection) 3. Note (New Isar Collection) 4. PomodoroRecord (New Isar Collection) 5. AppSettings (Extended) Add fields: --- Feature Specifications TAB 1: Clipboard (Refactored) - Retain all existing functionality: list, search, pin, delete, copy, filter by type - Extract from HomePage → Clipboard"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-08-01-gitee-repository-recovery-design.md",
+      "size": 6478,
+      "headings": [
+        "Gitee 云同步仓库重建与云端数据删除设计",
+        "背景与根因",
+        "目标",
+        "不可逆边界",
+        "仓库恢复流程",
+        "应用修复设计",
+        "图片同步默认策略",
+        "避免重复密文",
+        "保留真实 Git 错误",
+        "“清理云端文件”",
+        "“彻底清空云端及历史”",
+        "测试设计",
+        "验收标准"
+      ],
+      "opening": "Gitee 云同步仓库重建与云端数据删除设计 背景与根因 Windows 客户端当前无法同步，Gitee 返回： 这不是分支冲突或 SSH 认证失败。当前仓库已经超过 Gitee 社区版容量限制，服务端会拒绝普通 push、删除数据后的 commit push，以及用于重写历史的强制 push。 代码侧还存在长期膨胀原因：全量同步会用随机 nonce 重新加密每一条本地数据。相同明文每次会产生不同密文，导致 Git 为未变化数据持续保存新 blob。 目标 1. 删除并重新创建 linjerry666/jerry-suit-sync ，恢复 Windows 和 Android 的云同步能力。 2. 重建后只上传当前有效数据快照，不恢复旧提交历史。 3. 修复设置中的“清理云端文件”和“彻底清空云端及历史”。 4. 防止全量同步重复改写未变化的密文文件。 5. 将 Gitee 的真实错误显示给用户，不再统一显示“远端有冲突或网络错误”。 不可逆边界 仓库删除后，Gitee 上的以下内容会被永久移除： - 当前分支及所有历史 commit； - 仓库设置、WebHook、部署密钥等仓库级配置； - 仅存在于该仓库的问题、PR 或附件（如果存在）。 以下本地内容必须保留： - Jerry Suite 本地数据库； - AES 密钥； - SSH 私钥和公钥； - 当前云同步配置中除仓库初始化状态外的用户设置。 不额外保留旧云端 Git 历史备份，以满足彻底移除旧历史的目的。 仓库恢复流程 1. 停止正在运行的 Jerry Suite，避免重建期间后台同步写入仓库。 2. 记录现有远端地址、目标分支和仓库可见性。 3. 在 Gitee 删除 linjerry666/jerry-suit-sync 。 4. 使用相同命名空间、仓库名和可见性重新创建空仓库，默认分支为 main 。 5. 保留现有 SSH 密钥；若 Gitee 的仓库级部署密钥随删除丢失，则重新配置公钥。账号级 SSH 公钥不需要重配。 6. 重置应用本地 cloud sync repo 的 Git 历史，但保留应"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-08-08-local-data-cleanup-design.md",
+      "size": 2714,
+      "headings": [
+        "双端本地数据与同步仓库清理设计",
+        "目标",
+        "现状与边界",
+        "设计",
+        "本地清理服务",
+        "设置界面",
+        "错误处理",
+        "测试策略"
+      ],
+      "opening": "双端本地数据与同步仓库清理设计 目标 在 Windows 和 Android 设置页增加本地清理能力，并与现有云端清理严格分开： - Windows 可删除本地 cloud sync repo ，保留本地 Isar 数据、云端配置和密钥。 - Windows 与 Android 均可按数据模块清除本地 Isar 数据，也可清空全部本地数据。 - 清理本地内容不会直接删除云端文件；清理期间暂停自动同步，避免后台任务立刻重建或覆盖数据。 现状与边界 Windows 的 Git CLI 后端在应用支持目录维护 cloud sync repo 工作副本。Android 的 REST 后端没有 Git 工作副本，SSH 后端也只使用纯 Dart Git wire protocol，不落地 clone，因此 Android 的“本地仓库”语义统一为 Isar 本地数据。 现有“清理云端文件”“彻底清空云端及历史”和按板块清理按钮只操作远端，并明确保留本地数据。本次新增的本地按钮不复用这些云端方法，避免误删远端。 设计 本地清理服务 新增 LocalDataCleanupService ，集中封装： 1. clearDataType(dataType) ：调用 DatabaseService.clearDataType 清除单个模块。 2. clearAllData() ：调用 DatabaseService.clearAllData 清除六类 Isar 数据。 3. clearLocalSyncRepository() ：Windows 下定位应用支持目录的 cloud sync repo ，先清除 Windows 只读属性，再递归删除；目录不存在时返回未删除状态。Android 不提供该按钮。 所有操作先停止 CloudSyncScheduler ，并将 autoSyncEnabled 持久化为 false ，防止清理后后台同步立刻恢复。同步配置、AES 密钥和 SSH 密钥不删除。 设置界面 在现有“数据管理”页增加“本地数据”卡片： - 六个模块按钮：剪贴板、便签、待办、笔记"
+    }
+  ],
+  "code_evidence": {
+    "project_name": "JerryClipboard",
+    "software_name_candidate": "JerryClipboard",
+    "frameworks": [],
+    "language": "Java、Kotlin",
+    "routes": [
+      "/"
+    ],
+    "feature_name_candidates": [
+      "plugins GeneratedPluginRegistrant",
+      "jerry suite MainActivity"
+    ],
+    "entry_files": [],
+    "page_files": [
+      "android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java",
+      "android/app/src/main/kotlin/com/jerrysuite/jerry_suite/MainActivity.kt"
+    ],
+    "component_files": [],
+    "api_files": [],
+    "run_command_candidates": [],
+    "package": {
+      "name": "",
+      "path": "",
+      "version": "V1.0",
+      "scripts": {},
+      "dependency_names": []
+    }
+  },
+  "external_research_notes": ""
+}
